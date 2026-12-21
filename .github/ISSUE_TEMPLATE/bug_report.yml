@@ -1,0 +1,25 @@
+name: Bug report
+description: 页面、数据或脚本出了问题
+labels: [bug]
+body:
+  - type: input
+    id: year
+    attributes:
+      label: 涉及年份
+      placeholder: "例如 2026"
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 请附截图、浏览器与视口大小（桌面 / 移动）
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望的结果
+  - type: textarea
+    id: data
+    attributes:
+      label: 如果是数据错误
+      description: 请指出指标与对应的 data/<year>/raw/*.json 依据

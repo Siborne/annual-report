@@ -1,0 +1,15 @@
+name: Feature request
+description: 对目录、报告模板或流水线的改进建议
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想法
+      description: 想解决什么问题？期望的体验是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充信息

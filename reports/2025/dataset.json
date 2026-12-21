@@ -1,0 +1,3727 @@
+{
+  "meta": {
+    "year": 2025,
+    "timezone": "Asia/Shanghai",
+    "generatedAt": "2026-12-21T14:32:53.096320+00:00",
+    "asOf": null,
+    "isPartialYear": false,
+    "dataProvenance": {
+      "rawDir": "data/2025/raw",
+      "notes": [
+        "所有数值来自 gh api 的原始 JSON（仓库内已保存），页面仅做统计与可视化。",
+        "GitHub Events API 仅保留近 90 天；深夜提交彩蛋为 best-effort（截至 2025-12-31）。",
+        "仓库收到的 Stars/Forks 为当前快照，不代表当年新增。"
+      ]
+    }
+  },
+  "user": {
+    "login": "Siborne",
+    "name": "Siborne",
+    "avatarUrl": "../static/avatar.jpg",
+    "createdAt": "2024-05-21T13:04:45Z",
+    "followers": 8,
+    "following": 7,
+    "meetGitHub": {
+      "asOf": "2025-12-31",
+      "days": 589,
+      "yearsApprox": 1.6
+    },
+    "firstRepo": {
+      "name": "easy-codegen",
+      "createdAt": "2025-07-04T18:38:57Z"
+    },
+    "firstStarEver": {
+      "starredAt": "2025-01-17T05:40:34Z",
+      "repo": "readest/readest",
+      "url": "https://github.com/readest/readest"
+    },
+    "identity": "A Chinese Student. 🧑‍💻"
+  },
+  "year": {
+    "totals": {
+      "contributions": 1413,
+      "commits": 48,
+      "prs": 0,
+      "issues": 0,
+      "reposContributedTo": 5
+    },
+    "activity": {
+      "totalDays": 365,
+      "activeDays": 268,
+      "inactiveDays": 97,
+      "activeRate": 0.734,
+      "busiestDay": {
+        "date": "2025-09-27",
+        "count": 16,
+        "weekday": 6
+      },
+      "topDays": [
+        {
+          "date": "2025-09-27",
+          "count": 16,
+          "weekday": 6
+        },
+        {
+          "date": "2025-08-06",
+          "count": 12,
+          "weekday": 3
+        },
+        {
+          "date": "2025-05-26",
+          "count": 11,
+          "weekday": 1
+        },
+        {
+          "date": "2025-05-27",
+          "count": 11,
+          "weekday": 2
+        },
+        {
+          "date": "2025-05-29",
+          "count": 11,
+          "weekday": 4
+        },
+        {
+          "date": "2025-07-11",
+          "count": 11,
+          "weekday": 5
+        },
+        {
+          "date": "2025-07-25",
+          "count": 11,
+          "weekday": 5
+        },
+        {
+          "date": "2025-08-13",
+          "count": 11,
+          "weekday": 3
+        }
+      ],
+      "longestStreak": {
+        "count": 20,
+        "start": "2025-09-15",
+        "end": "2025-10-04"
+      },
+      "weekdaySums": [
+        94,
+        190,
+        282,
+        298,
+        241,
+        213,
+        95
+      ],
+      "weekendRatio": 0.218,
+      "patternLabel": "均衡输出",
+      "mostActiveMonth": "2025-04",
+      "byMonth": [
+        {
+          "month": "2025-01",
+          "contributions": 112,
+          "activeDays": 26
+        },
+        {
+          "month": "2025-02",
+          "contributions": 152,
+          "activeDays": 24
+        },
+        {
+          "month": "2025-03",
+          "contributions": 147,
+          "activeDays": 29
+        },
+        {
+          "month": "2025-04",
+          "contributions": 172,
+          "activeDays": 26
+        },
+        {
+          "month": "2025-05",
+          "contributions": 135,
+          "activeDays": 26
+        },
+        {
+          "month": "2025-06",
+          "contributions": 154,
+          "activeDays": 27
+        },
+        {
+          "month": "2025-07",
+          "contributions": 130,
+          "activeDays": 27
+        },
+        {
+          "month": "2025-08",
+          "contributions": 145,
+          "activeDays": 24
+        },
+        {
+          "month": "2025-09",
+          "contributions": 162,
+          "activeDays": 27
+        },
+        {
+          "month": "2025-10",
+          "contributions": 72,
+          "activeDays": 20
+        },
+        {
+          "month": "2025-11",
+          "contributions": 1,
+          "activeDays": 1
+        },
+        {
+          "month": "2025-12",
+          "contributions": 31,
+          "activeDays": 11
+        }
+      ]
+    },
+    "repos": {
+      "total": 41,
+      "ownTotal": 23,
+      "createdByYear": {
+        "2025": 5,
+        "2026": 18
+      },
+      "createdInYear": 5,
+      "ownStarsTotalSnapshot": 35,
+      "ownForksTotalSnapshot": 2,
+      "topSnapshot": [
+        {
+          "name": "how-to-research",
+          "stars": 12,
+          "forks": 1,
+          "language": "CSS",
+          "createdAt": "2026-10-08T14:00:48Z",
+          "url": "https://github.com/Siborne/how-to-research"
+        },
+        {
+          "name": "YiSmart-Cloud",
+          "stars": 5,
+          "forks": 0,
+          "language": "JavaScript",
+          "createdAt": "2026-02-26T17:01:00Z",
+          "url": "https://github.com/Siborne/YiSmart-Cloud"
+        },
+        {
+          "name": "vibe-coding-sops",
+          "stars": 4,
+          "forks": 1,
+          "language": "Shell",
+          "createdAt": "2026-05-16T12:25:42Z",
+          "url": "https://github.com/Siborne/vibe-coding-sops"
+        },
+        {
+          "name": "doupo-take-out",
+          "stars": 2,
+          "forks": 0,
+          "language": "JavaScript",
+          "createdAt": "2026-01-27T15:33:41Z",
+          "url": "https://github.com/Siborne/doupo-take-out"
+        },
+        {
+          "name": "OJFlow",
+          "stars": 2,
+          "forks": 0,
+          "language": "TypeScript",
+          "createdAt": "2026-02-24T16:53:03Z",
+          "url": "https://github.com/Siborne/OJFlow"
+        },
+        {
+          "name": "ClipMind",
+          "stars": 2,
+          "forks": 0,
+          "language": "CSS",
+          "createdAt": "2026-02-25T18:18:05Z",
+          "url": "https://github.com/Siborne/ClipMind"
+        },
+        {
+          "name": "delper-Talent",
+          "stars": 1,
+          "forks": 0,
+          "language": "Java",
+          "createdAt": "2026-12-04T16:02:51Z",
+          "url": "https://github.com/Siborne/delper-Talent"
+        },
+        {
+          "name": "warcraft-objforge",
+          "stars": 1,
+          "forks": 0,
+          "language": "Python",
+          "createdAt": "2026-11-04T16:15:30Z",
+          "url": "https://github.com/Siborne/warcraft-objforge"
+        },
+        {
+          "name": "easy-codegen",
+          "stars": 1,
+          "forks": 0,
+          "language": "Java",
+          "createdAt": "2025-07-04T18:38:57Z",
+          "url": "https://github.com/Siborne/easy-codegen"
+        },
+        {
+          "name": "Java-redis-server",
+          "stars": 1,
+          "forks": 0,
+          "language": "Java",
+          "createdAt": "2025-12-04T07:33:37Z",
+          "url": "https://github.com/Siborne/Java-redis-server"
+        }
+      ]
+    },
+    "contributions": {
+      "calendarWeeks": [
+        {
+          "contributionDays": [
+            {
+              "date": "2025-01-01",
+              "contributionCount": 3,
+              "weekday": 3
+            },
+            {
+              "date": "2025-01-02",
+              "contributionCount": 1,
+              "weekday": 4
+            },
+            {
+              "date": "2025-01-03",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-01-04",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-01-05",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-01-06",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-01-07",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-01-08",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-01-09",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-01-10",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-01-11",
+              "contributionCount": 3,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-01-12",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-01-13",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-01-14",
+              "contributionCount": 3,
+              "weekday": 2
+            },
+            {
+              "date": "2025-01-15",
+              "contributionCount": 6,
+              "weekday": 3
+            },
+            {
+              "date": "2025-01-16",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-01-17",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-01-18",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-01-19",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-01-20",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-01-21",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-01-22",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-01-23",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-01-24",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-01-25",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-01-26",
+              "contributionCount": 3,
+              "weekday": 0
+            },
+            {
+              "date": "2025-01-27",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-01-28",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-01-29",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-01-30",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-01-31",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-02-01",
+              "contributionCount": 3,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-02-02",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-02-03",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-02-04",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-02-05",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-02-06",
+              "contributionCount": 1,
+              "weekday": 4
+            },
+            {
+              "date": "2025-02-07",
+              "contributionCount": 6,
+              "weekday": 5
+            },
+            {
+              "date": "2025-02-08",
+              "contributionCount": 6,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-02-09",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-02-10",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-02-11",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-02-12",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-02-13",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-02-14",
+              "contributionCount": 6,
+              "weekday": 5
+            },
+            {
+              "date": "2025-02-15",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-02-16",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-02-17",
+              "contributionCount": 3,
+              "weekday": 1
+            },
+            {
+              "date": "2025-02-18",
+              "contributionCount": 10,
+              "weekday": 2
+            },
+            {
+              "date": "2025-02-19",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-02-20",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-02-21",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-02-22",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-02-23",
+              "contributionCount": 9,
+              "weekday": 0
+            },
+            {
+              "date": "2025-02-24",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-02-25",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-02-26",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-02-27",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-02-28",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-03-01",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-03-02",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-03-03",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-03-04",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-03-05",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-03-06",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-03-07",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-03-08",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-03-09",
+              "contributionCount": 9,
+              "weekday": 0
+            },
+            {
+              "date": "2025-03-10",
+              "contributionCount": 3,
+              "weekday": 1
+            },
+            {
+              "date": "2025-03-11",
+              "contributionCount": 3,
+              "weekday": 2
+            },
+            {
+              "date": "2025-03-12",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-03-13",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-03-14",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-03-15",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-03-16",
+              "contributionCount": 6,
+              "weekday": 0
+            },
+            {
+              "date": "2025-03-17",
+              "contributionCount": 3,
+              "weekday": 1
+            },
+            {
+              "date": "2025-03-18",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-03-19",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-03-20",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-03-21",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-03-22",
+              "contributionCount": 3,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-03-23",
+              "contributionCount": 3,
+              "weekday": 0
+            },
+            {
+              "date": "2025-03-24",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-03-25",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-03-26",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-03-27",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-03-28",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-03-29",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-03-30",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-03-31",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-04-01",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-04-02",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-04-03",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-04-04",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-04-05",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-04-06",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-04-07",
+              "contributionCount": 3,
+              "weekday": 1
+            },
+            {
+              "date": "2025-04-08",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-04-09",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-04-10",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-04-11",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-04-12",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-04-13",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-04-14",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-04-15",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-04-16",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-04-17",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-04-18",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-04-19",
+              "contributionCount": 3,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-04-20",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-04-21",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-04-22",
+              "contributionCount": 3,
+              "weekday": 2
+            },
+            {
+              "date": "2025-04-23",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-04-24",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-04-25",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-04-26",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-04-27",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-04-28",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-04-29",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-04-30",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-05-01",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-05-02",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-05-03",
+              "contributionCount": 3,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-05-04",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-05-05",
+              "contributionCount": 3,
+              "weekday": 1
+            },
+            {
+              "date": "2025-05-06",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-05-07",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-05-08",
+              "contributionCount": 1,
+              "weekday": 4
+            },
+            {
+              "date": "2025-05-09",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-05-10",
+              "contributionCount": 3,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-05-11",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-05-12",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-05-13",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-05-14",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-05-15",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-05-16",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-05-17",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-05-18",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-05-19",
+              "contributionCount": 6,
+              "weekday": 1
+            },
+            {
+              "date": "2025-05-20",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-05-21",
+              "contributionCount": 6,
+              "weekday": 3
+            },
+            {
+              "date": "2025-05-22",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-05-23",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-05-24",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-05-25",
+              "contributionCount": 6,
+              "weekday": 0
+            },
+            {
+              "date": "2025-05-26",
+              "contributionCount": 11,
+              "weekday": 1
+            },
+            {
+              "date": "2025-05-27",
+              "contributionCount": 11,
+              "weekday": 2
+            },
+            {
+              "date": "2025-05-28",
+              "contributionCount": 1,
+              "weekday": 3
+            },
+            {
+              "date": "2025-05-29",
+              "contributionCount": 11,
+              "weekday": 4
+            },
+            {
+              "date": "2025-05-30",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-05-31",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-06-01",
+              "contributionCount": 9,
+              "weekday": 0
+            },
+            {
+              "date": "2025-06-02",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-06-03",
+              "contributionCount": 7,
+              "weekday": 2
+            },
+            {
+              "date": "2025-06-04",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-06-05",
+              "contributionCount": 6,
+              "weekday": 4
+            },
+            {
+              "date": "2025-06-06",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-06-07",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-06-08",
+              "contributionCount": 6,
+              "weekday": 0
+            },
+            {
+              "date": "2025-06-09",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-06-10",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-06-11",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-06-12",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-06-13",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-06-14",
+              "contributionCount": 6,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-06-15",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-06-16",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-06-17",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-06-18",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-06-19",
+              "contributionCount": 6,
+              "weekday": 4
+            },
+            {
+              "date": "2025-06-20",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-06-21",
+              "contributionCount": 3,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-06-22",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-06-23",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-06-24",
+              "contributionCount": 3,
+              "weekday": 2
+            },
+            {
+              "date": "2025-06-25",
+              "contributionCount": 1,
+              "weekday": 3
+            },
+            {
+              "date": "2025-06-26",
+              "contributionCount": 1,
+              "weekday": 4
+            },
+            {
+              "date": "2025-06-27",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-06-28",
+              "contributionCount": 6,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-06-29",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-06-30",
+              "contributionCount": 6,
+              "weekday": 1
+            },
+            {
+              "date": "2025-07-01",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-07-02",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-07-03",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-07-04",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-07-05",
+              "contributionCount": 6,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-07-06",
+              "contributionCount": 4,
+              "weekday": 0
+            },
+            {
+              "date": "2025-07-07",
+              "contributionCount": 10,
+              "weekday": 1
+            },
+            {
+              "date": "2025-07-08",
+              "contributionCount": 3,
+              "weekday": 2
+            },
+            {
+              "date": "2025-07-09",
+              "contributionCount": 3,
+              "weekday": 3
+            },
+            {
+              "date": "2025-07-10",
+              "contributionCount": 1,
+              "weekday": 4
+            },
+            {
+              "date": "2025-07-11",
+              "contributionCount": 11,
+              "weekday": 5
+            },
+            {
+              "date": "2025-07-12",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-07-13",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-07-14",
+              "contributionCount": 7,
+              "weekday": 1
+            },
+            {
+              "date": "2025-07-15",
+              "contributionCount": 3,
+              "weekday": 2
+            },
+            {
+              "date": "2025-07-16",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-07-17",
+              "contributionCount": 1,
+              "weekday": 4
+            },
+            {
+              "date": "2025-07-18",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-07-19",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-07-20",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-07-21",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-07-22",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-07-23",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-07-24",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-07-25",
+              "contributionCount": 11,
+              "weekday": 5
+            },
+            {
+              "date": "2025-07-26",
+              "contributionCount": 5,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-07-27",
+              "contributionCount": 3,
+              "weekday": 0
+            },
+            {
+              "date": "2025-07-28",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-07-29",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-07-30",
+              "contributionCount": 1,
+              "weekday": 3
+            },
+            {
+              "date": "2025-07-31",
+              "contributionCount": 3,
+              "weekday": 4
+            },
+            {
+              "date": "2025-08-01",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-08-02",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-08-03",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-08-04",
+              "contributionCount": 6,
+              "weekday": 1
+            },
+            {
+              "date": "2025-08-05",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-08-06",
+              "contributionCount": 12,
+              "weekday": 3
+            },
+            {
+              "date": "2025-08-07",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-08-08",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-08-09",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-08-10",
+              "contributionCount": 6,
+              "weekday": 0
+            },
+            {
+              "date": "2025-08-11",
+              "contributionCount": 9,
+              "weekday": 1
+            },
+            {
+              "date": "2025-08-12",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-08-13",
+              "contributionCount": 11,
+              "weekday": 3
+            },
+            {
+              "date": "2025-08-14",
+              "contributionCount": 6,
+              "weekday": 4
+            },
+            {
+              "date": "2025-08-15",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-08-16",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-08-17",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-08-18",
+              "contributionCount": 3,
+              "weekday": 1
+            },
+            {
+              "date": "2025-08-19",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-08-20",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-08-21",
+              "contributionCount": 1,
+              "weekday": 4
+            },
+            {
+              "date": "2025-08-22",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-08-23",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-08-24",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-08-25",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-08-26",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-08-27",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-08-28",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-08-29",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-08-30",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-08-31",
+              "contributionCount": 3,
+              "weekday": 0
+            },
+            {
+              "date": "2025-09-01",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-09-02",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-09-03",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-09-04",
+              "contributionCount": 6,
+              "weekday": 4
+            },
+            {
+              "date": "2025-09-05",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-09-06",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-09-07",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-09-08",
+              "contributionCount": 6,
+              "weekday": 1
+            },
+            {
+              "date": "2025-09-09",
+              "contributionCount": 6,
+              "weekday": 2
+            },
+            {
+              "date": "2025-09-10",
+              "contributionCount": 6,
+              "weekday": 3
+            },
+            {
+              "date": "2025-09-11",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-09-12",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-09-13",
+              "contributionCount": 6,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-09-14",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-09-15",
+              "contributionCount": 3,
+              "weekday": 1
+            },
+            {
+              "date": "2025-09-16",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-09-17",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-09-18",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-09-19",
+              "contributionCount": 3,
+              "weekday": 5
+            },
+            {
+              "date": "2025-09-20",
+              "contributionCount": 9,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-09-21",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-09-22",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-09-23",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-09-24",
+              "contributionCount": 3,
+              "weekday": 3
+            },
+            {
+              "date": "2025-09-25",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-09-26",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-09-27",
+              "contributionCount": 16,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-09-28",
+              "contributionCount": 3,
+              "weekday": 0
+            },
+            {
+              "date": "2025-09-29",
+              "contributionCount": 6,
+              "weekday": 1
+            },
+            {
+              "date": "2025-09-30",
+              "contributionCount": 9,
+              "weekday": 2
+            },
+            {
+              "date": "2025-10-01",
+              "contributionCount": 9,
+              "weekday": 3
+            },
+            {
+              "date": "2025-10-02",
+              "contributionCount": 6,
+              "weekday": 4
+            },
+            {
+              "date": "2025-10-03",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-10-04",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-10-05",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-10-06",
+              "contributionCount": 3,
+              "weekday": 1
+            },
+            {
+              "date": "2025-10-07",
+              "contributionCount": 1,
+              "weekday": 2
+            },
+            {
+              "date": "2025-10-08",
+              "contributionCount": 3,
+              "weekday": 3
+            },
+            {
+              "date": "2025-10-09",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-10-10",
+              "contributionCount": 9,
+              "weekday": 5
+            },
+            {
+              "date": "2025-10-11",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-10-12",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-10-13",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-10-14",
+              "contributionCount": 1,
+              "weekday": 2
+            },
+            {
+              "date": "2025-10-15",
+              "contributionCount": 6,
+              "weekday": 3
+            },
+            {
+              "date": "2025-10-16",
+              "contributionCount": 6,
+              "weekday": 4
+            },
+            {
+              "date": "2025-10-17",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-10-18",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-10-19",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-10-20",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-10-21",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-10-22",
+              "contributionCount": 1,
+              "weekday": 3
+            },
+            {
+              "date": "2025-10-23",
+              "contributionCount": 1,
+              "weekday": 4
+            },
+            {
+              "date": "2025-10-24",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-10-25",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-10-26",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-10-27",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-10-28",
+              "contributionCount": 1,
+              "weekday": 2
+            },
+            {
+              "date": "2025-10-29",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-10-30",
+              "contributionCount": 9,
+              "weekday": 4
+            },
+            {
+              "date": "2025-10-31",
+              "contributionCount": 2,
+              "weekday": 5
+            },
+            {
+              "date": "2025-11-01",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-11-02",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-11-03",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-11-04",
+              "contributionCount": 1,
+              "weekday": 2
+            },
+            {
+              "date": "2025-11-05",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-11-06",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-11-07",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-11-08",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-11-09",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-11-10",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-11-11",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-11-12",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-11-13",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-11-14",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-11-15",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-11-16",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-11-17",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-11-18",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-11-19",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-11-20",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-11-21",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-11-22",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-11-23",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-11-24",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-11-25",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-11-26",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-11-27",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-11-28",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-11-29",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-11-30",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-12-01",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-12-02",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-12-03",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-12-04",
+              "contributionCount": 2,
+              "weekday": 4
+            },
+            {
+              "date": "2025-12-05",
+              "contributionCount": 1,
+              "weekday": 5
+            },
+            {
+              "date": "2025-12-06",
+              "contributionCount": 1,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-12-07",
+              "contributionCount": 1,
+              "weekday": 0
+            },
+            {
+              "date": "2025-12-08",
+              "contributionCount": 1,
+              "weekday": 1
+            },
+            {
+              "date": "2025-12-09",
+              "contributionCount": 3,
+              "weekday": 2
+            },
+            {
+              "date": "2025-12-10",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-12-11",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-12-12",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-12-13",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-12-14",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-12-15",
+              "contributionCount": 5,
+              "weekday": 1
+            },
+            {
+              "date": "2025-12-16",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-12-17",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-12-18",
+              "contributionCount": 4,
+              "weekday": 4
+            },
+            {
+              "date": "2025-12-19",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-12-20",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-12-21",
+              "contributionCount": 0,
+              "weekday": 0
+            },
+            {
+              "date": "2025-12-22",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-12-23",
+              "contributionCount": 0,
+              "weekday": 2
+            },
+            {
+              "date": "2025-12-24",
+              "contributionCount": 0,
+              "weekday": 3
+            },
+            {
+              "date": "2025-12-25",
+              "contributionCount": 0,
+              "weekday": 4
+            },
+            {
+              "date": "2025-12-26",
+              "contributionCount": 0,
+              "weekday": 5
+            },
+            {
+              "date": "2025-12-27",
+              "contributionCount": 0,
+              "weekday": 6
+            }
+          ]
+        },
+        {
+          "contributionDays": [
+            {
+              "date": "2025-12-28",
+              "contributionCount": 8,
+              "weekday": 0
+            },
+            {
+              "date": "2025-12-29",
+              "contributionCount": 0,
+              "weekday": 1
+            },
+            {
+              "date": "2025-12-30",
+              "contributionCount": 4,
+              "weekday": 2
+            },
+            {
+              "date": "2025-12-31",
+              "contributionCount": 1,
+              "weekday": 3
+            }
+          ]
+        }
+      ],
+      "topCommitRepos": [
+        {
+          "nameWithOwner": "Siborne/easy-codegen",
+          "count": 21
+        },
+        {
+          "nameWithOwner": "Siborne/easy-campus-link",
+          "count": 9
+        },
+        {
+          "nameWithOwner": "Siborne/Java-redis-server",
+          "count": 8
+        },
+        {
+          "nameWithOwner": "Siborne/Siborne.github.io",
+          "count": 5
+        },
+        {
+          "nameWithOwner": "Siborne/Siborne",
+          "count": 5
+        }
+      ],
+      "topPrRepos": [],
+      "topIssueRepos": [],
+      "focusProject": {
+        "nameWithOwner": "Siborne/easy-codegen",
+        "count": 21
+      }
+    },
+    "stars": {
+      "totalInYear": 25,
+      "totalAllTime": 137,
+      "reposInYear": [
+        {
+          "nameWithOwner": "dipakkr/awesome-ai-engineering",
+          "description": "🚀 A curated collection of AI engineering resources, roadmaps, tools, and projects covering LLMs, RAG, AI Agents, MCP, fine-tuning, evaluations, and production AI systems.",
+          "language": null,
+          "topics": [
+            "agentic-ai",
+            "ai-agents",
+            "ai-engineering",
+            "ai-projects",
+            "ai-resources",
+            "ai-tools",
+            "artificial-intelligence",
+            "awesome-lists",
+            "deep-learning",
+            "fine-tuning",
+            "generative-ai",
+            "large-language-models",
+            "learning-resources",
+            "llm",
+            "llmops",
+            "machine-learning",
+            "mcp",
+            "prompt-engineering",
+            "rag"
+          ],
+          "stars": 22747,
+          "forks": 4916,
+          "starredAt": "2025-12-11T03:05:58Z",
+          "url": "https://github.com/dipakkr/awesome-ai-engineering"
+        },
+        {
+          "nameWithOwner": "algorithmzuo/algorithm-journey",
+          "description": "左程云的算法和数据结构通关课",
+          "language": "Java",
+          "topics": [],
+          "stars": 3587,
+          "forks": 780,
+          "starredAt": "2025-11-23T12:53:20Z",
+          "url": "https://github.com/algorithmzuo/algorithm-journey"
+        },
+        {
+          "nameWithOwner": "qishibo/AnotherRedisDesktopManager",
+          "description": "🚀🚀🚀A faster, better and more stable Redis desktop manager [GUI client], compatible with Linux, Windows, Mac.",
+          "language": "JavaScript",
+          "topics": [
+            "redis-desktop-manager",
+            "redis-cluster",
+            "redis-gui",
+            "redis-client",
+            "redis"
+          ],
+          "stars": 34887,
+          "forks": 2725,
+          "starredAt": "2025-11-04T12:21:06Z",
+          "url": "https://github.com/qishibo/AnotherRedisDesktopManager"
+        },
+        {
+          "nameWithOwner": "crisxuan/bestJavaer",
+          "description": "现在这个 repo 它已转型为 cxuan-ai-labs：一个普通开发者在 AI 时代的个人实验室，用来记录 AI 文章、工具资源、Agent 实验、模型观察、踩坑复盘，以及一些未必成熟但真实有趣的 AI 作品。旧 Java 内容已归档保留，新主线转向 AI。",
+          "language": "JavaScript",
+          "topics": [],
+          "stars": 6621,
+          "forks": 1320,
+          "starredAt": "2025-09-27T07:30:29Z",
+          "url": "https://github.com/crisxuan/bestJavaer"
+        },
+        {
+          "nameWithOwner": "wususu/effective-resourses",
+          "description": " :book:学习资源整合",
+          "language": "PHP",
+          "topics": [],
+          "stars": 2968,
+          "forks": 976,
+          "starredAt": "2025-09-27T07:30:08Z",
+          "url": "https://github.com/wususu/effective-resourses"
+        },
+        {
+          "nameWithOwner": "catppuccin/nilesoft-shell",
+          "description": "📃  Soothing pastel theme for Nilesoft Shell",
+          "language": "NWScript",
+          "topics": [
+            "catppuccin",
+            "nilesoft-shell",
+            "shell",
+            "theme",
+            "hacktoberfest"
+          ],
+          "stars": 307,
+          "forks": 11,
+          "starredAt": "2025-09-22T10:53:07Z",
+          "url": "https://github.com/catppuccin/nilesoft-shell"
+        },
+        {
+          "nameWithOwner": "doocs/technical-books",
+          "description": "😆 国内外互联网技术大牛们都写了哪些书籍：计算机基础、网络、前端、后端、数据库、架构、大数据、深度学习...",
+          "language": "TypeScript",
+          "topics": [
+            "technical",
+            "book-list",
+            "front-end",
+            "back-end",
+            "database",
+            "architecture",
+            "doocs"
+          ],
+          "stars": 7030,
+          "forks": 1080,
+          "starredAt": "2025-09-15T09:08:27Z",
+          "url": "https://github.com/doocs/technical-books"
+        },
+        {
+          "nameWithOwner": "starcwang/easy_javadoc",
+          "description": "IntelliJ IDEA 插件，自动生成javadoc文档注释",
+          "language": "Java",
+          "topics": [],
+          "stars": 2904,
+          "forks": 144,
+          "starredAt": "2025-09-09T09:07:04Z",
+          "url": "https://github.com/starcwang/easy_javadoc"
+        },
+        {
+          "nameWithOwner": "2754LM/oj_helper",
+          "description": "一款帮助你查询各大oj信息的应用。",
+          "language": "Dart",
+          "topics": [],
+          "stars": 169,
+          "forks": 8,
+          "starredAt": "2025-08-24T05:58:54Z",
+          "url": "https://github.com/2754LM/oj_helper"
+        },
+        {
+          "nameWithOwner": "SSHeRun/CS-Xmind-Note",
+          "description": "计算机专业课（408）思维导图和笔记：计算机组成原理（第五版 王爱英），数据结构（王道），计算机网络（第七版 谢希仁），操作系统（第四版 汤小丹）",
+          "language": null,
+          "topics": [],
+          "stars": 10894,
+          "forks": 2094,
+          "starredAt": "2025-08-14T18:38:42Z",
+          "url": "https://github.com/SSHeRun/CS-Xmind-Note"
+        },
+        {
+          "nameWithOwner": "tvvocold/How-To-Ask-Questions-The-Smart-Way",
+          "description": "How To Ask Questions The Smart Way 《提问的智慧》中文版",
+          "language": null,
+          "topics": [],
+          "stars": 3267,
+          "forks": 329,
+          "starredAt": "2025-07-29T15:30:52Z",
+          "url": "https://github.com/tvvocold/How-To-Ask-Questions-The-Smart-Way"
+        },
+        {
+          "nameWithOwner": "skywind3000/preserve-cd",
+          "description": "Game Preservation Project",
+          "language": null,
+          "topics": [],
+          "stars": 7049,
+          "forks": 755,
+          "starredAt": "2025-06-18T05:22:03Z",
+          "url": "https://github.com/skywind3000/preserve-cd"
+        },
+        {
+          "nameWithOwner": "shimohq/chinese-programmer-wrong-pronunciation",
+          "description": "中国程序员容易发音错误的单词",
+          "language": "JavaScript",
+          "topics": [
+            "pronunciation",
+            "documentation",
+            "spelling",
+            "chinese-programmers"
+          ],
+          "stars": 23381,
+          "forks": 1587,
+          "starredAt": "2025-05-24T08:17:57Z",
+          "url": "https://github.com/shimohq/chinese-programmer-wrong-pronunciation"
+        },
+        {
+          "nameWithOwner": "GitHubDaily/GitHubDaily",
+          "description": "坚持分享 GitHub 上高质量、有趣实用的开源技术教程、开发者工具、编程网站、技术资讯。A list cool, interesting projects of GitHub.",
+          "language": null,
+          "topics": [
+            "github",
+            "open-source",
+            "ai",
+            "java",
+            "python",
+            "web",
+            "javascript",
+            "frontend",
+            "backend",
+            "developer-tools",
+            "tutorials",
+            "algorithms-and-data-structures",
+            "markdown",
+            "linux",
+            "development",
+            "kubernetes"
+          ],
+          "stars": 48753,
+          "forks": 4721,
+          "starredAt": "2025-05-22T09:25:16Z",
+          "url": "https://github.com/GitHubDaily/GitHubDaily"
+        },
+        {
+          "nameWithOwner": "airbnb/javascript",
+          "description": "JavaScript Style Guide",
+          "language": "JavaScript",
+          "topics": [
+            "javascript",
+            "eslint",
+            "naming-conventions",
+            "arrow-functions",
+            "style-guide",
+            "style-linter",
+            "es6",
+            "es2015",
+            "linting",
+            "styleguide",
+            "es2016",
+            "es2017",
+            "es2018",
+            "tc39"
+          ],
+          "stars": 148000,
+          "forks": 26428,
+          "starredAt": "2025-05-22T04:16:02Z",
+          "url": "https://github.com/airbnb/javascript"
+        },
+        {
+          "nameWithOwner": "ruanyf/free-books",
+          "description": "互联网上的免费书籍",
+          "language": null,
+          "topics": [],
+          "stars": 16116,
+          "forks": 2618,
+          "starredAt": "2025-05-22T01:30:57Z",
+          "url": "https://github.com/ruanyf/free-books"
+        },
+        {
+          "nameWithOwner": "qianguyihao/blog-list",
+          "description": "中文博客琅琊榜，只收录精品独立博客",
+          "language": null,
+          "topics": [],
+          "stars": 2848,
+          "forks": 139,
+          "starredAt": "2025-05-22T01:30:39Z",
+          "url": "https://github.com/qianguyihao/blog-list"
+        },
+        {
+          "nameWithOwner": "dunwu/db-tutorial",
+          "description": "📚 后端程序员应该掌握的主流数据库知识",
+          "language": "Java",
+          "topics": [
+            "database",
+            "sql",
+            "nosql",
+            "mysql",
+            "db",
+            "mongodb",
+            "elasticsearch",
+            "redis",
+            "hbase"
+          ],
+          "stars": 5385,
+          "forks": 650,
+          "starredAt": "2025-05-22T01:30:29Z",
+          "url": "https://github.com/dunwu/db-tutorial"
+        },
+        {
+          "nameWithOwner": "elder-frog/OpenCourseCatalog",
+          "description": "Bilibili 公开课目录",
+          "language": null,
+          "topics": [
+            "awesome-opencourse",
+            "open-course",
+            "catelog"
+          ],
+          "stars": 9370,
+          "forks": 711,
+          "starredAt": "2025-05-22T01:30:25Z",
+          "url": "https://github.com/elder-frog/OpenCourseCatalog"
+        },
+        {
+          "nameWithOwner": "ionic-team/ionic-framework",
+          "description": "A powerful cross-platform UI toolkit for building native-quality iOS, Android, and Progressive Web Apps with HTML, CSS, and JavaScript.",
+          "language": "TypeScript",
+          "topics": [
+            "ionic",
+            "mobile",
+            "framework",
+            "angular",
+            "javascript",
+            "frontend",
+            "pwa",
+            "typescript",
+            "web",
+            "stencil",
+            "stenciljs",
+            "capacitor",
+            "react",
+            "vue",
+            "webcomponents",
+            "ios",
+            "material-design",
+            "ui-components"
+          ],
+          "stars": 52830,
+          "forks": 13292,
+          "starredAt": "2025-05-22T01:15:25Z",
+          "url": "https://github.com/ionic-team/ionic-framework"
+        },
+        {
+          "nameWithOwner": "ljianshu/Blog",
+          "description": "关注基础知识，打造优质前端博客，公众号[前端工匠]的作者",
+          "language": "JavaScript",
+          "topics": [
+            "vue",
+            "javascript",
+            "css",
+            "ajax"
+          ],
+          "stars": 7893,
+          "forks": 1165,
+          "starredAt": "2025-05-22T01:14:09Z",
+          "url": "https://github.com/ljianshu/Blog"
+        },
+        {
+          "nameWithOwner": "alovajs/alova",
+          "description": "A fullstack request strategy library. It requests as scenarios, not single calls, across web and server frameworks",
+          "language": "TypeScript",
+          "topics": [
+            "hooks",
+            "typescript",
+            "vuejs",
+            "xmlhttprequest",
+            "reactjs",
+            "svelte",
+            "axios",
+            "fetch-api",
+            "request",
+            "alova",
+            "superagent",
+            "ajax",
+            "solid",
+            "nextjs",
+            "nuxtjs",
+            "bff",
+            "ssr",
+            "taro",
+            "uniapp"
+          ],
+          "stars": 4026,
+          "forks": 149,
+          "starredAt": "2025-05-22T01:13:44Z",
+          "url": "https://github.com/alovajs/alova"
+        },
+        {
+          "nameWithOwner": "xiaolincoder/CS-Base",
+          "description": "图解计算机网络、操作系统、计算机组成、数据库，共 1000 张图 + 50 万字，破除晦涩难懂的计算机基础知识，让天下没有难懂的八股文！🚀 在线阅读：https://xiaolincoding.com  ",
+          "language": null,
+          "topics": [
+            "java",
+            "cpp",
+            "python",
+            "c",
+            "golang",
+            "linux",
+            "network",
+            "tcp"
+          ],
+          "stars": 18699,
+          "forks": 2130,
+          "starredAt": "2025-05-22T01:12:27Z",
+          "url": "https://github.com/xiaolincoder/CS-Base"
+        },
+        {
+          "nameWithOwner": "Anduin2017/HowToCook",
+          "description": "Programmer's guide about how to cook at home.",
+          "language": null,
+          "topics": [
+            "cookbook",
+            "recipes",
+            "cooking",
+            "dishes",
+            "chinese"
+          ],
+          "stars": 104971,
+          "forks": 11247,
+          "starredAt": "2025-04-18T09:40:28Z",
+          "url": "https://github.com/Anduin2017/HowToCook"
+        },
+        {
+          "nameWithOwner": "readest/readest",
+          "description": "Readest is a modern, feature-rich ebook reader designed for avid readers offering seamless cross-platform access, powerful tools, and an intuitive interface to elevate your reading experience.",
+          "language": "TypeScript",
+          "topics": [
+            "ebook",
+            "ebook-reader",
+            "epub",
+            "foliate",
+            "nextjs",
+            "reader",
+            "tauri",
+            "tts",
+            "cross-platform",
+            "sync",
+            "koreader",
+            "pdf",
+            "opds",
+            "webdav",
+            "calibre",
+            "koreader-plugin",
+            "kindle",
+            "mobi",
+            "crosspoint-plugin",
+            "calibre-plugin"
+          ],
+          "stars": 27572,
+          "forks": 2076,
+          "starredAt": "2025-01-17T05:40:34Z",
+          "url": "https://github.com/readest/readest"
+        }
+      ],
+      "byYear": {
+        "2025": 25,
+        "2026": 112
+      },
+      "byMonthInYear": [
+        {
+          "month": "2025-01",
+          "count": 1,
+          "topRepo": {
+            "nameWithOwner": "readest/readest",
+            "stars": 27572,
+            "url": "https://github.com/readest/readest"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "readest/readest",
+              "stars": 27572,
+              "url": "https://github.com/readest/readest"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-01-17T05:40:34Z",
+              "nameWithOwner": "readest/readest",
+              "stars": 27572,
+              "url": "https://github.com/readest/readest"
+            }
+          ]
+        },
+        {
+          "month": "2025-02",
+          "count": 0,
+          "topRepo": null,
+          "repos": [],
+          "events": []
+        },
+        {
+          "month": "2025-03",
+          "count": 0,
+          "topRepo": null,
+          "repos": [],
+          "events": []
+        },
+        {
+          "month": "2025-04",
+          "count": 1,
+          "topRepo": {
+            "nameWithOwner": "Anduin2017/HowToCook",
+            "stars": 104971,
+            "url": "https://github.com/Anduin2017/HowToCook"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "Anduin2017/HowToCook",
+              "stars": 104971,
+              "url": "https://github.com/Anduin2017/HowToCook"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-04-18T09:40:28Z",
+              "nameWithOwner": "Anduin2017/HowToCook",
+              "stars": 104971,
+              "url": "https://github.com/Anduin2017/HowToCook"
+            }
+          ]
+        },
+        {
+          "month": "2025-05",
+          "count": 11,
+          "topRepo": {
+            "nameWithOwner": "airbnb/javascript",
+            "stars": 148000,
+            "url": "https://github.com/airbnb/javascript"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "airbnb/javascript",
+              "stars": 148000,
+              "url": "https://github.com/airbnb/javascript"
+            },
+            {
+              "nameWithOwner": "ionic-team/ionic-framework",
+              "stars": 52830,
+              "url": "https://github.com/ionic-team/ionic-framework"
+            },
+            {
+              "nameWithOwner": "GitHubDaily/GitHubDaily",
+              "stars": 48753,
+              "url": "https://github.com/GitHubDaily/GitHubDaily"
+            },
+            {
+              "nameWithOwner": "shimohq/chinese-programmer-wrong-pronunciation",
+              "stars": 23381,
+              "url": "https://github.com/shimohq/chinese-programmer-wrong-pronunciation"
+            },
+            {
+              "nameWithOwner": "xiaolincoder/CS-Base",
+              "stars": 18699,
+              "url": "https://github.com/xiaolincoder/CS-Base"
+            },
+            {
+              "nameWithOwner": "ruanyf/free-books",
+              "stars": 16116,
+              "url": "https://github.com/ruanyf/free-books"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-05-22T01:12:27Z",
+              "nameWithOwner": "xiaolincoder/CS-Base",
+              "stars": 18699,
+              "url": "https://github.com/xiaolincoder/CS-Base"
+            },
+            {
+              "starredAt": "2025-05-22T01:13:44Z",
+              "nameWithOwner": "alovajs/alova",
+              "stars": 4026,
+              "url": "https://github.com/alovajs/alova"
+            },
+            {
+              "starredAt": "2025-05-22T01:14:09Z",
+              "nameWithOwner": "ljianshu/Blog",
+              "stars": 7893,
+              "url": "https://github.com/ljianshu/Blog"
+            },
+            {
+              "starredAt": "2025-05-22T01:15:25Z",
+              "nameWithOwner": "ionic-team/ionic-framework",
+              "stars": 52830,
+              "url": "https://github.com/ionic-team/ionic-framework"
+            },
+            {
+              "starredAt": "2025-05-22T01:30:25Z",
+              "nameWithOwner": "elder-frog/OpenCourseCatalog",
+              "stars": 9370,
+              "url": "https://github.com/elder-frog/OpenCourseCatalog"
+            },
+            {
+              "starredAt": "2025-05-22T01:30:29Z",
+              "nameWithOwner": "dunwu/db-tutorial",
+              "stars": 5385,
+              "url": "https://github.com/dunwu/db-tutorial"
+            },
+            {
+              "starredAt": "2025-05-22T01:30:39Z",
+              "nameWithOwner": "qianguyihao/blog-list",
+              "stars": 2848,
+              "url": "https://github.com/qianguyihao/blog-list"
+            },
+            {
+              "starredAt": "2025-05-22T01:30:57Z",
+              "nameWithOwner": "ruanyf/free-books",
+              "stars": 16116,
+              "url": "https://github.com/ruanyf/free-books"
+            },
+            {
+              "starredAt": "2025-05-22T04:16:02Z",
+              "nameWithOwner": "airbnb/javascript",
+              "stars": 148000,
+              "url": "https://github.com/airbnb/javascript"
+            },
+            {
+              "starredAt": "2025-05-22T09:25:16Z",
+              "nameWithOwner": "GitHubDaily/GitHubDaily",
+              "stars": 48753,
+              "url": "https://github.com/GitHubDaily/GitHubDaily"
+            },
+            {
+              "starredAt": "2025-05-24T08:17:57Z",
+              "nameWithOwner": "shimohq/chinese-programmer-wrong-pronunciation",
+              "stars": 23381,
+              "url": "https://github.com/shimohq/chinese-programmer-wrong-pronunciation"
+            }
+          ]
+        },
+        {
+          "month": "2025-06",
+          "count": 1,
+          "topRepo": {
+            "nameWithOwner": "skywind3000/preserve-cd",
+            "stars": 7049,
+            "url": "https://github.com/skywind3000/preserve-cd"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "skywind3000/preserve-cd",
+              "stars": 7049,
+              "url": "https://github.com/skywind3000/preserve-cd"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-06-18T05:22:03Z",
+              "nameWithOwner": "skywind3000/preserve-cd",
+              "stars": 7049,
+              "url": "https://github.com/skywind3000/preserve-cd"
+            }
+          ]
+        },
+        {
+          "month": "2025-07",
+          "count": 1,
+          "topRepo": {
+            "nameWithOwner": "tvvocold/How-To-Ask-Questions-The-Smart-Way",
+            "stars": 3267,
+            "url": "https://github.com/tvvocold/How-To-Ask-Questions-The-Smart-Way"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "tvvocold/How-To-Ask-Questions-The-Smart-Way",
+              "stars": 3267,
+              "url": "https://github.com/tvvocold/How-To-Ask-Questions-The-Smart-Way"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-07-29T15:30:52Z",
+              "nameWithOwner": "tvvocold/How-To-Ask-Questions-The-Smart-Way",
+              "stars": 3267,
+              "url": "https://github.com/tvvocold/How-To-Ask-Questions-The-Smart-Way"
+            }
+          ]
+        },
+        {
+          "month": "2025-08",
+          "count": 2,
+          "topRepo": {
+            "nameWithOwner": "SSHeRun/CS-Xmind-Note",
+            "stars": 10894,
+            "url": "https://github.com/SSHeRun/CS-Xmind-Note"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "SSHeRun/CS-Xmind-Note",
+              "stars": 10894,
+              "url": "https://github.com/SSHeRun/CS-Xmind-Note"
+            },
+            {
+              "nameWithOwner": "2754LM/oj_helper",
+              "stars": 169,
+              "url": "https://github.com/2754LM/oj_helper"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-08-14T18:38:42Z",
+              "nameWithOwner": "SSHeRun/CS-Xmind-Note",
+              "stars": 10894,
+              "url": "https://github.com/SSHeRun/CS-Xmind-Note"
+            },
+            {
+              "starredAt": "2025-08-24T05:58:54Z",
+              "nameWithOwner": "2754LM/oj_helper",
+              "stars": 169,
+              "url": "https://github.com/2754LM/oj_helper"
+            }
+          ]
+        },
+        {
+          "month": "2025-09",
+          "count": 5,
+          "topRepo": {
+            "nameWithOwner": "doocs/technical-books",
+            "stars": 7030,
+            "url": "https://github.com/doocs/technical-books"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "doocs/technical-books",
+              "stars": 7030,
+              "url": "https://github.com/doocs/technical-books"
+            },
+            {
+              "nameWithOwner": "crisxuan/bestJavaer",
+              "stars": 6621,
+              "url": "https://github.com/crisxuan/bestJavaer"
+            },
+            {
+              "nameWithOwner": "wususu/effective-resourses",
+              "stars": 2968,
+              "url": "https://github.com/wususu/effective-resourses"
+            },
+            {
+              "nameWithOwner": "starcwang/easy_javadoc",
+              "stars": 2904,
+              "url": "https://github.com/starcwang/easy_javadoc"
+            },
+            {
+              "nameWithOwner": "catppuccin/nilesoft-shell",
+              "stars": 307,
+              "url": "https://github.com/catppuccin/nilesoft-shell"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-09-09T09:07:04Z",
+              "nameWithOwner": "starcwang/easy_javadoc",
+              "stars": 2904,
+              "url": "https://github.com/starcwang/easy_javadoc"
+            },
+            {
+              "starredAt": "2025-09-15T09:08:27Z",
+              "nameWithOwner": "doocs/technical-books",
+              "stars": 7030,
+              "url": "https://github.com/doocs/technical-books"
+            },
+            {
+              "starredAt": "2025-09-22T10:53:07Z",
+              "nameWithOwner": "catppuccin/nilesoft-shell",
+              "stars": 307,
+              "url": "https://github.com/catppuccin/nilesoft-shell"
+            },
+            {
+              "starredAt": "2025-09-27T07:30:08Z",
+              "nameWithOwner": "wususu/effective-resourses",
+              "stars": 2968,
+              "url": "https://github.com/wususu/effective-resourses"
+            },
+            {
+              "starredAt": "2025-09-27T07:30:29Z",
+              "nameWithOwner": "crisxuan/bestJavaer",
+              "stars": 6621,
+              "url": "https://github.com/crisxuan/bestJavaer"
+            }
+          ]
+        },
+        {
+          "month": "2025-10",
+          "count": 0,
+          "topRepo": null,
+          "repos": [],
+          "events": []
+        },
+        {
+          "month": "2025-11",
+          "count": 2,
+          "topRepo": {
+            "nameWithOwner": "qishibo/AnotherRedisDesktopManager",
+            "stars": 34887,
+            "url": "https://github.com/qishibo/AnotherRedisDesktopManager"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "qishibo/AnotherRedisDesktopManager",
+              "stars": 34887,
+              "url": "https://github.com/qishibo/AnotherRedisDesktopManager"
+            },
+            {
+              "nameWithOwner": "algorithmzuo/algorithm-journey",
+              "stars": 3587,
+              "url": "https://github.com/algorithmzuo/algorithm-journey"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-11-04T12:21:06Z",
+              "nameWithOwner": "qishibo/AnotherRedisDesktopManager",
+              "stars": 34887,
+              "url": "https://github.com/qishibo/AnotherRedisDesktopManager"
+            },
+            {
+              "starredAt": "2025-11-23T12:53:20Z",
+              "nameWithOwner": "algorithmzuo/algorithm-journey",
+              "stars": 3587,
+              "url": "https://github.com/algorithmzuo/algorithm-journey"
+            }
+          ]
+        },
+        {
+          "month": "2025-12",
+          "count": 1,
+          "topRepo": {
+            "nameWithOwner": "dipakkr/awesome-ai-engineering",
+            "stars": 22747,
+            "url": "https://github.com/dipakkr/awesome-ai-engineering"
+          },
+          "repos": [
+            {
+              "nameWithOwner": "dipakkr/awesome-ai-engineering",
+              "stars": 22747,
+              "url": "https://github.com/dipakkr/awesome-ai-engineering"
+            }
+          ],
+          "events": [
+            {
+              "starredAt": "2025-12-11T03:05:58Z",
+              "nameWithOwner": "dipakkr/awesome-ai-engineering",
+              "stars": 22747,
+              "url": "https://github.com/dipakkr/awesome-ai-engineering"
+            }
+          ]
+        }
+      ],
+      "byHourLocalInYear": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        1,
+        1,
+        3,
+        0,
+        2,
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "topLanguagesInYear": [
+        {
+          "name": "JavaScript",
+          "count": 5
+        },
+        {
+          "name": "TypeScript",
+          "count": 4
+        },
+        {
+          "name": "Java",
+          "count": 3
+        },
+        {
+          "name": "PHP",
+          "count": 1
+        },
+        {
+          "name": "NWScript",
+          "count": 1
+        },
+        {
+          "name": "Dart",
+          "count": 1
+        }
+      ],
+      "topTopicsInYear": [
+        {
+          "name": "javascript",
+          "count": 4
+        },
+        {
+          "name": "redis",
+          "count": 2
+        },
+        {
+          "name": "database",
+          "count": 2
+        },
+        {
+          "name": "java",
+          "count": 2
+        },
+        {
+          "name": "python",
+          "count": 2
+        },
+        {
+          "name": "web",
+          "count": 2
+        },
+        {
+          "name": "frontend",
+          "count": 2
+        },
+        {
+          "name": "linux",
+          "count": 2
+        },
+        {
+          "name": "typescript",
+          "count": 2
+        },
+        {
+          "name": "vue",
+          "count": 2
+        },
+        {
+          "name": "ajax",
+          "count": 2
+        },
+        {
+          "name": "nextjs",
+          "count": 2
+        },
+        {
+          "name": "agentic-ai",
+          "count": 1
+        },
+        {
+          "name": "ai-agents",
+          "count": 1
+        },
+        {
+          "name": "ai-engineering",
+          "count": 1
+        },
+        {
+          "name": "ai-projects",
+          "count": 1
+        },
+        {
+          "name": "ai-resources",
+          "count": 1
+        },
+        {
+          "name": "ai-tools",
+          "count": 1
+        },
+        {
+          "name": "artificial-intelligence",
+          "count": 1
+        },
+        {
+          "name": "awesome-lists",
+          "count": 1
+        },
+        {
+          "name": "deep-learning",
+          "count": 1
+        },
+        {
+          "name": "fine-tuning",
+          "count": 1
+        },
+        {
+          "name": "generative-ai",
+          "count": 1
+        },
+        {
+          "name": "large-language-models",
+          "count": 1
+        }
+      ],
+      "topStarredReposInYear": [
+        {
+          "nameWithOwner": "airbnb/javascript",
+          "stars": 148000,
+          "language": "JavaScript",
+          "starredAt": "2025-05-22T04:16:02Z",
+          "url": "https://github.com/airbnb/javascript"
+        },
+        {
+          "nameWithOwner": "Anduin2017/HowToCook",
+          "stars": 104971,
+          "language": null,
+          "starredAt": "2025-04-18T09:40:28Z",
+          "url": "https://github.com/Anduin2017/HowToCook"
+        },
+        {
+          "nameWithOwner": "ionic-team/ionic-framework",
+          "stars": 52830,
+          "language": "TypeScript",
+          "starredAt": "2025-05-22T01:15:25Z",
+          "url": "https://github.com/ionic-team/ionic-framework"
+        },
+        {
+          "nameWithOwner": "GitHubDaily/GitHubDaily",
+          "stars": 48753,
+          "language": null,
+          "starredAt": "2025-05-22T09:25:16Z",
+          "url": "https://github.com/GitHubDaily/GitHubDaily"
+        },
+        {
+          "nameWithOwner": "qishibo/AnotherRedisDesktopManager",
+          "stars": 34887,
+          "language": "JavaScript",
+          "starredAt": "2025-11-04T12:21:06Z",
+          "url": "https://github.com/qishibo/AnotherRedisDesktopManager"
+        },
+        {
+          "nameWithOwner": "readest/readest",
+          "stars": 27572,
+          "language": "TypeScript",
+          "starredAt": "2025-01-17T05:40:34Z",
+          "url": "https://github.com/readest/readest"
+        },
+        {
+          "nameWithOwner": "shimohq/chinese-programmer-wrong-pronunciation",
+          "stars": 23381,
+          "language": "JavaScript",
+          "starredAt": "2025-05-24T08:17:57Z",
+          "url": "https://github.com/shimohq/chinese-programmer-wrong-pronunciation"
+        },
+        {
+          "nameWithOwner": "dipakkr/awesome-ai-engineering",
+          "stars": 22747,
+          "language": null,
+          "starredAt": "2025-12-11T03:05:58Z",
+          "url": "https://github.com/dipakkr/awesome-ai-engineering"
+        },
+        {
+          "nameWithOwner": "xiaolincoder/CS-Base",
+          "stars": 18699,
+          "language": null,
+          "starredAt": "2025-05-22T01:12:27Z",
+          "url": "https://github.com/xiaolincoder/CS-Base"
+        },
+        {
+          "nameWithOwner": "ruanyf/free-books",
+          "stars": 16116,
+          "language": null,
+          "starredAt": "2025-05-22T01:30:57Z",
+          "url": "https://github.com/ruanyf/free-books"
+        },
+        {
+          "nameWithOwner": "SSHeRun/CS-Xmind-Note",
+          "stars": 10894,
+          "language": null,
+          "starredAt": "2025-08-14T18:38:42Z",
+          "url": "https://github.com/SSHeRun/CS-Xmind-Note"
+        },
+        {
+          "nameWithOwner": "elder-frog/OpenCourseCatalog",
+          "stars": 9370,
+          "language": null,
+          "starredAt": "2025-05-22T01:30:25Z",
+          "url": "https://github.com/elder-frog/OpenCourseCatalog"
+        },
+        {
+          "nameWithOwner": "ljianshu/Blog",
+          "stars": 7893,
+          "language": "JavaScript",
+          "starredAt": "2025-05-22T01:14:09Z",
+          "url": "https://github.com/ljianshu/Blog"
+        },
+        {
+          "nameWithOwner": "skywind3000/preserve-cd",
+          "stars": 7049,
+          "language": null,
+          "starredAt": "2025-06-18T05:22:03Z",
+          "url": "https://github.com/skywind3000/preserve-cd"
+        },
+        {
+          "nameWithOwner": "doocs/technical-books",
+          "stars": 7030,
+          "language": "TypeScript",
+          "starredAt": "2025-09-15T09:08:27Z",
+          "url": "https://github.com/doocs/technical-books"
+        },
+        {
+          "nameWithOwner": "crisxuan/bestJavaer",
+          "stars": 6621,
+          "language": "JavaScript",
+          "starredAt": "2025-09-27T07:30:29Z",
+          "url": "https://github.com/crisxuan/bestJavaer"
+        },
+        {
+          "nameWithOwner": "dunwu/db-tutorial",
+          "stars": 5385,
+          "language": "Java",
+          "starredAt": "2025-05-22T01:30:29Z",
+          "url": "https://github.com/dunwu/db-tutorial"
+        },
+        {
+          "nameWithOwner": "alovajs/alova",
+          "stars": 4026,
+          "language": "TypeScript",
+          "starredAt": "2025-05-22T01:13:44Z",
+          "url": "https://github.com/alovajs/alova"
+        },
+        {
+          "nameWithOwner": "algorithmzuo/algorithm-journey",
+          "stars": 3587,
+          "language": "Java",
+          "starredAt": "2025-11-23T12:53:20Z",
+          "url": "https://github.com/algorithmzuo/algorithm-journey"
+        },
+        {
+          "nameWithOwner": "tvvocold/How-To-Ask-Questions-The-Smart-Way",
+          "stars": 3267,
+          "language": null,
+          "starredAt": "2025-07-29T15:30:52Z",
+          "url": "https://github.com/tvvocold/How-To-Ask-Questions-The-Smart-Way"
+        }
+      ],
+      "firstStarInYear": {
+        "starredAt": "2025-01-17T05:40:34Z",
+        "repo": "readest/readest",
+        "url": "https://github.com/readest/readest"
+      },
+      "latestStarInYear": {
+        "starredAt": "2025-12-11T03:05:58Z",
+        "repo": "dipakkr/awesome-ai-engineering",
+        "url": "https://github.com/dipakkr/awesome-ai-engineering"
+      }
+    },
+    "discoveries": {
+      "newTopics": [
+        {
+          "topic": "database",
+          "count2025": 2,
+          "countBefore": 0
+        },
+        {
+          "topic": "web",
+          "count2025": 2,
+          "countBefore": 0
+        },
+        {
+          "topic": "ajax",
+          "count2025": 2,
+          "countBefore": 0
+        },
+        {
+          "topic": "nextjs",
+          "count2025": 2,
+          "countBefore": 0
+        }
+      ],
+      "risingTopics": [
+        {
+          "topic": "redis",
+          "count2025": 2,
+          "countBefore": 1,
+          "ratio": 2.0
+        },
+        {
+          "topic": "frontend",
+          "count2025": 2,
+          "countBefore": 1,
+          "ratio": 2.0
+        }
+      ],
+      "newLanguages": []
+    },
+    "categories": {
+      "definitions": [
+        {
+          "key": "web",
+          "label": "Web / 前端",
+          "emoji": "🕸️",
+          "color": "#d29922",
+          "description": "TypeScript、UI、Web frameworks",
+          "count": 5,
+          "totalStars": 148389,
+          "repos": [
+            {
+              "nameWithOwner": "ionic-team/ionic-framework",
+              "stars": 52830,
+              "language": "TypeScript",
+              "url": "https://github.com/ionic-team/ionic-framework"
+            },
+            {
+              "nameWithOwner": "GitHubDaily/GitHubDaily",
+              "stars": 48753,
+              "language": null,
+              "url": "https://github.com/GitHubDaily/GitHubDaily"
+            },
+            {
+              "nameWithOwner": "qishibo/AnotherRedisDesktopManager",
+              "stars": 34887,
+              "language": "JavaScript",
+              "url": "https://github.com/qishibo/AnotherRedisDesktopManager"
+            },
+            {
+              "nameWithOwner": "ljianshu/Blog",
+              "stars": 7893,
+              "language": "JavaScript",
+              "url": "https://github.com/ljianshu/Blog"
+            },
+            {
+              "nameWithOwner": "alovajs/alova",
+              "stars": 4026,
+              "language": "TypeScript",
+              "url": "https://github.com/alovajs/alova"
+            }
+          ]
+        },
+        {
+          "key": "db",
+          "label": "数据库 / 查询引擎",
+          "emoji": "🗄️",
+          "color": "#ffcc66",
+          "description": "SQL/OLAP/存储/索引/查询优化",
+          "count": 3,
+          "totalStars": 160415,
+          "repos": [
+            {
+              "nameWithOwner": "airbnb/javascript",
+              "stars": 148000,
+              "language": "JavaScript",
+              "url": "https://github.com/airbnb/javascript"
+            },
+            {
+              "nameWithOwner": "doocs/technical-books",
+              "stars": 7030,
+              "language": "TypeScript",
+              "url": "https://github.com/doocs/technical-books"
+            },
+            {
+              "nameWithOwner": "dunwu/db-tutorial",
+              "stars": 5385,
+              "language": "Java",
+              "url": "https://github.com/dunwu/db-tutorial"
+            }
+          ]
+        },
+        {
+          "key": "learning",
+          "label": "学习资料 / Awesome",
+          "emoji": "📚",
+          "color": "#58a6ff",
+          "description": "教程、手册、awesome lists、from-scratch",
+          "count": 2,
+          "totalStars": 114341,
+          "repos": [
+            {
+              "nameWithOwner": "Anduin2017/HowToCook",
+              "stars": 104971,
+              "language": null,
+              "url": "https://github.com/Anduin2017/HowToCook"
+            },
+            {
+              "nameWithOwner": "elder-frog/OpenCourseCatalog",
+              "stars": 9370,
+              "language": null,
+              "url": "https://github.com/elder-frog/OpenCourseCatalog"
+            }
+          ]
+        },
+        {
+          "key": "desktop",
+          "label": "桌面 / 跨端客户端",
+          "emoji": "🖥️",
+          "color": "#7cf7ff",
+          "description": "Tauri、跨平台、应用层体验",
+          "count": 1,
+          "totalStars": 27572,
+          "repos": [
+            {
+              "nameWithOwner": "readest/readest",
+              "stars": 27572,
+              "language": "TypeScript",
+              "url": "https://github.com/readest/readest"
+            }
+          ]
+        },
+        {
+          "key": "llm",
+          "label": "LLM / 模型与推理",
+          "emoji": "🧬",
+          "color": "#ff4fd8",
+          "description": "LLM、transformers、推理与应用",
+          "count": 1,
+          "totalStars": 22747,
+          "repos": [
+            {
+              "nameWithOwner": "dipakkr/awesome-ai-engineering",
+              "stars": 22747,
+              "language": null,
+              "url": "https://github.com/dipakkr/awesome-ai-engineering"
+            }
+          ]
+        },
+        {
+          "key": "systems",
+          "label": "系统 / Runtime / 性能",
+          "emoji": "🧠",
+          "color": "#45f7c7",
+          "description": "Rust/C/C++/Zig、异步、WASM、编译与性能",
+          "count": 1,
+          "totalStars": 18699,
+          "repos": [
+            {
+              "nameWithOwner": "xiaolincoder/CS-Base",
+              "stars": 18699,
+              "language": null,
+              "url": "https://github.com/xiaolincoder/CS-Base"
+            }
+          ]
+        },
+        {
+          "key": "agents",
+          "label": "Agent / 工具调用",
+          "emoji": "🦾",
+          "color": "#bc8cff",
+          "description": "agent frameworks、tool calling、workflow",
+          "count": 1,
+          "totalStars": 6621,
+          "repos": [
+            {
+              "nameWithOwner": "crisxuan/bestJavaer",
+              "stars": 6621,
+              "language": "JavaScript",
+              "url": "https://github.com/crisxuan/bestJavaer"
+            }
+          ]
+        },
+        {
+          "key": "terminal",
+          "label": "终端 / 编辑器",
+          "emoji": "⌨️",
+          "color": "#c48bff",
+          "description": "CLI、terminal、neovim、效率工具",
+          "count": 1,
+          "totalStars": 307,
+          "repos": [
+            {
+              "nameWithOwner": "catppuccin/nilesoft-shell",
+              "stars": 307,
+              "language": "NWScript",
+              "url": "https://github.com/catppuccin/nilesoft-shell"
+            }
+          ]
+        }
+      ],
+      "starCountsInYear": {
+        "web": 5,
+        "db": 3,
+        "learning": 2,
+        "desktop": 1,
+        "llm": 1,
+        "systems": 1,
+        "agents": 1,
+        "terminal": 1
+      },
+      "radar": {
+        "web": 100,
+        "db": 60,
+        "learning": 40,
+        "desktop": 20,
+        "llm": 20,
+        "systems": 20,
+        "agents": 20,
+        "terminal": 20
+      },
+      "primaryTrack": "web",
+      "prCountsByCategory": {},
+      "prLinesByCategory": {}
+    },
+    "openSource": {
+      "mergedPrs": {
+        "total": 0,
+        "additions": 0,
+        "deletions": 0,
+        "lines": 0
+      },
+      "ossAward": null,
+      "biggestPr": null,
+      "latestPrCreated": null,
+      "highlights": [],
+      "externalContributedRepos": []
+    },
+    "specialDates": {
+      "holidayStars": [],
+      "deepNightPush90d": null
+    }
+  }
+}

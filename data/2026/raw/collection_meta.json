@@ -1,0 +1,14 @@
+{
+  "year": 2026,
+  "user": "Siborne",
+  "collectedAt": "2026-12-21T14:14:02.264895+00:00",
+  "sources": [
+    "contributed_repos_pages.json",
+    "contributions.json",
+    "events_90d.json",
+    "prs_2026_pages.json",
+    "starred_repos_pages.json",
+    "user.json",
+    "user_repos.json"
+  ]
+}

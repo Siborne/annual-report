@@ -1,0 +1,12 @@
+{
+  "name": "annual-report",
+  "version": "1.0.0",
+  "private": true,
+  "description": "年度放映厅 — Siborne 的 GitHub 年度报告归档与目录",
+  "license": "MIT",
+  "scripts": {
+    "build": "python scripts/build_site.py",
+    "serve": "python -m http.server 8080",
+    "generate": "python scripts/generate.py"
+  }
+}
