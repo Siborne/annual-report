@@ -146,6 +146,170 @@
         padding: clamp(48px, 9vw, 104px) 0 clamp(34px, 5vw, 56px);
       }
 
+      .hero-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+      }
+
+      .hero-copy {
+        min-width: 0;
+      }
+
+      .hero-now {
+        position: relative;
+        display: grid;
+        gap: 10px;
+        padding: clamp(18px, 2.2vw, 26px);
+        border-radius: 26px;
+        border: 1px solid rgba(234, 240, 255, 0.16);
+        background:
+          radial-gradient(420px 260px at 88% -10%, rgba(188, 140, 255, 0.2), transparent 70%),
+          linear-gradient(155deg, rgba(88, 166, 255, 0.14), rgba(9, 12, 21, 0.72) 52%, rgba(8, 11, 19, 0.82));
+        backdrop-filter: blur(14px);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        isolation: isolate;
+        transition: transform 420ms var(--ease), border-color 420ms var(--ease), box-shadow 420ms var(--ease);
+      }
+
+      .hero-now::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0;
+        background: radial-gradient(360px 220px at 20% 0%, rgba(88, 166, 255, 0.22), transparent 72%);
+        transition: opacity 420ms var(--ease);
+        pointer-events: none;
+      }
+
+      .hero-now:hover {
+        transform: translateY(-4px);
+        border-color: rgba(234, 240, 255, 0.3);
+        box-shadow: 0 40px 96px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .hero-now:hover::after {
+        opacity: 1;
+      }
+
+      .hero-now .now-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        row-gap: 4px;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted2);
+      }
+
+      .hero-now .now-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        letter-spacing: 0.06em;
+        text-transform: none;
+        color: #f0c674;
+        white-space: nowrap;
+      }
+
+      .hero-now .now-live .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #f0c674;
+        animation: pulse 2.2s ease-in-out infinite;
+      }
+
+      .hero-now .now-live.is-done {
+        color: #8ee6a0;
+      }
+
+      .hero-now .now-live.is-done .dot {
+        background: #8ee6a0;
+        animation: none;
+      }
+
+      .hero-now .now-year {
+        font-size: clamp(56px, 6.4vw, 88px);
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 0.92;
+        font-variant-numeric: tabular-nums;
+        background: linear-gradient(150deg, #f4f9ff 6%, var(--accent) 48%, var(--accent2) 96%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-now .now-sub {
+        margin-top: -2px;
+        font-size: 12.5px;
+        color: var(--muted2);
+        letter-spacing: 0.02em;
+      }
+
+      .hero-now .now-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .hero-now .now-stat {
+        padding: 10px 12px;
+        border-radius: 13px;
+        border: 1px solid var(--stroke2);
+        background: rgba(255, 255, 255, 0.028);
+      }
+
+      .hero-now .now-stat b {
+        display: block;
+        font-size: clamp(17px, 1.8vw, 22px);
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-now .now-stat span {
+        display: block;
+        margin-top: 2px;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted2);
+      }
+
+      .hero-now .now-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 4px;
+        padding-top: 12px;
+        border-top: 1px solid var(--stroke2);
+        font-size: 12.5px;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+
+      .hero-now .now-cta svg {
+        width: 16px;
+        height: 16px;
+        transition: transform 300ms var(--ease);
+      }
+
+      .hero-now:hover .now-cta {
+        color: var(--fg);
+      }
+
+      .hero-now:hover .now-cta svg {
+        transform: translateX(4px);
+      }
+
       .kicker {
         display: inline-flex;
         align-items: center;
@@ -785,6 +949,15 @@
 
       /* ---------- responsive ---------- */
       @media (max-width: 1080px) {
+        .hero-top {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+
+        .hero-now {
+          max-width: 520px;
+        }
+
         .year-card {
           grid-template-columns: 132px minmax(0, 1fr);
         }
@@ -874,13 +1047,29 @@
       </header>
 
       <section class="hero">
-        <span class="kicker"><span class="dot" aria-hidden="true"></span>GitHub Wrapped · 一年一部</span>
-        <h1 class="title">把每一年<br /><span class="grad">重新放映一遍</span></h1>
-        <p class="lede">
-          这里收藏了 <b>2</b> 部年度报告，覆盖 <b>2025 — 2026</b>。
-          每一部都由同一套可核验的数据流水线生成：贡献日历、Star 轨迹、开源 PR 与兴趣星图，
-          所有数字都能追溯到仓库里保存的原始 JSON。
-        </p>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>GitHub Wrapped · 一年一部</span>
+            <h1 class="title">把每一年<br /><span class="grad">重新放映一遍</span></h1>
+            <p class="lede">
+              这里收藏了 <b>2</b> 部年度报告，覆盖 <b>2025 — 2026</b>。
+              每一部都由同一套可核验的数据流水线生成：贡献日历、Star 轨迹、开源 PR 与兴趣星图，
+              所有数字都能追溯到仓库里保存的原始 JSON。
+            </p>
+          </div>
+          
+          <a class="hero-now" href="reports/2026/" aria-label="正在热映：2026 年度报告">
+            <div class="now-label"><span>Now Showing</span><span class="now-live"><span class="dot" aria-hidden="true"></span>年度进行中 · 截至 2026-12-21</span></div>
+            <div class="now-year">2026</div>
+            <div class="now-sub">A Chinese Student. 🧑‍💻</div>
+            <div class="now-stats">
+              <div class="now-stat"><b>1879</b><span>贡献</span></div>
+              <div class="now-stat"><b>200</b><span>活跃天</span></div>
+              <div class="now-stat"><b>23</b><span>合并 PR</span></div>
+            </div>
+            <div class="now-cta"><span>进入放映</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          </a>
+        </div>
         <div class="hero-stats">
           <div class="hero-stat"><b>3,292</b><span>累计贡献</span></div>
           <div class="hero-stat"><b>468</b><span>活跃天数</span></div>
@@ -987,9 +1176,8 @@
 
       <footer class="foot">
         <div>
-          数据来自 GitHub GraphQL / REST API，原始响应保存在 <code>data/&lt;year&gt;/raw/</code>。<br />
-          生成方式：<code>python scripts/generate.py --year &lt;year&gt;</code> · 技能：
-          <code>skills/SKILL.md</code>
+          数据来自 GitHub GraphQL / REST API，原始响应保存在 <code>data/&lt;year&gt;/raw/</code>，可逐项核验。<br />
+          每年一部 · 由 <code>github-wrapped</code> 技能生成 · MIT License
         </div>
         <div>
           <a href="https://github.com/Siborne" target="_blank" rel="noreferrer">GitHub</a> ·

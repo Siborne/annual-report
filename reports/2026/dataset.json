@@ -2,7 +2,7 @@
   "meta": {
     "year": 2026,
     "timezone": "Asia/Shanghai",
-    "generatedAt": "2026-12-21T14:32:52.166460+00:00",
+    "generatedAt": "2026-12-21T15:24:08.628942+00:00",
     "asOf": "2026-12-21",
     "isPartialYear": true,
     "dataProvenance": {
@@ -5842,101 +5842,101 @@
       "newTopics": [
         {
           "topic": "claude-code",
-          "count2025": 15,
+          "countInYear": 15,
           "countBefore": 0
         },
         {
           "topic": "codex",
-          "count2025": 10,
+          "countInYear": 10,
           "countBefore": 0
         },
         {
           "topic": "agent",
-          "count2025": 10,
+          "countInYear": 10,
           "countBefore": 0
         },
         {
           "topic": "agent-skills",
-          "count2025": 9,
+          "countInYear": 9,
           "countBefore": 0
         },
         {
           "topic": "windows",
-          "count2025": 8,
+          "countInYear": 8,
           "countBefore": 0
         },
         {
           "topic": "ai-agent",
-          "count2025": 7,
+          "countInYear": 7,
           "countBefore": 0
         },
         {
           "topic": "electron",
-          "count2025": 7,
+          "countInYear": 7,
           "countBefore": 0
         },
         {
           "topic": "cursor",
-          "count2025": 6,
+          "countInYear": 6,
           "countBefore": 0
         },
         {
           "topic": "macos",
-          "count2025": 6,
+          "countInYear": 6,
           "countBefore": 0
         },
         {
           "topic": "rust",
-          "count2025": 5,
+          "countInYear": 5,
           "countBefore": 0
         }
       ],
       "risingTopics": [
         {
           "topic": "ai-agents",
-          "count2025": 11,
+          "countInYear": 11,
           "countBefore": 1,
           "ratio": 11.0
         },
         {
           "topic": "llm",
-          "count2025": 11,
+          "countInYear": 11,
           "countBefore": 1,
           "ratio": 11.0
         },
         {
           "topic": "ai",
-          "count2025": 9,
+          "countInYear": 9,
           "countBefore": 1,
           "ratio": 9.0
         },
         {
           "topic": "rag",
-          "count2025": 7,
+          "countInYear": 7,
           "countBefore": 1,
           "ratio": 7.0
         },
         {
           "topic": "mcp",
-          "count2025": 5,
+          "countInYear": 5,
           "countBefore": 1,
           "ratio": 5.0
         },
         {
           "topic": "open-source",
-          "count2025": 5,
+          "countInYear": 5,
           "countBefore": 1,
           "ratio": 5.0
         },
         {
           "topic": "developer-tools",
-          "count2025": 4,
+          "countInYear": 4,
           "countBefore": 1,
           "ratio": 4.0
         },
         {
           "topic": "java",
-          "count2025": 7,
+          "countInYear": 7,
           "countBefore": 2,
           "ratio": 3.5
         }
@@ -5944,32 +5944,32 @@
       "newLanguages": [
         {
           "language": "Python",
-          "count2025": 26,
+          "countInYear": 26,
           "countBefore": 0
         },
         {
           "language": "Rust",
-          "count2025": 5,
+          "countInYear": 5,
           "countBefore": 0
         },
         {
           "language": "Go",
-          "count2025": 5,
+          "countInYear": 5,
           "countBefore": 0
         },
         {
           "language": "Shell",
-          "count2025": 5,
+          "countInYear": 5,
           "countBefore": 0
         },
         {
           "language": "HTML",
-          "count2025": 5,
+          "countInYear": 5,
           "countBefore": 0
         },
         {
           "language": "CSS",
-          "count2025": 3,
+          "countInYear": 3,
           "countBefore": 0
         }
       ]

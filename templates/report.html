@@ -3053,6 +3053,13 @@
 	        gap: 14px;
 	      }
 
+	      @media (min-width: 981px) {
+	        #s9 .s9-split {
+	          grid-template-columns: 1fr 1fr;
+	          align-items: start;
+	        }
+	      }
+
       .interest-board {
         position: relative;
         border-radius: 22px;
@@ -3164,6 +3171,52 @@
 	          -webkit-line-clamp: initial;
 	          overflow: visible;
 	        }
+	      }
+
+	      /* Scene 9 interest boards can hold more rows than one viewport fits.
+	         They scroll inside the card (visible scrollbar); wheel/touch only
+	         turns into page navigation once the list reaches its edge. */
+	      .s9-scroll {
+	        overscroll-behavior: contain;
+	      }
+
+	      .s9-scroll::-webkit-scrollbar {
+	        width: 8px;
+	      }
+
+	      .s9-scroll::-webkit-scrollbar-track {
+	        background: rgba(234, 240, 255, 0.05);
+	        border-radius: 999px;
+	      }
+
+	      .s9-scroll::-webkit-scrollbar-thumb {
+	        background: linear-gradient(180deg, rgba(88, 166, 255, 0.78), rgba(188, 140, 255, 0.58));
+	        border-radius: 999px;
+	      }
+
+	      #scroller[data-mode="paged"] .s9-scroll {
+	        max-height: clamp(200px, 36vh, 520px);
+	        overflow-y: auto;
+	        padding-right: 6px;
+	      }
+
+	      .s9-scroll.has-more {
+	        -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+	        mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+	      }
+
+	      .s9-hint {
+	        display: none;
+	        margin-top: 8px;
+	        align-items: center;
+	        gap: 6px;
+	        font-size: 11px;
+	        letter-spacing: 0.06em;
+	        color: rgba(234, 240, 255, 0.52);
+	      }
+
+	      .s9-hint.is-on {
+	        display: inline-flex;
 	      }
 
 	      @media (min-width: 981px) {
@@ -4854,7 +4907,8 @@
 	                <div class="card-inner">
 	                  <div class="interest-board new">
 	                    <div class="pill"><b>NEW</b><span>{{YEAR}} 新出现（或第一次形成规模）</span></div>
-		                    <div class="list list-dense list-cols2" id="newTopics"></div>
+		                    <div class="list list-dense list-cols2 s9-scroll" id="newTopics"></div>
+		                    <div class="s9-hint" data-for="newTopics">↕ 可滚动 · 查看更多</div>
                       <div class="note interest-note">提示：仅基于 Star topics 的变化判断（用于叙事与探索）。</div>
 	                  </div>
 	                </div>
@@ -4864,12 +4918,14 @@
 		                  <div class="s9-split">
 		                    <div class="interest-board up">
 		                      <div class="pill"><b>UP</b><span>同比增幅显著</span></div>
-			                      <div class="list list-dense" id="risingTopics"></div>
+			                      <div class="list list-dense s9-scroll" id="risingTopics"></div>
+			                      <div class="s9-hint" data-for="risingTopics">↕ 可滚动 · 查看更多</div>
                           <div class="note interest-note">提示：显示 {{YEAR}} vs 往年同类 topic 的 Star 次数变化（仅用于叙事）。</div>
 		                    </div>
 		                    <div class="interest-board lang">
 		                      <div class="pill"><b>LANG</b><span>新增语言偏好（Star）</span></div>
-			                      <div class="list list-dense" id="newLangs"></div>
+			                      <div class="list list-dense s9-scroll" id="newLangs"></div>
+			                      <div class="s9-hint" data-for="newLangs">↕ 可滚动 · 查看更多</div>
                           <div class="note interest-note">提示：语言来源为仓库 <code>primaryLanguage</code>（可能为空或不准确）。</div>
 		                    </div>
 		                  </div>
@@ -7725,6 +7781,22 @@
         renderTopicList("risingTopics", DATA.year.discoveries.risingTopics, "topic");
         renderTopicList("newLangs", DATA.year.discoveries.newLanguages, "lang");
 
+        // Scene 9 inner scroll affordance: fade the bottom edge and show a
+        // small hint while more rows sit below the fold.
+        document.querySelectorAll(".s9-scroll").forEach((el) => {
+          const hint = document.querySelector(`.s9-hint[data-for="${el.id}"]`);
+          const update = () => {
+            const scrollable = el.scrollHeight > el.clientHeight + 1;
+            const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+            el.classList.toggle("has-more", scrollable && !atEnd);
+            if (hint) hint.classList.toggle("is-on", scrollable && !atEnd);
+          };
+          el.addEventListener("scroll", update, { passive: true });
+          update();
+          requestAnimationFrame(update);
+          setTimeout(update, 350);
+        });
+
         // Busiest day
         setText(
           "busiestLine",
@@ -8794,11 +8866,29 @@
 	          setTimeout(() => (wheelLock = false), 680);
 	        };
 	        scroller.addEventListener("wheel", onWheel, { passive: false });
+
+	        // Inner-scrolling lists (scene 9 interest boards) take the wheel
+	        // first; the gesture only becomes a page turn at the list edges.
+	        document.querySelectorAll(".s9-scroll").forEach((el) => {
+	          el.addEventListener(
+	            "wheel",
+	            (e) => {
+	              if (pageMode !== "paged") return;
+	              const dy = e.deltaY || 0;
+	              if (!dy || el.scrollHeight <= el.clientHeight + 1) return;
+	              const atTop = el.scrollTop <= 0;
+	              const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+	              if ((dy < 0 && !atTop) || (dy > 0 && !atBottom)) e.stopPropagation();
+	            },
+	            { passive: true }
+	          );
+	        });
 	
 	        // Touch swipe navigation (mobile page mode)
 	        let touchStartX = 0;
 	        let touchStartY = 0;
 	        let touchIntent = null; // 'vertical' | 'horizontal' | null
+	        let touchInner = false;
 	
 	        const onTouchStart = (e) => {
 	          if (!started) return;
@@ -8809,12 +8899,16 @@
 	          touchStartX = t.clientX;
 	          touchStartY = t.clientY;
 	          touchIntent = null;
+	          touchInner = false;
+	          const inner = e.target && e.target.closest ? e.target.closest(".s9-scroll") : null;
+	          if (inner && inner.scrollHeight > inner.clientHeight + 1) touchInner = true;
 	        };
 	
 	        const onTouchMove = (e) => {
 	          if (!started) return;
 	          if (!IS_COARSE_POINTER) return;
 	          if (pageMode !== "paged") return;
+	          if (touchInner) return;
 	          if (!e.touches || e.touches.length !== 1) return;
 	          const t = e.touches[0];
 	          const dx = t.clientX - touchStartX;
@@ -8835,6 +8929,11 @@
 	          if (!started) return;
 	          if (!IS_COARSE_POINTER) return;
 	          if (pageMode !== "paged") return;
+	          if (touchInner) {
+	            touchInner = false;
+	            touchIntent = null;
+	            return;
+	          }
 	          if (touchIntent === "horizontal") return;
 	          const t = (e.changedTouches && e.changedTouches[0]) || null;
 	          if (!t) return;
@@ -8854,6 +8953,7 @@
 	
 	        const onTouchCancel = () => {
 	          touchIntent = null;
+	          touchInner = false;
 	        };
 	
 	        scroller.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -9117,7 +9217,7 @@
           drawRow("最长连续", `${DATA.year.activity.longestStreak.count} 天`, y);
 
           // Highlights
-          const track = primaryDef?.label || primaryKey;
+          const track = primaryCat?.label || primaryCat?.key || "—";
           const busiest = DATA.year.activity.busiestDay;
           const awardLine = award?.repo ? `🏆 ${award.repo}（${award.count} PR）` : "🏆 —";
 

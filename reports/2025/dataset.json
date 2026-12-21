@@ -2,7 +2,7 @@
   "meta": {
     "year": 2025,
     "timezone": "Asia/Shanghai",
-    "generatedAt": "2026-12-21T14:32:53.096320+00:00",
+    "generatedAt": "2026-12-21T15:24:09.412462+00:00",
     "asOf": null,
     "isPartialYear": false,
     "dataProvenance": {
@@ -3466,35 +3466,35 @@
       "newTopics": [
         {
           "topic": "database",
-          "count2025": 2,
+          "countInYear": 2,
           "countBefore": 0
         },
         {
           "topic": "web",
-          "count2025": 2,
+          "countInYear": 2,
           "countBefore": 0
         },
         {
           "topic": "ajax",
-          "count2025": 2,
+          "countInYear": 2,
           "countBefore": 0
         },
         {
           "topic": "nextjs",
-          "count2025": 2,
+          "countInYear": 2,
           "countBefore": 0
         }
       ],
       "risingTopics": [
         {
           "topic": "redis",
-          "count2025": 2,
+          "countInYear": 2,
           "countBefore": 1,
           "ratio": 2.0
         },
         {
           "topic": "frontend",
-          "count2025": 2,
+          "countInYear": 2,
           "countBefore": 1,
           "ratio": 2.0
         }

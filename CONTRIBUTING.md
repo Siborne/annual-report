@@ -32,7 +32,7 @@ docs: document dataset contract
 
 ## 新增一年
 
-见 [README](README.md#每年生成新报告)。核心命令：
+见 [开发指南](docs/development.md)。核心命令：
 
 ```bash
 python scripts/generate.py --year 2027

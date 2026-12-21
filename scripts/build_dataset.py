@@ -206,7 +206,7 @@ def build(year: int, raw_dir: Path, tz: ZoneInfo, as_of: str | None) -> dict:
     topic_counts_year = Counter(t for s in stars_year for t in s["topics"])
     topic_counts_before = Counter(t for s in stars_before for t in s["topics"])
     new_topics = [
-        {"topic": t, "count2025": c, "countBefore": 0}
+        {"topic": t, "countInYear": c, "countBefore": 0}
         for t, c in topic_counts_year.most_common()
         if topic_counts_before.get(t, 0) == 0 and c >= 2
     ][:10]
@@ -214,13 +214,13 @@ def build(year: int, raw_dir: Path, tz: ZoneInfo, as_of: str | None) -> dict:
     for t, c in topic_counts_year.most_common():
         before = topic_counts_before.get(t, 0)
         if before and c >= 2 and c / before >= 1.5:
-            rising.append({"topic": t, "count2025": c, "countBefore": before, "ratio": round(c / before, 2)})
+            rising.append({"topic": t, "countInYear": c, "countBefore": before, "ratio": round(c / before, 2)})
     rising = sorted(rising, key=lambda x: -x["ratio"])[:8]
 
     lang_year = Counter(s["language"] for s in stars_year if s["language"])
     lang_before = Counter(s["language"] for s in stars_before if s["language"])
     new_languages = [
-        {"language": lang, "count2025": c, "countBefore": 0}
+        {"language": lang, "countInYear": c, "countBefore": 0}
         for lang, c in lang_year.most_common()
         if lang_before.get(lang, 0) == 0 and c >= 2
     ][:6]

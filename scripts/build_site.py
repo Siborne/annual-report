@@ -265,9 +265,37 @@ def render_index(entries: list[dict]) -> str:
         for entry in entries
     )
 
+    latest = entries[0] if entries else None
+    if latest and latest["isPartialYear"]:
+        now_status = (
+            '<span class="now-live"><span class="dot" aria-hidden="true"></span>'
+            f'年度进行中 · 截至 {html.escape(latest["asOf"] or "")}</span>'
+        )
+    elif latest:
+        now_status = '<span class="now-live is-done"><span class="dot" aria-hidden="true"></span>已完结</span>'
+    else:
+        now_status = ""
+    now_showing = (
+        f"""
+          <a class="hero-now" href="{latest["href"]}" aria-label="正在热映：{latest["year"]} 年度报告">
+            <div class="now-label"><span>Now Showing</span>{now_status}</div>
+            <div class="now-year">{latest["year"]}</div>
+            <div class="now-sub">{html.escape(latest["identity"] or "开发者")}</div>
+            <div class="now-stats">
+              <div class="now-stat"><b>{latest["totals"]["contributions"]}</b><span>贡献</span></div>
+              <div class="now-stat"><b>{latest["activeDays"]}</b><span>活跃天</span></div>
+              <div class="now-stat"><b>{latest["ossMergedPrs"]}</b><span>合并 PR</span></div>
+            </div>
+            <div class="now-cta"><span>进入放映</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          </a>"""
+        if latest
+        else ""
+    )
+
     page = (
         template.replace("{{CARDS}}", "".join(cards) + upcoming)
         .replace("{{RAIL}}", rail)
+        .replace("{{NOW_SHOWING}}", now_showing)
         .replace("{{YEARS}}", str(totals["years"]))
         .replace("{{TOTAL_CONTRIB}}", f"{totals['contributions']:,}")
         .replace("{{TOTAL_STARS}}", f"{totals['stars']:,}")
