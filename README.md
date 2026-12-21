@@ -3,7 +3,7 @@
 把 `Siborne` 每一年的 GitHub 足迹拍成一部可以翻页的“电影”，再按年份归档成一个可以点播的放映厅。
 
 <p>
-  <a href="https://siborne.github.io/annual-report/"><img alt="年度放映厅" src="https://img.shields.io/badge/年度放映厅-打开-58a6ff?style=for-the-badge" /></a>
+  <a href="https://siborne.top/annual-report/"><img alt="年度放映厅" src="https://img.shields.io/badge/年度放映厅-打开-58a6ff?style=for-the-badge" /></a>
   <a href="https://github.com/Siborne"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Siborne-181717?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -100,12 +100,12 @@ python scripts/build_site.py
 
 部署完成后，博客里直接超链接即可：
 
-- 年度放映厅：`https://siborne.github.io/annual-report/`
-- 某一年：`https://siborne.github.io/annual-report/reports/2026/`
+- 年度放映厅：`https://siborne.top/annual-report/`
+- 某一年：`https://siborne.top/annual-report/reports/2026/`
 
-站内全部使用相对路径，换域名或挂在子路径下都不需要改代码。需要嵌入时也可以直接 `<iframe src="https://siborne.github.io/annual-report/reports/2026/">`。
+站内全部使用相对路径，换域名或挂在子路径下都不需要改代码。需要嵌入时也可以直接 `<iframe src="https://siborne.top/annual-report/reports/2026/">`。
 
-如果要绑定自定义域名：在仓库 `Settings → Pages → Custom domain` 填入域名，并让 DNS 的 `CNAME` 指向 `siborne.github.io`。构建产物里的链接都是相对的，加域名不需要重新构建。
+线上已经绑定自定义域名 `siborne.top`（Pages 已配置，`https://siborne.top/annual-report/` 可访问）。域名也可以在仓库 `Settings → Pages → Domain` 里修改；构建产物里全是相对链接，换域名不需要重新构建。
 
 ## 关于技能
 
