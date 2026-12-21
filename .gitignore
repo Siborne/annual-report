@@ -6,3 +6,7 @@ node_modules/
 _site/
 .DS_Store
 Thumbs.db
+# Pre-compressed copies are generated locally by scripts/build_site.py;
+# GitHub Pages / CDNs compress on the fly, so they stay out of git.
+*.gz
+*.br
