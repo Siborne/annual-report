@@ -1772,19 +1772,68 @@ body::before {
 }
 
 .rail {
-  right: 22px;
+  left: auto;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
 }
 
 .rail-dot {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: rgba(241, 234, 220, 0.35);
+  transform: none;
 }
 
 .rail-dot.is-on {
   color: var(--accent);
 }
 
+.rail-dot:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
 .rail-dot::after {
+  content: "";
+  width: 18px;
+  height: 1px;
   background: currentColor;
+}
+
+.rail-dot.is-on::after {
+  width: 32px;
+  height: 2px;
+}
+
+.rail-dot span {
+  left: auto;
+  right: 44px;
+  padding: 4px 7px;
+  background: var(--fg);
+  color: var(--bg0);
+  transform: translate(6px, -50%);
+}
+
+.rail-dot:hover span,
+.rail-dot.is-on span {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 
 .foot {

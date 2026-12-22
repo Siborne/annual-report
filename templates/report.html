@@ -6641,7 +6641,10 @@
 	        const catMaxVisible = () => {
 	          const mobilePaged = getModeLocal() === "paged" && IS_MOBILE_LAYOUT_LOCAL();
 	          if (mobilePaged) return 4;
-	          return window.matchMedia("(min-width: 981px)").matches ? 9 : 8;
+	          if (window.matchMedia("(min-width: 981px)").matches) {
+	            return window.matchMedia("(max-height: 1150px)").matches ? 7 : 9;
+	          }
+	          return 8;
 	        };
 
 	        const renderCatGrid = () => {

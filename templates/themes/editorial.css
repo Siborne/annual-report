@@ -194,8 +194,8 @@ body::after {
 
 .music-player {
   top: auto;
-  bottom: 18px;
-  left: 18px;
+  bottom: 32px;
+  left: 24px;
   border-radius: 0;
   padding: 7px 10px;
 }
@@ -1167,6 +1167,49 @@ details.drawer > summary {
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
+}
+
+@media (min-width: 981px) and (max-height: 1150px) {
+  #scroller[data-mode="paged"] #s4 .tower {
+    margin-top: 10px;
+  }
+
+  #scroller[data-mode="paged"] #s4 .tower-left {
+    padding: 12px;
+  }
+
+  #scroller[data-mode="paged"] #s4 .floors {
+    gap: 4px;
+  }
+
+  #scroller[data-mode="paged"] #s4 .floor {
+    padding: 6px 10px;
+  }
+
+  #scroller[data-mode="paged"] #s4 .floor b {
+    font-size: 14px;
+  }
+
+  #scroller[data-mode="paged"] #s4 .tower-controls {
+    margin-top: 8px;
+  }
+
+  #scroller[data-mode="paged"] #s7 .atlas {
+    margin-top: 12px;
+  }
+
+  #scroller[data-mode="paged"] #s7 .atlas-canvas {
+    height: clamp(340px, 45vh, 480px);
+  }
+
+  #scroller[data-mode="paged"] #s7 .atlas-foot {
+    margin-top: 7px !important;
+    gap: 4px !important;
+  }
+
+  #scroller[data-mode="paged"] #s6 #catRepos .item:nth-child(n + 9) {
+    display: none;
+  }
 }
 
 @media (max-width: 1080px) {
