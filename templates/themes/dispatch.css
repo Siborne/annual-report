@@ -1,0 +1,126 @@
+:root {
+  --theme-display: "Bahnschrift", "DIN Alternate", "Aptos Display", "Arial Narrow", var(--body);
+}
+
+.boot-center,
+.scene::before {
+  background-image:
+    linear-gradient(90deg, transparent 0 49.8%, rgb(var(--ink-rgb) / 0.045) 50%, transparent 50.2%),
+    linear-gradient(0deg, transparent 0 49.8%, rgb(var(--ink-rgb) / 0.045) 50%, transparent 50.2%);
+  background-size: 100% 100%, 100% 100%, 88px 88px, 88px 88px;
+}
+
+.boot-title,
+.title,
+.mega,
+.year-badge,
+.now-year {
+  font-family: var(--theme-display);
+  letter-spacing: -0.035em;
+  text-transform: none;
+}
+
+[data-reveal] {
+  transform: translate3d(0, 24px, 0) scaleY(0.97);
+  transform-origin: center bottom;
+  clip-path: inset(0 0 100% 0);
+}
+
+.scene.is-active [data-reveal] {
+  transform: translate3d(0, 0, 0) scaleY(1);
+  clip-path: inset(0);
+}
+
+.scene.is-active .wrap {
+  position: relative;
+}
+
+.scene.is-active .wrap::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: -12px;
+  left: 0;
+  width: 46px;
+  height: 2px;
+  background: var(--edition-accent);
+  box-shadow: 52px 0 0 var(--edition-accent2);
+  transform-origin: left;
+  animation: dispatchRule 680ms var(--ease) both;
+}
+
+@keyframes dispatchRule {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.scene.is-active .card:nth-child(2n) {
+  animation: nodeSettle 700ms 120ms var(--ease) both;
+}
+
+@keyframes nodeSettle {
+  from {
+    opacity: 0.72;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edition-poster::before,
+.boot-poster::before {
+  content: "";
+  position: absolute;
+  inset: 18% 7% 17% 8%;
+  background:
+    radial-gradient(circle at 13% 76%, var(--edition-accent) 0 7px, transparent 8px),
+    radial-gradient(circle at 48% 37%, var(--edition-accent2) 0 6px, transparent 7px),
+    radial-gradient(circle at 86% 18%, var(--edition-accent) 0 8px, transparent 9px),
+    linear-gradient(31deg, transparent 48.8%, rgb(var(--ink-rgb) / 0.4) 49% 49.25%, transparent 49.45%),
+    linear-gradient(-28deg, transparent 48.8%, rgb(var(--ink-rgb) / 0.28) 49% 49.25%, transparent 49.45%);
+  background-repeat: no-repeat;
+  animation: routePulse 3.6s ease-in-out infinite alternate;
+}
+
+.edition-poster::after,
+.boot-poster::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  right: 16%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--edition-accent);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--edition-accent) 18%, transparent);
+  animation: signalPing 1.8s ease-out infinite;
+}
+
+@keyframes routePulse {
+  from {
+    opacity: 0.55;
+    transform: translate3d(-5px, 4px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(6px, -5px, 0) scale(1.015);
+  }
+}
+
+@keyframes signalPing {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--edition-accent) 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 19px transparent;
+  }
+}

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#070a12" />
+    <meta name="theme-color" content="#11110f" />
     <title>年度放映厅 · GitHub Wrapped</title>
     <meta
       name="description"
@@ -1030,6 +1030,877 @@
         }
       }
     </style>
+    <style id="editorial-index">/* Editorial catalogue overrides. */
+:root {
+  --bg0: #11110f;
+  --bg1: #151512;
+  --bg2: #1b1b17;
+  --fg: #f1eadc;
+  --muted: #b9ad98;
+  --muted2: #877d6d;
+  --stroke: rgb(241 234 220 / 0.18);
+  --stroke2: rgb(241 234 220 / 0.1);
+  --glass: rgb(241 234 220 / 0.04);
+  --accent: #ef5b3f;
+  --accent2: #79a8ff;
+  --accent3: #a8cd73;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 0px;
+  --maxw: min(1320px, 92vw);
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --display: "Arial Narrow", "Bahnschrift", "DIN Alternate", "Aptos Display", var(--body);
+}
+
+html {
+  background: var(--bg0);
+}
+
+body {
+  color: var(--fg);
+  background: var(--bg0);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background:
+    linear-gradient(90deg, transparent 0 calc((100vw - min(1320px, 92vw)) / 2), rgb(241 234 220 / 0.08) calc((100vw - min(1320px, 92vw)) / 2) calc((100vw - min(1320px, 92vw)) / 2 + 1px), transparent calc((100vw - min(1320px, 92vw)) / 2 + 1px)),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgb(241 234 220 / 0.025) 47px 48px);
+}
+
+.grain {
+  opacity: 0.025;
+}
+
+.shell {
+  max-width: var(--maxw);
+  padding-top: clamp(18px, 3vw, 34px);
+}
+
+.topbar {
+  padding: 8px 0 16px;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.brand {
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  background: var(--accent);
+  border: 0;
+  box-shadow: none;
+}
+
+.brand-mark svg {
+  width: 11px;
+  height: 11px;
+  fill: var(--bg0);
+}
+
+.toplink {
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.toplink:hover {
+  color: var(--fg);
+  transform: none;
+}
+
+.hero {
+  padding: clamp(42px, 7vw, 82px) 0 clamp(30px, 4vw, 48px);
+}
+
+.hero-top {
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.72fr);
+  gap: clamp(30px, 6vw, 86px);
+  align-items: end;
+}
+
+.kicker {
+  gap: 8px;
+  padding: 0 0 9px;
+  border: 0;
+  border-bottom: 1px solid var(--stroke);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.kicker .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.title {
+  max-width: 9em;
+  margin: 20px 0 0;
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: clamp(56px, 7.4vw, 112px);
+  font-weight: 760;
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.title .grad {
+  color: var(--fg);
+  background: none;
+  -webkit-text-fill-color: var(--fg);
+  font-style: italic;
+  letter-spacing: -0.075em;
+}
+
+.lede {
+  max-width: 56ch;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.75;
+}
+
+.lede b {
+  color: var(--fg);
+}
+
+/* Current issue cover */
+.hero-now {
+  position: relative;
+  min-height: 410px;
+  padding: 22px;
+  border: 1px solid rgb(var(--ink-rgb) / 0.28);
+  border-radius: 0;
+  background:
+    linear-gradient(150deg, rgb(var(--ink-rgb) / 0.055), transparent 48%),
+    #171815;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: hidden;
+  animation: heroArrive 900ms var(--ease) both;
+}
+
+.hero-now::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgb(var(--ink-rgb) / 0.11);
+  pointer-events: none;
+}
+
+.hero-now::after {
+  display: none;
+}
+
+.hero-now[data-theme="fieldnotes"] {
+  background:
+    linear-gradient(90deg, transparent 0 62%, var(--edition-accent) 62% 65%, transparent 65%),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgb(var(--ink-rgb) / 0.07) 35px 36px),
+    #181712;
+}
+
+.hero-now[data-theme="dispatch"] {
+  background:
+    radial-gradient(circle at 82% 25%, var(--edition-accent) 0 6px, transparent 7px),
+    radial-gradient(circle at 68% 43%, var(--edition-accent2) 0 5px, transparent 6px),
+    linear-gradient(152deg, transparent 48%, rgb(var(--ink-rgb) / 0.25) 48.3% 48.55%, transparent 48.8%),
+    #151a18;
+}
+
+.hero-now:hover {
+  transform: translateY(-5px);
+  border-color: var(--edition-accent);
+}
+
+.now-label,
+.now-edition,
+.now-year,
+.now-title,
+.now-deck,
+.now-stats,
+.now-cta {
+  position: relative;
+  z-index: 1;
+}
+
+.now-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.now-live {
+  color: var(--edition-accent);
+}
+
+.now-live .dot {
+  border-radius: 0;
+  background: currentColor;
+  box-shadow: none;
+}
+
+.now-edition {
+  margin-top: 42px;
+  color: var(--edition-accent);
+  font-size: 10px;
+  font-weight: 740;
+  letter-spacing: 0.12em;
+}
+
+.now-year {
+  margin-top: 10px;
+  color: rgb(var(--ink-rgb) / 0.16);
+  font-family: var(--display);
+  font-size: clamp(96px, 10vw, 156px);
+  font-weight: 900;
+  line-height: 0.72;
+  letter-spacing: -0.075em;
+}
+
+.now-title {
+  margin-top: 20px;
+  color: rgb(var(--ink-rgb));
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 760;
+  line-height: 1.05;
+}
+
+.now-deck {
+  max-width: 38ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.now-stats {
+  margin-top: 22px;
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.16);
+  border-bottom: 1px solid rgb(var(--ink-rgb) / 0.16);
+}
+
+.now-stat {
+  padding: 11px 10px 10px 0;
+  border: 0;
+  border-right: 1px solid rgb(var(--ink-rgb) / 0.12);
+  background: transparent;
+}
+
+.now-stat:last-child {
+  border-right: 0;
+}
+
+.now-stat b {
+  color: rgb(var(--ink-rgb));
+  font-family: var(--display);
+  font-size: 24px;
+}
+
+.now-stat span {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.now-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--edition-accent);
+  font-size: 12px;
+  font-weight: 720;
+  letter-spacing: 0.05em;
+}
+
+.now-cta svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 260ms var(--ease);
+}
+
+.hero-now:hover .now-cta svg {
+  transform: translateX(7px);
+}
+
+@keyframes heroArrive {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+.hero-stats {
+  margin-top: clamp(32px, 5vw, 56px);
+  border: 1px solid var(--stroke);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.hero-stat {
+  padding: 17px 18px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.hero-stat b {
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -0.04em;
+}
+
+.hero-stat span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.section-head {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--stroke);
+}
+
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -0.045em;
+}
+
+.section-head .hint {
+  color: var(--muted2);
+}
+
+/* Edition shelf */
+.grid {
+  gap: 26px;
+  margin-top: 22px;
+}
+
+.year-card {
+  --card-bg: #161714;
+  --card-bg-alt: #1d1e19;
+  --card-ink: #f1eadc;
+  --card-muted: #b9ad98;
+  --card-line: #403a30;
+  --card-accent: #ef5b3f;
+  --card-accent2: #79a8ff;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.58fr) minmax(0, 1.12fr);
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--card-line);
+  border-radius: 0;
+  background: var(--card-bg);
+  color: var(--card-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: hidden;
+  animation: editionRise 780ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+  transition: transform 420ms var(--ease), border-color 240ms ease;
+}
+
+.year-card::before {
+  display: none;
+}
+
+.year-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-accent);
+}
+
+@keyframes editionRise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+.edition-poster {
+  position: relative;
+  min-height: 310px;
+  padding: 18px;
+  border-right: 1px solid var(--card-line);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgb(var(--ink-rgb) / 0.07) 31px 32px),
+    var(--card-bg-alt);
+  overflow: hidden;
+}
+
+.edition-card[data-theme="dispatch"] .edition-poster {
+  background:
+    radial-gradient(circle at 23% 74%, var(--card-accent) 0 5px, transparent 6px),
+    radial-gradient(circle at 68% 38%, var(--card-accent2) 0 4px, transparent 5px),
+    linear-gradient(28deg, transparent 48.5%, rgb(var(--ink-rgb) / 0.24) 48.8% 49%, transparent 49.25%),
+    linear-gradient(-34deg, transparent 48.5%, rgb(var(--ink-rgb) / 0.16) 48.8% 49%, transparent 49.25%),
+    var(--card-bg-alt);
+}
+
+.poster-kicker {
+  position: relative;
+  z-index: 2;
+  color: var(--card-accent);
+  font-size: 9px;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+}
+
+.poster-year {
+  position: absolute;
+  right: -0.07em;
+  bottom: -0.14em;
+  color: color-mix(in srgb, var(--card-ink) 12%, transparent);
+  font-family: var(--display);
+  font-size: clamp(112px, 12vw, 182px);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+}
+
+.poster-title {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  top: 50%;
+  max-width: 7em;
+  color: var(--card-ink);
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 760;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  transform: translateY(-50%);
+}
+
+.edition-card[data-theme="dispatch"] .poster-title {
+  max-width: 6.5em;
+  text-transform: none;
+}
+
+.poster-signature {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  bottom: 16px;
+  display: flex;
+  gap: 5px;
+}
+
+.poster-signature span {
+  padding: 3px 6px;
+  border: 1px solid var(--card-line);
+  background: color-mix(in srgb, var(--card-bg) 76%, transparent);
+  color: var(--card-muted);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.edition-main {
+  padding: clamp(22px, 3vw, 38px);
+  min-width: 0;
+}
+
+.card-head {
+  align-items: flex-start;
+}
+
+.edition-year-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--card-muted);
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: 0.13em;
+}
+
+.year-title {
+  margin: 0;
+  color: var(--card-ink);
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.2vw, 46px);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.year-title span {
+  display: none;
+}
+
+.year-sub {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  color: var(--card-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 22px;
+  border-top: 1px solid var(--card-line);
+  border-bottom: 1px solid var(--card-line);
+}
+
+.stat {
+  padding: 13px 10px 12px 0;
+  border: 0;
+  border-right: 1px solid var(--card-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.stat:nth-child(4n) {
+  border-right: 0;
+}
+
+.stat b {
+  color: var(--card-ink);
+  font-family: var(--display);
+  font-size: 25px;
+  letter-spacing: -0.03em;
+}
+
+.stat span {
+  color: var(--card-muted);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.award {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.award .k {
+  color: var(--card-muted);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.award .v {
+  display: block;
+  max-width: 280px;
+  margin-top: 4px;
+  color: var(--card-ink);
+  font-size: 12px;
+  font-weight: 680;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cats {
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.cat {
+  gap: 5px;
+  padding: 4px 6px;
+  border: 1px solid var(--card-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--card-muted);
+  font-size: 10px;
+}
+
+.cat b {
+  color: var(--card-accent);
+}
+
+.edition-card-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.poster-heat {
+  width: min(240px, 42%);
+  opacity: 0.72;
+}
+
+.poster-heat .hm {
+  display: flex;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.poster-heat .hm-cell {
+  width: 3px;
+  height: 3px;
+  border-radius: 0;
+}
+
+.poster-heat .hm-cell[data-l="1"] {
+  background: color-mix(in srgb, var(--card-accent2) 30%, transparent);
+}
+
+.poster-heat .hm-cell[data-l="2"] {
+  background: color-mix(in srgb, var(--card-accent2) 52%, transparent);
+}
+
+.poster-heat .hm-cell[data-l="3"] {
+  background: color-mix(in srgb, var(--card-accent2) 76%, transparent);
+}
+
+.poster-heat .hm-cell[data-l="4"] {
+  background: var(--card-accent2);
+}
+
+.enter {
+  gap: 8px;
+  color: var(--card-accent);
+  font-size: 11px;
+  font-weight: 720;
+  letter-spacing: 0.05em;
+}
+
+.enter svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 260ms var(--ease);
+}
+
+.year-card:hover .enter svg {
+  transform: translateX(6px);
+}
+
+.year-card.is-upcoming {
+  --card-bg: #141512;
+  --card-bg-alt: #1a1b17;
+  --card-ink: #ddd7c9;
+  --card-muted: #8d877b;
+  --card-line: #31332d;
+  --card-accent: #8d877b;
+  --card-accent2: #77746c;
+}
+
+.year-card.is-upcoming:hover {
+  transform: none;
+  border-color: var(--card-line);
+}
+
+.is-upcoming .edition-poster {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, rgb(var(--ink-rgb) / 0.04) 18px 19px),
+    var(--card-bg-alt);
+}
+
+.tag {
+  border-radius: 0;
+  background: transparent;
+}
+
+.tag-live {
+  color: var(--card-accent);
+  border-color: var(--card-accent);
+}
+
+.tag-live .dot {
+  border-radius: 0;
+  background: currentColor;
+  box-shadow: none;
+}
+
+.rail {
+  right: 22px;
+}
+
+.rail-dot {
+  color: rgba(241, 234, 220, 0.35);
+}
+
+.rail-dot.is-on {
+  color: var(--accent);
+}
+
+.rail-dot::after {
+  background: currentColor;
+}
+
+.foot {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--stroke);
+  color: var(--muted2);
+}
+
+.foot code {
+  border-radius: 0;
+  background: rgb(241 234 220 / 0.07);
+  color: var(--muted);
+}
+
+@media (max-width: 1080px) {
+  .hero-top {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .hero-now {
+    max-width: 620px;
+  }
+
+  .year-card {
+    grid-template-columns: minmax(220px, 0.48fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .title {
+    font-size: clamp(48px, 15vw, 74px);
+  }
+
+  .hero {
+    padding-top: 36px;
+  }
+
+  .hero-now {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .now-year {
+    font-size: 92px;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .year-card {
+    grid-template-columns: 1fr;
+  }
+
+  .edition-poster {
+    min-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid var(--card-line);
+  }
+
+  .poster-year {
+    font-size: 126px;
+  }
+
+  .poster-title {
+    top: 48%;
+    font-size: 30px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--card-line);
+  }
+
+  .meta-row {
+    display: block;
+  }
+
+  .cats {
+    justify-content: flex-start;
+    margin-top: 12px;
+  }
+
+  .poster-heat {
+    display: none;
+  }
+
+  .section-head {
+    align-items: flex-end;
+  }
+
+  .section-head .hint {
+    max-width: 14em;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -1049,25 +1920,27 @@
       <section class="hero">
         <div class="hero-top">
           <div class="hero-copy">
-            <span class="kicker"><span class="dot" aria-hidden="true"></span>GitHub Wrapped · 一年一部</span>
-            <h1 class="title">把每一年<br /><span class="grad">重新放映一遍</span></h1>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>Siborne · Annual Archive</span>
+            <h1 class="title">年份不是数字，<br /><span class="grad">是一部作品。</span></h1>
             <p class="lede">
-              这里收藏了 <b>2</b> 部年度报告，覆盖 <b>2025 — 2026</b>。
-              每一部都由同一套可核验的数据流水线生成：贡献日历、Star 轨迹、开源 PR 与兴趣星图，
-              所有数字都能追溯到仓库里保存的原始 JSON。
+              这里收藏了 <b>2</b> 部年度特辑，覆盖 <b>2025 — 2026</b>。
+              每一年都有自己的主题、视觉和动画；所有数字仍然只来自保存下来的 GitHub 原始数据。
             </p>
           </div>
           
-          <a class="hero-now" href="reports/2026/" aria-label="正在热映：2026 年度报告">
-            <div class="now-label"><span>Now Showing</span><span class="now-live"><span class="dot" aria-hidden="true"></span>年度进行中 · 截至 2026-12-21</span></div>
+          <a class="hero-now theme-dispatch" data-theme="dispatch" href="reports/2026/" aria-label="正在放映：2026 年度特辑"
+            style="--edition-accent:#ff6b3d;--edition-accent2:#b8e36b;--ink-rgb:241 240 231">
+            <div class="now-label"><span>Now Screening</span><span class="now-live"><span class="dot" aria-hidden="true"></span>年度进行中 · 截至 2026-12-21</span></div>
+            <div class="now-edition">ISSUE 02 · DISPATCH</div>
             <div class="now-year">2026</div>
-            <div class="now-sub">A Chinese Student. 🧑‍💻</div>
+            <div class="now-title">Agent 调度台</div>
+            <p class="now-deck">工具不再只是被收藏的对象，而成为可以被调用、编排和复用的工作单元。</p>
             <div class="now-stats">
               <div class="now-stat"><b>1879</b><span>贡献</span></div>
               <div class="now-stat"><b>200</b><span>活跃天</span></div>
               <div class="now-stat"><b>23</b><span>合并 PR</span></div>
             </div>
-            <div class="now-cta"><span>进入放映</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            <div class="now-cta"><span>打开本期特辑</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
           </a>
         </div>
         <div class="hero-stats">
@@ -1079,98 +1952,100 @@
       </section>
 
       <div class="section-head">
-        <h2>全部年份</h2>
-        <span class="hint">点击任意一部进入放映 · 支持键盘与触屏</span>
+        <h2>历年特辑</h2>
+        <span class="hint">一年一部 · 每部保留独立视觉与年度主题</span>
       </div>
 
       <main class="grid">
-        <a class="year-card" href="reports/2026/" style="--i:0" aria-label="2026 年度报告">
-          <div class="card-glow" aria-hidden="true"></div>
-          <div class="year-badge">
-            <span class="year-num">2026</span>
-            <span class="year-idx">01</span>
+        <a id="y2026" class="year-card edition-card theme-dispatch" data-theme="dispatch" href="reports/2026/"
+          style="--i:0;--card-bg:#101312;--card-bg-alt:#151a18;--card-ink:#f1f0e7;--card-muted:#aeb7ae;--card-line:#34413b;--card-accent:#ff6b3d;--card-accent2:#b8e36b;--edition-accent:#ff6b3d;--edition-accent2:#b8e36b;--ink-rgb:241 240 231"
+          aria-label="2026 年度特辑：Agent 调度台">
+          <div class="edition-poster" aria-hidden="true">
+            <div class="poster-kicker">ISSUE 02 · DISPATCH</div>
+            <div class="poster-year">2026</div>
+            <div class="poster-title">Agent 调度台</div>
+            <div class="poster-signature"><span>CALL</span><span>SKILL</span><span>ROUTE</span></div>
           </div>
-          <div class="card-main">
+          <div class="card-main edition-main">
             <div class="card-head">
-              <h2 class="year-title">2026 <span>年度报告</span></h2>
+              <div>
+                <span class="edition-year-label">2026 · ANNUAL EDITION</span>
+                <h2 class="year-title">Agent 调度台</h2>
+              </div>
               <span class="tag tag-live"><span class="dot"></span>进行中 · 截至 2026-12-21</span>
             </div>
-            <p class="year-sub">A Chinese Student. 🧑‍💻</p>
+            <p class="year-sub">工具不再只是被收藏的对象，而成为可以被调用、编排和复用的工作单元。</p>
             <div class="stats">
               <div class="stat"><b>1879</b><span>贡献</span></div>
               <div class="stat"><b>200</b><span>活跃天</span></div>
-              <div class="stat"><b>27</b><span>最长连续</span></div>
-              <div class="stat"><b>113</b><span>最高单日</span></div>
               <div class="stat"><b>112</b><span>Star</span></div>
               <div class="stat"><b>23</b><span>合并 PR</span></div>
             </div>
             <div class="meta-row">
               <div class="award"><span class="k">年度开源奖</span><span class="v">SeeYongC/ai-data-query</span></div>
-              <div class="repos"><span class="repo">how-to-research<b>★12</b></span><span class="repo">YiSmart-Cloud<b>★5</b></span><span class="repo">vibe-coding-sops<b>★4</b></span></div>
+              <div class="cats"><span class="cat" title="Agent / 工具调用">Agent / 工具调用<b>16</b></span><span class="cat" title="MCP / 协议栈">MCP / 协议栈<b>14</b></span><span class="cat" title="LLM / 模型与推理">LLM / 模型与推理<b>12</b></span></div>
             </div>
-            <div class="cats"><span class="cat" title="Agent / 工具调用">🦾 Agent / 工具调用 · 16</span><span class="cat" title="MCP / 协议栈">🧩 MCP / 协议栈 · 14</span><span class="cat" title="LLM / 模型与推理">🧬 LLM / 模型与推理 · 12</span><span class="cat" title="桌面 / 跨端客户端">🖥️ 桌面 / 跨端客户端 · 8</span></div>
-          </div>
-          <div class="card-side">
-            <div class="hm" aria-hidden="true"><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-01-01 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-02 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-03 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-01-04 · 4"></i><i class="hm-cell" data-l="1" title="2026-01-05 · 2"></i><i class="hm-cell" data-l="1" title="2026-01-06 · 2"></i><i class="hm-cell" data-l="1" title="2026-01-07 · 2"></i><i class="hm-cell" data-l="0" title="2026-01-08 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-09 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-10 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-01-11 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-15 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-16 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-17 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-01-18 · 4"></i><i class="hm-cell" data-l="0" title="2026-01-19 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-20 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-21 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-24 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-01-25 · 0"></i><i class="hm-cell" data-l="1" title="2026-01-26 · 1"></i><i class="hm-cell" data-l="1" title="2026-01-27 · 5"></i><i class="hm-cell" data-l="1" title="2026-01-28 · 4"></i><i class="hm-cell" data-l="1" title="2026-01-29 · 2"></i><i class="hm-cell" data-l="1" title="2026-01-30 · 4"></i><i class="hm-cell" data-l="0" title="2026-01-31 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-02-01 · 25"></i><i class="hm-cell" data-l="1" title="2026-02-02 · 10"></i><i class="hm-cell" data-l="1" title="2026-02-03 · 7"></i><i class="hm-cell" data-l="1" title="2026-02-04 · 10"></i><i class="hm-cell" data-l="1" title="2026-02-05 · 10"></i><i class="hm-cell" data-l="1" title="2026-02-06 · 7"></i><i class="hm-cell" data-l="1" title="2026-02-07 · 5"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-02-08 · 7"></i><i class="hm-cell" data-l="1" title="2026-02-09 · 5"></i><i class="hm-cell" data-l="1" title="2026-02-10 · 1"></i><i class="hm-cell" data-l="1" title="2026-02-11 · 6"></i><i class="hm-cell" data-l="1" title="2026-02-12 · 3"></i><i class="hm-cell" data-l="0" title="2026-02-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-02-14 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-02-15 · 0"></i><i class="hm-cell" data-l="0" title="2026-02-16 · 0"></i><i class="hm-cell" data-l="1" title="2026-02-17 · 3"></i><i class="hm-cell" data-l="0" title="2026-02-18 · 0"></i><i class="hm-cell" data-l="1" title="2026-02-19 · 2"></i><i class="hm-cell" data-l="0" title="2026-02-20 · 0"></i><i class="hm-cell" data-l="1" title="2026-02-21 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-02-22 · 0"></i><i class="hm-cell" data-l="1" title="2026-02-23 · 11"></i><i class="hm-cell" data-l="1" title="2026-02-24 · 3"></i><i class="hm-cell" data-l="1" title="2026-02-25 · 5"></i><i class="hm-cell" data-l="1" title="2026-02-26 · 5"></i><i class="hm-cell" data-l="1" title="2026-02-27 · 4"></i><i class="hm-cell" data-l="1" title="2026-02-28 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-03-01 · 3"></i><i class="hm-cell" data-l="1" title="2026-03-02 · 1"></i><i class="hm-cell" data-l="1" title="2026-03-03 · 1"></i><i class="hm-cell" data-l="0" title="2026-03-04 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-05 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-06 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-07 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2026-03-08 · 40"></i><i class="hm-cell" data-l="1" title="2026-03-09 · 4"></i><i class="hm-cell" data-l="1" title="2026-03-10 · 7"></i><i class="hm-cell" data-l="1" title="2026-03-11 · 2"></i><i class="hm-cell" data-l="0" title="2026-03-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-13 · 0"></i><i class="hm-cell" data-l="1" title="2026-03-14 · 2"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-03-15 · 0"></i><i class="hm-cell" data-l="1" title="2026-03-16 · 1"></i><i class="hm-cell" data-l="0" title="2026-03-17 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-18 · 0"></i><i class="hm-cell" data-l="1" title="2026-03-19 · 10"></i><i class="hm-cell" data-l="0" title="2026-03-20 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-21 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-03-22 · 1"></i><i class="hm-cell" data-l="1" title="2026-03-23 · 3"></i><i class="hm-cell" data-l="1" title="2026-03-24 · 1"></i><i class="hm-cell" data-l="1" title="2026-03-25 · 1"></i><i class="hm-cell" data-l="1" title="2026-03-26 · 4"></i><i class="hm-cell" data-l="1" title="2026-03-27 · 3"></i><i class="hm-cell" data-l="1" title="2026-03-28 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-03-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-03-30 · 3"></i><i class="hm-cell" data-l="1" title="2026-03-31 · 4"></i><i class="hm-cell" data-l="1" title="2026-04-01 · 18"></i><i class="hm-cell" data-l="1" title="2026-04-02 · 10"></i><i class="hm-cell" data-l="0" title="2026-04-03 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-04 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-04-05 · 15"></i><i class="hm-cell" data-l="0" title="2026-04-06 · 0"></i><i class="hm-cell" data-l="1" title="2026-04-07 · 6"></i><i class="hm-cell" data-l="1" title="2026-04-08 · 4"></i><i class="hm-cell" data-l="1" title="2026-04-09 · 1"></i><i class="hm-cell" data-l="1" title="2026-04-10 · 1"></i><i class="hm-cell" data-l="0" title="2026-04-11 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-04-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-15 · 0"></i><i class="hm-cell" data-l="1" title="2026-04-16 · 1"></i><i class="hm-cell" data-l="1" title="2026-04-17 · 2"></i><i class="hm-cell" data-l="1" title="2026-04-18 · 2"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-04-19 · 11"></i><i class="hm-cell" data-l="1" title="2026-04-20 · 2"></i><i class="hm-cell" data-l="1" title="2026-04-21 · 1"></i><i class="hm-cell" data-l="1" title="2026-04-22 · 2"></i><i class="hm-cell" data-l="1" title="2026-04-23 · 2"></i><i class="hm-cell" data-l="0" title="2026-04-24 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-25 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-04-26 · 0"></i><i class="hm-cell" data-l="1" title="2026-04-27 · 6"></i><i class="hm-cell" data-l="1" title="2026-04-28 · 3"></i><i class="hm-cell" data-l="1" title="2026-04-29 · 9"></i><i class="hm-cell" data-l="0" title="2026-04-30 · 0"></i><i class="hm-cell" data-l="0" title="2026-05-01 · 0"></i><i class="hm-cell" data-l="0" title="2026-05-02 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-05-03 · 10"></i><i class="hm-cell" data-l="1" title="2026-05-04 · 5"></i><i class="hm-cell" data-l="1" title="2026-05-05 · 14"></i><i class="hm-cell" data-l="1" title="2026-05-06 · 7"></i><i class="hm-cell" data-l="1" title="2026-05-07 · 13"></i><i class="hm-cell" data-l="1" title="2026-05-08 · 15"></i><i class="hm-cell" data-l="1" title="2026-05-09 · 2"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-05-10 · 10"></i><i class="hm-cell" data-l="1" title="2026-05-11 · 6"></i><i class="hm-cell" data-l="1" title="2026-05-12 · 1"></i><i class="hm-cell" data-l="1" title="2026-05-13 · 3"></i><i class="hm-cell" data-l="1" title="2026-05-14 · 3"></i><i class="hm-cell" data-l="1" title="2026-05-15 · 8"></i><i class="hm-cell" data-l="2" title="2026-05-16 · 45"></i></span><span class="hm-week"><i class="hm-cell" data-l="3" title="2026-05-17 · 66"></i><i class="hm-cell" data-l="1" title="2026-05-18 · 3"></i><i class="hm-cell" data-l="1" title="2026-05-19 · 4"></i><i class="hm-cell" data-l="1" title="2026-05-20 · 4"></i><i class="hm-cell" data-l="1" title="2026-05-21 · 2"></i><i class="hm-cell" data-l="1" title="2026-05-22 · 1"></i><i class="hm-cell" data-l="1" title="2026-05-23 · 4"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-05-24 · 16"></i><i class="hm-cell" data-l="1" title="2026-05-25 · 1"></i><i class="hm-cell" data-l="1" title="2026-05-26 · 2"></i><i class="hm-cell" data-l="1" title="2026-05-27 · 9"></i><i class="hm-cell" data-l="1" title="2026-05-28 · 1"></i><i class="hm-cell" data-l="1" title="2026-05-29 · 3"></i><i class="hm-cell" data-l="0" title="2026-05-30 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-05-31 · 4"></i><i class="hm-cell" data-l="1" title="2026-06-01 · 4"></i><i class="hm-cell" data-l="1" title="2026-06-02 · 7"></i><i class="hm-cell" data-l="1" title="2026-06-03 · 23"></i><i class="hm-cell" data-l="1" title="2026-06-04 · 15"></i><i class="hm-cell" data-l="1" title="2026-06-05 · 2"></i><i class="hm-cell" data-l="0" title="2026-06-06 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-06-07 · 0"></i><i class="hm-cell" data-l="2" title="2026-06-08 · 34"></i><i class="hm-cell" data-l="1" title="2026-06-09 · 4"></i><i class="hm-cell" data-l="2" title="2026-06-10 · 32"></i><i class="hm-cell" data-l="1" title="2026-06-11 · 1"></i><i class="hm-cell" data-l="0" title="2026-06-12 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-13 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-06-14 · 2"></i><i class="hm-cell" data-l="1" title="2026-06-15 · 1"></i><i class="hm-cell" data-l="1" title="2026-06-16 · 18"></i><i class="hm-cell" data-l="1" title="2026-06-17 · 7"></i><i class="hm-cell" data-l="1" title="2026-06-18 · 5"></i><i class="hm-cell" data-l="0" title="2026-06-19 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-20 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-06-21 · 0"></i><i class="hm-cell" data-l="0" title="2026-06-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-06-23 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-24 · 23"></i><i class="hm-cell" data-l="0" title="2026-06-25 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-26 · 9"></i><i class="hm-cell" data-l="0" title="2026-06-27 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-06-28 · 0"></i><i class="hm-cell" data-l="0" title="2026-06-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-30 · 10"></i><i class="hm-cell" data-l="1" title="2026-07-01 · 1"></i><i class="hm-cell" data-l="1" title="2026-07-02 · 6"></i><i class="hm-cell" data-l="1" title="2026-07-03 · 6"></i><i class="hm-cell" data-l="1" title="2026-07-04 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2026-07-05 · 44"></i><i class="hm-cell" data-l="1" title="2026-07-06 · 5"></i><i class="hm-cell" data-l="0" title="2026-07-07 · 0"></i><i class="hm-cell" data-l="0" title="2026-07-08 · 0"></i><i class="hm-cell" data-l="0" title="2026-07-09 · 0"></i><i class="hm-cell" data-l="0" title="2026-07-10 · 0"></i><i class="hm-cell" data-l="0" title="2026-07-11 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-07-12 · 0"></i><i class="hm-cell" data-l="2" title="2026-07-13 · 30"></i><i class="hm-cell" data-l="1" title="2026-07-14 · 22"></i><i class="hm-cell" data-l="1" title="2026-07-15 · 19"></i><i class="hm-cell" data-l="2" title="2026-07-16 · 32"></i><i class="hm-cell" data-l="1" title="2026-07-17 · 15"></i><i class="hm-cell" data-l="0" title="2026-07-18 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-07-19 · 0"></i><i class="hm-cell" data-l="1" title="2026-07-20 · 27"></i><i class="hm-cell" data-l="1" title="2026-07-21 · 9"></i><i class="hm-cell" data-l="1" title="2026-07-22 · 18"></i><i class="hm-cell" data-l="1" title="2026-07-23 · 11"></i><i class="hm-cell" data-l="1" title="2026-07-24 · 15"></i><i class="hm-cell" data-l="1" title="2026-07-25 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-07-26 · 2"></i><i class="hm-cell" data-l="1" title="2026-07-27 · 4"></i><i class="hm-cell" data-l="1" title="2026-07-28 · 27"></i><i class="hm-cell" data-l="0" title="2026-07-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-07-30 · 6"></i><i class="hm-cell" data-l="0" title="2026-07-31 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-01 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-08-02 · 0"></i><i class="hm-cell" data-l="2" title="2026-08-03 · 46"></i><i class="hm-cell" data-l="2" title="2026-08-04 · 32"></i><i class="hm-cell" data-l="3" title="2026-08-05 · 71"></i><i class="hm-cell" data-l="1" title="2026-08-06 · 19"></i><i class="hm-cell" data-l="2" title="2026-08-07 · 38"></i><i class="hm-cell" data-l="0" title="2026-08-08 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-08-09 · 27"></i><i class="hm-cell" data-l="1" title="2026-08-10 · 20"></i><i class="hm-cell" data-l="4" title="2026-08-11 · 113"></i><i class="hm-cell" data-l="2" title="2026-08-12 · 40"></i><i class="hm-cell" data-l="1" title="2026-08-13 · 1"></i><i class="hm-cell" data-l="0" title="2026-08-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-15 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-08-16 · 4"></i><i class="hm-cell" data-l="1" title="2026-08-17 · 1"></i><i class="hm-cell" data-l="1" title="2026-08-18 · 5"></i><i class="hm-cell" data-l="0" title="2026-08-19 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-20 · 0"></i><i class="hm-cell" data-l="1" title="2026-08-21 · 1"></i><i class="hm-cell" data-l="0" title="2026-08-22 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-08-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-24 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-25 · 0"></i><i class="hm-cell" data-l="1" title="2026-08-26 · 3"></i><i class="hm-cell" data-l="0" title="2026-08-27 · 0"></i><i class="hm-cell" data-l="1" title="2026-08-28 · 19"></i><i class="hm-cell" data-l="0" title="2026-08-29 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-08-30 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-31 · 0"></i><i class="hm-cell" data-l="1" title="2026-09-01 · 1"></i><i class="hm-cell" data-l="1" title="2026-09-02 · 8"></i><i class="hm-cell" data-l="1" title="2026-09-03 · 16"></i><i class="hm-cell" data-l="1" title="2026-09-04 · 14"></i><i class="hm-cell" data-l="1" title="2026-09-05 · 7"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-09-06 · 0"></i><i class="hm-cell" data-l="1" title="2026-09-07 · 2"></i><i class="hm-cell" data-l="1" title="2026-09-08 · 7"></i><i class="hm-cell" data-l="1" title="2026-09-09 · 8"></i><i class="hm-cell" data-l="1" title="2026-09-10 · 1"></i><i class="hm-cell" data-l="0" title="2026-09-11 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-12 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-09-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-15 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-16 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-17 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-18 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-19 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-09-20 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-21 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-24 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-25 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-26 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-09-27 · 1"></i><i class="hm-cell" data-l="0" title="2026-09-28 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-09-30 · 1"></i><i class="hm-cell" data-l="0" title="2026-10-01 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-02 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-03 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-10-04 · 1"></i><i class="hm-cell" data-l="0" title="2026-10-05 · 0"></i><i class="hm-cell" data-l="1" title="2026-10-06 · 5"></i><i class="hm-cell" data-l="0" title="2026-10-07 · 0"></i><i class="hm-cell" data-l="1" title="2026-10-08 · 7"></i><i class="hm-cell" data-l="1" title="2026-10-09 · 1"></i><i class="hm-cell" data-l="1" title="2026-10-10 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-10-11 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-15 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-16 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-17 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-10-18 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-19 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-20 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-21 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-24 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-10-25 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-26 · 0"></i><i class="hm-cell" data-l="1" title="2026-10-27 · 3"></i><i class="hm-cell" data-l="0" title="2026-10-28 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-29 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-30 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-31 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-01 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-02 · 9"></i><i class="hm-cell" data-l="1" title="2026-11-03 · 12"></i><i class="hm-cell" data-l="1" title="2026-11-04 · 12"></i><i class="hm-cell" data-l="1" title="2026-11-05 · 10"></i><i class="hm-cell" data-l="1" title="2026-11-06 · 2"></i><i class="hm-cell" data-l="0" title="2026-11-07 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-08 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-09 · 3"></i><i class="hm-cell" data-l="1" title="2026-11-10 · 5"></i><i class="hm-cell" data-l="1" title="2026-11-11 · 10"></i><i class="hm-cell" data-l="0" title="2026-11-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-11-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-11-14 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-15 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-16 · 7"></i><i class="hm-cell" data-l="1" title="2026-11-17 · 4"></i><i class="hm-cell" data-l="1" title="2026-11-18 · 1"></i><i class="hm-cell" data-l="1" title="2026-11-19 · 21"></i><i class="hm-cell" data-l="1" title="2026-11-20 · 2"></i><i class="hm-cell" data-l="0" title="2026-11-21 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-22 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-23 · 1"></i><i class="hm-cell" data-l="0" title="2026-11-24 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-25 · 2"></i><i class="hm-cell" data-l="0" title="2026-11-26 · 0"></i><i class="hm-cell" data-l="0" title="2026-11-27 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-28 · 5"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-30 · 8"></i><i class="hm-cell" data-l="1" title="2026-12-01 · 4"></i><i class="hm-cell" data-l="1" title="2026-12-02 · 6"></i><i class="hm-cell" data-l="1" title="2026-12-03 · 1"></i><i class="hm-cell" data-l="1" title="2026-12-04 · 26"></i><i class="hm-cell" data-l="1" title="2026-12-05 · 17"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-12-06 · 7"></i><i class="hm-cell" data-l="1" title="2026-12-07 · 17"></i><i class="hm-cell" data-l="0" title="2026-12-08 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-09 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-10 · 0"></i><i class="hm-cell" data-l="1" title="2026-12-11 · 11"></i><i class="hm-cell" data-l="1" title="2026-12-12 · 8"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-12-13 · 5"></i><i class="hm-cell" data-l="1" title="2026-12-14 · 5"></i><i class="hm-cell" data-l="0" title="2026-12-15 · 0"></i><i class="hm-cell" data-l="1" title="2026-12-16 · 2"></i><i class="hm-cell" data-l="0" title="2026-12-17 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-18 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-19 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-12-20 · 6"></i><i class="hm-cell" data-l="1" title="2026-12-21 · 6"></i><i class="hm-cell" data-l="0" title="2026-12-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-24 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-25 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-26 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-12-27 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-28 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-29 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-30 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-31 · 0"></i></span></div>
-            <div class="heat-legend"><span>少</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>多</span></div>
-            <span class="enter">进入放映 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="edition-card-foot">
+              <div class="poster-heat"><div class="hm" aria-hidden="true"><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-01-01 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-02 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-03 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-01-04 · 4"></i><i class="hm-cell" data-l="1" title="2026-01-05 · 2"></i><i class="hm-cell" data-l="1" title="2026-01-06 · 2"></i><i class="hm-cell" data-l="1" title="2026-01-07 · 2"></i><i class="hm-cell" data-l="0" title="2026-01-08 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-09 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-10 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-01-11 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-15 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-16 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-17 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-01-18 · 4"></i><i class="hm-cell" data-l="0" title="2026-01-19 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-20 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-21 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-01-24 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-01-25 · 0"></i><i class="hm-cell" data-l="1" title="2026-01-26 · 1"></i><i class="hm-cell" data-l="1" title="2026-01-27 · 5"></i><i class="hm-cell" data-l="1" title="2026-01-28 · 4"></i><i class="hm-cell" data-l="1" title="2026-01-29 · 2"></i><i class="hm-cell" data-l="1" title="2026-01-30 · 4"></i><i class="hm-cell" data-l="0" title="2026-01-31 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-02-01 · 25"></i><i class="hm-cell" data-l="1" title="2026-02-02 · 10"></i><i class="hm-cell" data-l="1" title="2026-02-03 · 7"></i><i class="hm-cell" data-l="1" title="2026-02-04 · 10"></i><i class="hm-cell" data-l="1" title="2026-02-05 · 10"></i><i class="hm-cell" data-l="1" title="2026-02-06 · 7"></i><i class="hm-cell" data-l="1" title="2026-02-07 · 5"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-02-08 · 7"></i><i class="hm-cell" data-l="1" title="2026-02-09 · 5"></i><i class="hm-cell" data-l="1" title="2026-02-10 · 1"></i><i class="hm-cell" data-l="1" title="2026-02-11 · 6"></i><i class="hm-cell" data-l="1" title="2026-02-12 · 3"></i><i class="hm-cell" data-l="0" title="2026-02-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-02-14 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-02-15 · 0"></i><i class="hm-cell" data-l="0" title="2026-02-16 · 0"></i><i class="hm-cell" data-l="1" title="2026-02-17 · 3"></i><i class="hm-cell" data-l="0" title="2026-02-18 · 0"></i><i class="hm-cell" data-l="1" title="2026-02-19 · 2"></i><i class="hm-cell" data-l="0" title="2026-02-20 · 0"></i><i class="hm-cell" data-l="1" title="2026-02-21 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-02-22 · 0"></i><i class="hm-cell" data-l="1" title="2026-02-23 · 11"></i><i class="hm-cell" data-l="1" title="2026-02-24 · 3"></i><i class="hm-cell" data-l="1" title="2026-02-25 · 5"></i><i class="hm-cell" data-l="1" title="2026-02-26 · 5"></i><i class="hm-cell" data-l="1" title="2026-02-27 · 4"></i><i class="hm-cell" data-l="1" title="2026-02-28 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-03-01 · 3"></i><i class="hm-cell" data-l="1" title="2026-03-02 · 1"></i><i class="hm-cell" data-l="1" title="2026-03-03 · 1"></i><i class="hm-cell" data-l="0" title="2026-03-04 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-05 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-06 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-07 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2026-03-08 · 40"></i><i class="hm-cell" data-l="1" title="2026-03-09 · 4"></i><i class="hm-cell" data-l="1" title="2026-03-10 · 7"></i><i class="hm-cell" data-l="1" title="2026-03-11 · 2"></i><i class="hm-cell" data-l="0" title="2026-03-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-13 · 0"></i><i class="hm-cell" data-l="1" title="2026-03-14 · 2"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-03-15 · 0"></i><i class="hm-cell" data-l="1" title="2026-03-16 · 1"></i><i class="hm-cell" data-l="0" title="2026-03-17 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-18 · 0"></i><i class="hm-cell" data-l="1" title="2026-03-19 · 10"></i><i class="hm-cell" data-l="0" title="2026-03-20 · 0"></i><i class="hm-cell" data-l="0" title="2026-03-21 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-03-22 · 1"></i><i class="hm-cell" data-l="1" title="2026-03-23 · 3"></i><i class="hm-cell" data-l="1" title="2026-03-24 · 1"></i><i class="hm-cell" data-l="1" title="2026-03-25 · 1"></i><i class="hm-cell" data-l="1" title="2026-03-26 · 4"></i><i class="hm-cell" data-l="1" title="2026-03-27 · 3"></i><i class="hm-cell" data-l="1" title="2026-03-28 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-03-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-03-30 · 3"></i><i class="hm-cell" data-l="1" title="2026-03-31 · 4"></i><i class="hm-cell" data-l="1" title="2026-04-01 · 18"></i><i class="hm-cell" data-l="1" title="2026-04-02 · 10"></i><i class="hm-cell" data-l="0" title="2026-04-03 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-04 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-04-05 · 15"></i><i class="hm-cell" data-l="0" title="2026-04-06 · 0"></i><i class="hm-cell" data-l="1" title="2026-04-07 · 6"></i><i class="hm-cell" data-l="1" title="2026-04-08 · 4"></i><i class="hm-cell" data-l="1" title="2026-04-09 · 1"></i><i class="hm-cell" data-l="1" title="2026-04-10 · 1"></i><i class="hm-cell" data-l="0" title="2026-04-11 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-04-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-15 · 0"></i><i class="hm-cell" data-l="1" title="2026-04-16 · 1"></i><i class="hm-cell" data-l="1" title="2026-04-17 · 2"></i><i class="hm-cell" data-l="1" title="2026-04-18 · 2"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-04-19 · 11"></i><i class="hm-cell" data-l="1" title="2026-04-20 · 2"></i><i class="hm-cell" data-l="1" title="2026-04-21 · 1"></i><i class="hm-cell" data-l="1" title="2026-04-22 · 2"></i><i class="hm-cell" data-l="1" title="2026-04-23 · 2"></i><i class="hm-cell" data-l="0" title="2026-04-24 · 0"></i><i class="hm-cell" data-l="0" title="2026-04-25 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-04-26 · 0"></i><i class="hm-cell" data-l="1" title="2026-04-27 · 6"></i><i class="hm-cell" data-l="1" title="2026-04-28 · 3"></i><i class="hm-cell" data-l="1" title="2026-04-29 · 9"></i><i class="hm-cell" data-l="0" title="2026-04-30 · 0"></i><i class="hm-cell" data-l="0" title="2026-05-01 · 0"></i><i class="hm-cell" data-l="0" title="2026-05-02 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-05-03 · 10"></i><i class="hm-cell" data-l="1" title="2026-05-04 · 5"></i><i class="hm-cell" data-l="1" title="2026-05-05 · 14"></i><i class="hm-cell" data-l="1" title="2026-05-06 · 7"></i><i class="hm-cell" data-l="1" title="2026-05-07 · 13"></i><i class="hm-cell" data-l="1" title="2026-05-08 · 15"></i><i class="hm-cell" data-l="1" title="2026-05-09 · 2"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-05-10 · 10"></i><i class="hm-cell" data-l="1" title="2026-05-11 · 6"></i><i class="hm-cell" data-l="1" title="2026-05-12 · 1"></i><i class="hm-cell" data-l="1" title="2026-05-13 · 3"></i><i class="hm-cell" data-l="1" title="2026-05-14 · 3"></i><i class="hm-cell" data-l="1" title="2026-05-15 · 8"></i><i class="hm-cell" data-l="2" title="2026-05-16 · 45"></i></span><span class="hm-week"><i class="hm-cell" data-l="3" title="2026-05-17 · 66"></i><i class="hm-cell" data-l="1" title="2026-05-18 · 3"></i><i class="hm-cell" data-l="1" title="2026-05-19 · 4"></i><i class="hm-cell" data-l="1" title="2026-05-20 · 4"></i><i class="hm-cell" data-l="1" title="2026-05-21 · 2"></i><i class="hm-cell" data-l="1" title="2026-05-22 · 1"></i><i class="hm-cell" data-l="1" title="2026-05-23 · 4"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-05-24 · 16"></i><i class="hm-cell" data-l="1" title="2026-05-25 · 1"></i><i class="hm-cell" data-l="1" title="2026-05-26 · 2"></i><i class="hm-cell" data-l="1" title="2026-05-27 · 9"></i><i class="hm-cell" data-l="1" title="2026-05-28 · 1"></i><i class="hm-cell" data-l="1" title="2026-05-29 · 3"></i><i class="hm-cell" data-l="0" title="2026-05-30 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-05-31 · 4"></i><i class="hm-cell" data-l="1" title="2026-06-01 · 4"></i><i class="hm-cell" data-l="1" title="2026-06-02 · 7"></i><i class="hm-cell" data-l="1" title="2026-06-03 · 23"></i><i class="hm-cell" data-l="1" title="2026-06-04 · 15"></i><i class="hm-cell" data-l="1" title="2026-06-05 · 2"></i><i class="hm-cell" data-l="0" title="2026-06-06 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-06-07 · 0"></i><i class="hm-cell" data-l="2" title="2026-06-08 · 34"></i><i class="hm-cell" data-l="1" title="2026-06-09 · 4"></i><i class="hm-cell" data-l="2" title="2026-06-10 · 32"></i><i class="hm-cell" data-l="1" title="2026-06-11 · 1"></i><i class="hm-cell" data-l="0" title="2026-06-12 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-13 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-06-14 · 2"></i><i class="hm-cell" data-l="1" title="2026-06-15 · 1"></i><i class="hm-cell" data-l="1" title="2026-06-16 · 18"></i><i class="hm-cell" data-l="1" title="2026-06-17 · 7"></i><i class="hm-cell" data-l="1" title="2026-06-18 · 5"></i><i class="hm-cell" data-l="0" title="2026-06-19 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-20 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-06-21 · 0"></i><i class="hm-cell" data-l="0" title="2026-06-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-06-23 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-24 · 23"></i><i class="hm-cell" data-l="0" title="2026-06-25 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-26 · 9"></i><i class="hm-cell" data-l="0" title="2026-06-27 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-06-28 · 0"></i><i class="hm-cell" data-l="0" title="2026-06-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-06-30 · 10"></i><i class="hm-cell" data-l="1" title="2026-07-01 · 1"></i><i class="hm-cell" data-l="1" title="2026-07-02 · 6"></i><i class="hm-cell" data-l="1" title="2026-07-03 · 6"></i><i class="hm-cell" data-l="1" title="2026-07-04 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2026-07-05 · 44"></i><i class="hm-cell" data-l="1" title="2026-07-06 · 5"></i><i class="hm-cell" data-l="0" title="2026-07-07 · 0"></i><i class="hm-cell" data-l="0" title="2026-07-08 · 0"></i><i class="hm-cell" data-l="0" title="2026-07-09 · 0"></i><i class="hm-cell" data-l="0" title="2026-07-10 · 0"></i><i class="hm-cell" data-l="0" title="2026-07-11 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-07-12 · 0"></i><i class="hm-cell" data-l="2" title="2026-07-13 · 30"></i><i class="hm-cell" data-l="1" title="2026-07-14 · 22"></i><i class="hm-cell" data-l="1" title="2026-07-15 · 19"></i><i class="hm-cell" data-l="2" title="2026-07-16 · 32"></i><i class="hm-cell" data-l="1" title="2026-07-17 · 15"></i><i class="hm-cell" data-l="0" title="2026-07-18 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-07-19 · 0"></i><i class="hm-cell" data-l="1" title="2026-07-20 · 27"></i><i class="hm-cell" data-l="1" title="2026-07-21 · 9"></i><i class="hm-cell" data-l="1" title="2026-07-22 · 18"></i><i class="hm-cell" data-l="1" title="2026-07-23 · 11"></i><i class="hm-cell" data-l="1" title="2026-07-24 · 15"></i><i class="hm-cell" data-l="1" title="2026-07-25 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-07-26 · 2"></i><i class="hm-cell" data-l="1" title="2026-07-27 · 4"></i><i class="hm-cell" data-l="1" title="2026-07-28 · 27"></i><i class="hm-cell" data-l="0" title="2026-07-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-07-30 · 6"></i><i class="hm-cell" data-l="0" title="2026-07-31 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-01 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-08-02 · 0"></i><i class="hm-cell" data-l="2" title="2026-08-03 · 46"></i><i class="hm-cell" data-l="2" title="2026-08-04 · 32"></i><i class="hm-cell" data-l="3" title="2026-08-05 · 71"></i><i class="hm-cell" data-l="1" title="2026-08-06 · 19"></i><i class="hm-cell" data-l="2" title="2026-08-07 · 38"></i><i class="hm-cell" data-l="0" title="2026-08-08 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-08-09 · 27"></i><i class="hm-cell" data-l="1" title="2026-08-10 · 20"></i><i class="hm-cell" data-l="4" title="2026-08-11 · 113"></i><i class="hm-cell" data-l="2" title="2026-08-12 · 40"></i><i class="hm-cell" data-l="1" title="2026-08-13 · 1"></i><i class="hm-cell" data-l="0" title="2026-08-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-15 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-08-16 · 4"></i><i class="hm-cell" data-l="1" title="2026-08-17 · 1"></i><i class="hm-cell" data-l="1" title="2026-08-18 · 5"></i><i class="hm-cell" data-l="0" title="2026-08-19 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-20 · 0"></i><i class="hm-cell" data-l="1" title="2026-08-21 · 1"></i><i class="hm-cell" data-l="0" title="2026-08-22 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-08-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-24 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-25 · 0"></i><i class="hm-cell" data-l="1" title="2026-08-26 · 3"></i><i class="hm-cell" data-l="0" title="2026-08-27 · 0"></i><i class="hm-cell" data-l="1" title="2026-08-28 · 19"></i><i class="hm-cell" data-l="0" title="2026-08-29 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-08-30 · 0"></i><i class="hm-cell" data-l="0" title="2026-08-31 · 0"></i><i class="hm-cell" data-l="1" title="2026-09-01 · 1"></i><i class="hm-cell" data-l="1" title="2026-09-02 · 8"></i><i class="hm-cell" data-l="1" title="2026-09-03 · 16"></i><i class="hm-cell" data-l="1" title="2026-09-04 · 14"></i><i class="hm-cell" data-l="1" title="2026-09-05 · 7"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-09-06 · 0"></i><i class="hm-cell" data-l="1" title="2026-09-07 · 2"></i><i class="hm-cell" data-l="1" title="2026-09-08 · 7"></i><i class="hm-cell" data-l="1" title="2026-09-09 · 8"></i><i class="hm-cell" data-l="1" title="2026-09-10 · 1"></i><i class="hm-cell" data-l="0" title="2026-09-11 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-12 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-09-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-15 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-16 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-17 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-18 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-19 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-09-20 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-21 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-24 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-25 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-26 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-09-27 · 1"></i><i class="hm-cell" data-l="0" title="2026-09-28 · 0"></i><i class="hm-cell" data-l="0" title="2026-09-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-09-30 · 1"></i><i class="hm-cell" data-l="0" title="2026-10-01 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-02 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-03 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-10-04 · 1"></i><i class="hm-cell" data-l="0" title="2026-10-05 · 0"></i><i class="hm-cell" data-l="1" title="2026-10-06 · 5"></i><i class="hm-cell" data-l="0" title="2026-10-07 · 0"></i><i class="hm-cell" data-l="1" title="2026-10-08 · 7"></i><i class="hm-cell" data-l="1" title="2026-10-09 · 1"></i><i class="hm-cell" data-l="1" title="2026-10-10 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-10-11 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-14 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-15 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-16 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-17 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-10-18 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-19 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-20 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-21 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-24 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-10-25 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-26 · 0"></i><i class="hm-cell" data-l="1" title="2026-10-27 · 3"></i><i class="hm-cell" data-l="0" title="2026-10-28 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-29 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-30 · 0"></i><i class="hm-cell" data-l="0" title="2026-10-31 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-01 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-02 · 9"></i><i class="hm-cell" data-l="1" title="2026-11-03 · 12"></i><i class="hm-cell" data-l="1" title="2026-11-04 · 12"></i><i class="hm-cell" data-l="1" title="2026-11-05 · 10"></i><i class="hm-cell" data-l="1" title="2026-11-06 · 2"></i><i class="hm-cell" data-l="0" title="2026-11-07 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-08 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-09 · 3"></i><i class="hm-cell" data-l="1" title="2026-11-10 · 5"></i><i class="hm-cell" data-l="1" title="2026-11-11 · 10"></i><i class="hm-cell" data-l="0" title="2026-11-12 · 0"></i><i class="hm-cell" data-l="0" title="2026-11-13 · 0"></i><i class="hm-cell" data-l="0" title="2026-11-14 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-15 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-16 · 7"></i><i class="hm-cell" data-l="1" title="2026-11-17 · 4"></i><i class="hm-cell" data-l="1" title="2026-11-18 · 1"></i><i class="hm-cell" data-l="1" title="2026-11-19 · 21"></i><i class="hm-cell" data-l="1" title="2026-11-20 · 2"></i><i class="hm-cell" data-l="0" title="2026-11-21 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-22 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-23 · 1"></i><i class="hm-cell" data-l="0" title="2026-11-24 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-25 · 2"></i><i class="hm-cell" data-l="0" title="2026-11-26 · 0"></i><i class="hm-cell" data-l="0" title="2026-11-27 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-28 · 5"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-11-29 · 0"></i><i class="hm-cell" data-l="1" title="2026-11-30 · 8"></i><i class="hm-cell" data-l="1" title="2026-12-01 · 4"></i><i class="hm-cell" data-l="1" title="2026-12-02 · 6"></i><i class="hm-cell" data-l="1" title="2026-12-03 · 1"></i><i class="hm-cell" data-l="1" title="2026-12-04 · 26"></i><i class="hm-cell" data-l="1" title="2026-12-05 · 17"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-12-06 · 7"></i><i class="hm-cell" data-l="1" title="2026-12-07 · 17"></i><i class="hm-cell" data-l="0" title="2026-12-08 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-09 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-10 · 0"></i><i class="hm-cell" data-l="1" title="2026-12-11 · 11"></i><i class="hm-cell" data-l="1" title="2026-12-12 · 8"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-12-13 · 5"></i><i class="hm-cell" data-l="1" title="2026-12-14 · 5"></i><i class="hm-cell" data-l="0" title="2026-12-15 · 0"></i><i class="hm-cell" data-l="1" title="2026-12-16 · 2"></i><i class="hm-cell" data-l="0" title="2026-12-17 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-18 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-19 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2026-12-20 · 6"></i><i class="hm-cell" data-l="1" title="2026-12-21 · 6"></i><i class="hm-cell" data-l="0" title="2026-12-22 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-23 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-24 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-25 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-26 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2026-12-27 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-28 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-29 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-30 · 0"></i><i class="hm-cell" data-l="0" title="2026-12-31 · 0"></i></span></div></div>
+              <span class="enter">打开年度特辑 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
           </div>
         </a>
-        <a class="year-card" href="reports/2025/" style="--i:1" aria-label="2025 年度报告">
-          <div class="card-glow" aria-hidden="true"></div>
-          <div class="year-badge">
-            <span class="year-num">2025</span>
-            <span class="year-idx">02</span>
+        <a id="y2025" class="year-card edition-card theme-fieldnotes" data-theme="fieldnotes" href="reports/2025/"
+          style="--i:1;--card-bg:#12120f;--card-bg-alt:#191812;--card-ink:#f1eadb;--card-muted:#b9ad98;--card-line:#403a30;--card-accent:#ef5b3f;--card-accent2:#79a8ff;--edition-accent:#ef5b3f;--edition-accent2:#79a8ff;--ink-rgb:241 234 219"
+          aria-label="2025 年度特辑：网页田野笔记">
+          <div class="edition-poster" aria-hidden="true">
+            <div class="poster-kicker">ISSUE 01 · FIELD NOTES</div>
+            <div class="poster-year">2025</div>
+            <div class="poster-title">网页田野笔记</div>
+            <div class="poster-signature"><span>WEB</span><span>JS</span><span>DB</span></div>
           </div>
-          <div class="card-main">
+          <div class="card-main edition-main">
             <div class="card-head">
-              <h2 class="year-title">2025 <span>年度报告</span></h2>
+              <div>
+                <span class="edition-year-label">2025 · ANNUAL EDITION</span>
+                <h2 class="year-title">网页田野笔记</h2>
+              </div>
               <span class="tag tag-final">已完结</span>
             </div>
-            <p class="year-sub">A Chinese Student. 🧑‍💻</p>
+            <p class="year-sub">行业把话筒递给了 Agent，你的收藏却仍沿着 Web、JavaScript 和数据库慢慢生长。</p>
             <div class="stats">
               <div class="stat"><b>1413</b><span>贡献</span></div>
               <div class="stat"><b>268</b><span>活跃天</span></div>
-              <div class="stat"><b>20</b><span>最长连续</span></div>
-              <div class="stat"><b>16</b><span>最高单日</span></div>
               <div class="stat"><b>25</b><span>Star</span></div>
               <div class="stat"><b>0</b><span>合并 PR</span></div>
             </div>
             <div class="meta-row">
               <div class="award is-empty"><span class="k">年度开源奖</span><span class="v">—</span></div>
-              <div class="repos"><span class="repo">how-to-research<b>★12</b></span><span class="repo">YiSmart-Cloud<b>★5</b></span><span class="repo">vibe-coding-sops<b>★4</b></span></div>
+              <div class="cats"><span class="cat" title="Web / 前端">Web / 前端<b>5</b></span><span class="cat" title="数据库 / 查询引擎">数据库 / 查询引擎<b>3</b></span><span class="cat" title="学习资料 / Awesome">学习资料 / Awesome<b>2</b></span></div>
             </div>
-            <div class="cats"><span class="cat" title="Web / 前端">🕸️ Web / 前端 · 5</span><span class="cat" title="数据库 / 查询引擎">🗄️ 数据库 / 查询引擎 · 3</span><span class="cat" title="学习资料 / Awesome">📚 学习资料 / Awesome · 2</span><span class="cat" title="桌面 / 跨端客户端">🖥️ 桌面 / 跨端客户端 · 1</span></div>
-          </div>
-          <div class="card-side">
-            <div class="hm" aria-hidden="true"><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-01 · 3"></i><i class="hm-cell" data-l="1" title="2025-01-02 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-03 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-04 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-05 · 1"></i><i class="hm-cell" data-l="0" title="2025-01-06 · 0"></i><i class="hm-cell" data-l="0" title="2025-01-07 · 0"></i><i class="hm-cell" data-l="0" title="2025-01-08 · 0"></i><i class="hm-cell" data-l="3" title="2025-01-09 · 9"></i><i class="hm-cell" data-l="3" title="2025-01-10 · 9"></i><i class="hm-cell" data-l="1" title="2025-01-11 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-12 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-13 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-14 · 3"></i><i class="hm-cell" data-l="2" title="2025-01-15 · 6"></i><i class="hm-cell" data-l="3" title="2025-01-16 · 9"></i><i class="hm-cell" data-l="1" title="2025-01-17 · 3"></i><i class="hm-cell" data-l="1" title="2025-01-18 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-19 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-20 · 1"></i><i class="hm-cell" data-l="2" title="2025-01-21 · 6"></i><i class="hm-cell" data-l="3" title="2025-01-22 · 9"></i><i class="hm-cell" data-l="3" title="2025-01-23 · 9"></i><i class="hm-cell" data-l="1" title="2025-01-24 · 1"></i><i class="hm-cell" data-l="0" title="2025-01-25 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-26 · 3"></i><i class="hm-cell" data-l="0" title="2025-01-27 · 0"></i><i class="hm-cell" data-l="3" title="2025-01-28 · 9"></i><i class="hm-cell" data-l="3" title="2025-01-29 · 9"></i><i class="hm-cell" data-l="1" title="2025-01-30 · 3"></i><i class="hm-cell" data-l="3" title="2025-01-31 · 9"></i><i class="hm-cell" data-l="1" title="2025-02-01 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-02-02 · 0"></i><i class="hm-cell" data-l="1" title="2025-02-03 · 1"></i><i class="hm-cell" data-l="3" title="2025-02-04 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-05 · 9"></i><i class="hm-cell" data-l="1" title="2025-02-06 · 1"></i><i class="hm-cell" data-l="2" title="2025-02-07 · 6"></i><i class="hm-cell" data-l="2" title="2025-02-08 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-02-09 · 0"></i><i class="hm-cell" data-l="0" title="2025-02-10 · 0"></i><i class="hm-cell" data-l="3" title="2025-02-11 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-12 · 9"></i><i class="hm-cell" data-l="1" title="2025-02-13 · 3"></i><i class="hm-cell" data-l="2" title="2025-02-14 · 6"></i><i class="hm-cell" data-l="1" title="2025-02-15 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-02-16 · 1"></i><i class="hm-cell" data-l="1" title="2025-02-17 · 3"></i><i class="hm-cell" data-l="3" title="2025-02-18 · 10"></i><i class="hm-cell" data-l="3" title="2025-02-19 · 9"></i><i class="hm-cell" data-l="1" title="2025-02-20 · 3"></i><i class="hm-cell" data-l="3" title="2025-02-21 · 9"></i><i class="hm-cell" data-l="0" title="2025-02-22 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="3" title="2025-02-23 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-24 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-25 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-26 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-27 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-28 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-01 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-03-02 · 1"></i><i class="hm-cell" data-l="3" title="2025-03-03 · 9"></i><i class="hm-cell" data-l="2" title="2025-03-04 · 6"></i><i class="hm-cell" data-l="3" title="2025-03-05 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-06 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-07 · 9"></i><i class="hm-cell" data-l="0" title="2025-03-08 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="3" title="2025-03-09 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-10 · 3"></i><i class="hm-cell" data-l="1" title="2025-03-11 · 3"></i><i class="hm-cell" data-l="3" title="2025-03-12 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-13 · 3"></i><i class="hm-cell" data-l="3" title="2025-03-14 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-15 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-03-16 · 6"></i><i class="hm-cell" data-l="1" title="2025-03-17 · 3"></i><i class="hm-cell" data-l="3" title="2025-03-18 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-19 · 9"></i><i class="hm-cell" data-l="0" title="2025-03-20 · 0"></i><i class="hm-cell" data-l="1" title="2025-03-21 · 1"></i><i class="hm-cell" data-l="1" title="2025-03-22 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-03-23 · 3"></i><i class="hm-cell" data-l="1" title="2025-03-24 · 1"></i><i class="hm-cell" data-l="3" title="2025-03-25 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-26 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-27 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-28 · 1"></i><i class="hm-cell" data-l="1" title="2025-03-29 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-03-30 · 1"></i><i class="hm-cell" data-l="1" title="2025-03-31 · 1"></i><i class="hm-cell" data-l="3" title="2025-04-01 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-02 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-03 · 9"></i><i class="hm-cell" data-l="1" title="2025-04-04 · 3"></i><i class="hm-cell" data-l="0" title="2025-04-05 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-04-06 · 1"></i><i class="hm-cell" data-l="1" title="2025-04-07 · 3"></i><i class="hm-cell" data-l="3" title="2025-04-08 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-09 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-10 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-11 · 9"></i><i class="hm-cell" data-l="0" title="2025-04-12 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-04-13 · 1"></i><i class="hm-cell" data-l="3" title="2025-04-14 · 9"></i><i class="hm-cell" data-l="2" title="2025-04-15 · 6"></i><i class="hm-cell" data-l="3" title="2025-04-16 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-17 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-18 · 9"></i><i class="hm-cell" data-l="1" title="2025-04-19 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-04-20 · 0"></i><i class="hm-cell" data-l="3" title="2025-04-21 · 9"></i><i class="hm-cell" data-l="1" title="2025-04-22 · 3"></i><i class="hm-cell" data-l="3" title="2025-04-23 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-24 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-25 · 9"></i><i class="hm-cell" data-l="1" title="2025-04-26 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-04-27 · 0"></i><i class="hm-cell" data-l="1" title="2025-04-28 · 1"></i><i class="hm-cell" data-l="2" title="2025-04-29 · 6"></i><i class="hm-cell" data-l="3" title="2025-04-30 · 9"></i><i class="hm-cell" data-l="1" title="2025-05-01 · 3"></i><i class="hm-cell" data-l="1" title="2025-05-02 · 3"></i><i class="hm-cell" data-l="1" title="2025-05-03 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-05-04 · 0"></i><i class="hm-cell" data-l="1" title="2025-05-05 · 3"></i><i class="hm-cell" data-l="3" title="2025-05-06 · 9"></i><i class="hm-cell" data-l="3" title="2025-05-07 · 9"></i><i class="hm-cell" data-l="1" title="2025-05-08 · 1"></i><i class="hm-cell" data-l="1" title="2025-05-09 · 1"></i><i class="hm-cell" data-l="1" title="2025-05-10 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-05-11 · 0"></i><i class="hm-cell" data-l="3" title="2025-05-12 · 9"></i><i class="hm-cell" data-l="2" title="2025-05-13 · 6"></i><i class="hm-cell" data-l="3" title="2025-05-14 · 9"></i><i class="hm-cell" data-l="3" title="2025-05-15 · 9"></i><i class="hm-cell" data-l="0" title="2025-05-16 · 0"></i><i class="hm-cell" data-l="1" title="2025-05-17 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-05-18 · 1"></i><i class="hm-cell" data-l="2" title="2025-05-19 · 6"></i><i class="hm-cell" data-l="2" title="2025-05-20 · 6"></i><i class="hm-cell" data-l="2" title="2025-05-21 · 6"></i><i class="hm-cell" data-l="1" title="2025-05-22 · 3"></i><i class="hm-cell" data-l="1" title="2025-05-23 · 3"></i><i class="hm-cell" data-l="0" title="2025-05-24 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-05-25 · 6"></i><i class="hm-cell" data-l="3" title="2025-05-26 · 11"></i><i class="hm-cell" data-l="3" title="2025-05-27 · 11"></i><i class="hm-cell" data-l="1" title="2025-05-28 · 1"></i><i class="hm-cell" data-l="3" title="2025-05-29 · 11"></i><i class="hm-cell" data-l="0" title="2025-05-30 · 0"></i><i class="hm-cell" data-l="1" title="2025-05-31 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="3" title="2025-06-01 · 9"></i><i class="hm-cell" data-l="3" title="2025-06-02 · 9"></i><i class="hm-cell" data-l="2" title="2025-06-03 · 7"></i><i class="hm-cell" data-l="0" title="2025-06-04 · 0"></i><i class="hm-cell" data-l="2" title="2025-06-05 · 6"></i><i class="hm-cell" data-l="1" title="2025-06-06 · 3"></i><i class="hm-cell" data-l="1" title="2025-06-07 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-06-08 · 6"></i><i class="hm-cell" data-l="3" title="2025-06-09 · 9"></i><i class="hm-cell" data-l="0" title="2025-06-10 · 0"></i><i class="hm-cell" data-l="3" title="2025-06-11 · 9"></i><i class="hm-cell" data-l="3" title="2025-06-12 · 9"></i><i class="hm-cell" data-l="1" title="2025-06-13 · 1"></i><i class="hm-cell" data-l="2" title="2025-06-14 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-06-15 · 1"></i><i class="hm-cell" data-l="3" title="2025-06-16 · 9"></i><i class="hm-cell" data-l="2" title="2025-06-17 · 6"></i><i class="hm-cell" data-l="3" title="2025-06-18 · 9"></i><i class="hm-cell" data-l="2" title="2025-06-19 · 6"></i><i class="hm-cell" data-l="3" title="2025-06-20 · 9"></i><i class="hm-cell" data-l="1" title="2025-06-21 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-06-22 · 1"></i><i class="hm-cell" data-l="3" title="2025-06-23 · 9"></i><i class="hm-cell" data-l="1" title="2025-06-24 · 3"></i><i class="hm-cell" data-l="1" title="2025-06-25 · 1"></i><i class="hm-cell" data-l="1" title="2025-06-26 · 1"></i><i class="hm-cell" data-l="3" title="2025-06-27 · 9"></i><i class="hm-cell" data-l="2" title="2025-06-28 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-06-29 · 0"></i><i class="hm-cell" data-l="2" title="2025-06-30 · 6"></i><i class="hm-cell" data-l="3" title="2025-07-01 · 9"></i><i class="hm-cell" data-l="3" title="2025-07-02 · 9"></i><i class="hm-cell" data-l="1" title="2025-07-03 · 3"></i><i class="hm-cell" data-l="1" title="2025-07-04 · 1"></i><i class="hm-cell" data-l="2" title="2025-07-05 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-07-06 · 4"></i><i class="hm-cell" data-l="3" title="2025-07-07 · 10"></i><i class="hm-cell" data-l="1" title="2025-07-08 · 3"></i><i class="hm-cell" data-l="1" title="2025-07-09 · 3"></i><i class="hm-cell" data-l="1" title="2025-07-10 · 1"></i><i class="hm-cell" data-l="3" title="2025-07-11 · 11"></i><i class="hm-cell" data-l="1" title="2025-07-12 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-07-13 · 1"></i><i class="hm-cell" data-l="2" title="2025-07-14 · 7"></i><i class="hm-cell" data-l="1" title="2025-07-15 · 3"></i><i class="hm-cell" data-l="3" title="2025-07-16 · 9"></i><i class="hm-cell" data-l="1" title="2025-07-17 · 1"></i><i class="hm-cell" data-l="1" title="2025-07-18 · 3"></i><i class="hm-cell" data-l="0" title="2025-07-19 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-07-20 · 1"></i><i class="hm-cell" data-l="0" title="2025-07-21 · 0"></i><i class="hm-cell" data-l="3" title="2025-07-22 · 9"></i><i class="hm-cell" data-l="0" title="2025-07-23 · 0"></i><i class="hm-cell" data-l="1" title="2025-07-24 · 3"></i><i class="hm-cell" data-l="3" title="2025-07-25 · 11"></i><i class="hm-cell" data-l="2" title="2025-07-26 · 5"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-07-27 · 3"></i><i class="hm-cell" data-l="0" title="2025-07-28 · 0"></i><i class="hm-cell" data-l="3" title="2025-07-29 · 9"></i><i class="hm-cell" data-l="1" title="2025-07-30 · 1"></i><i class="hm-cell" data-l="1" title="2025-07-31 · 3"></i><i class="hm-cell" data-l="3" title="2025-08-01 · 9"></i><i class="hm-cell" data-l="0" title="2025-08-02 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-08-03 · 0"></i><i class="hm-cell" data-l="2" title="2025-08-04 · 6"></i><i class="hm-cell" data-l="3" title="2025-08-05 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-06 · 12"></i><i class="hm-cell" data-l="0" title="2025-08-07 · 0"></i><i class="hm-cell" data-l="3" title="2025-08-08 · 9"></i><i class="hm-cell" data-l="0" title="2025-08-09 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-08-10 · 6"></i><i class="hm-cell" data-l="3" title="2025-08-11 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-12 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-13 · 11"></i><i class="hm-cell" data-l="2" title="2025-08-14 · 6"></i><i class="hm-cell" data-l="1" title="2025-08-15 · 3"></i><i class="hm-cell" data-l="0" title="2025-08-16 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-08-17 · 1"></i><i class="hm-cell" data-l="1" title="2025-08-18 · 3"></i><i class="hm-cell" data-l="2" title="2025-08-19 · 6"></i><i class="hm-cell" data-l="3" title="2025-08-20 · 9"></i><i class="hm-cell" data-l="1" title="2025-08-21 · 1"></i><i class="hm-cell" data-l="1" title="2025-08-22 · 1"></i><i class="hm-cell" data-l="0" title="2025-08-23 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-08-24 · 0"></i><i class="hm-cell" data-l="1" title="2025-08-25 · 1"></i><i class="hm-cell" data-l="3" title="2025-08-26 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-27 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-28 · 9"></i><i class="hm-cell" data-l="1" title="2025-08-29 · 3"></i><i class="hm-cell" data-l="1" title="2025-08-30 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-08-31 · 3"></i><i class="hm-cell" data-l="1" title="2025-09-01 · 1"></i><i class="hm-cell" data-l="3" title="2025-09-02 · 9"></i><i class="hm-cell" data-l="3" title="2025-09-03 · 9"></i><i class="hm-cell" data-l="2" title="2025-09-04 · 6"></i><i class="hm-cell" data-l="1" title="2025-09-05 · 3"></i><i class="hm-cell" data-l="0" title="2025-09-06 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-09-07 · 0"></i><i class="hm-cell" data-l="2" title="2025-09-08 · 6"></i><i class="hm-cell" data-l="2" title="2025-09-09 · 6"></i><i class="hm-cell" data-l="2" title="2025-09-10 · 6"></i><i class="hm-cell" data-l="3" title="2025-09-11 · 9"></i><i class="hm-cell" data-l="1" title="2025-09-12 · 1"></i><i class="hm-cell" data-l="2" title="2025-09-13 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-09-14 · 0"></i><i class="hm-cell" data-l="1" title="2025-09-15 · 3"></i><i class="hm-cell" data-l="3" title="2025-09-16 · 9"></i><i class="hm-cell" data-l="3" title="2025-09-17 · 9"></i><i class="hm-cell" data-l="3" title="2025-09-18 · 9"></i><i class="hm-cell" data-l="1" title="2025-09-19 · 3"></i><i class="hm-cell" data-l="3" title="2025-09-20 · 9"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-09-21 · 1"></i><i class="hm-cell" data-l="1" title="2025-09-22 · 1"></i><i class="hm-cell" data-l="3" title="2025-09-23 · 9"></i><i class="hm-cell" data-l="1" title="2025-09-24 · 3"></i><i class="hm-cell" data-l="3" title="2025-09-25 · 9"></i><i class="hm-cell" data-l="1" title="2025-09-26 · 1"></i><i class="hm-cell" data-l="4" title="2025-09-27 · 16"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-09-28 · 3"></i><i class="hm-cell" data-l="2" title="2025-09-29 · 6"></i><i class="hm-cell" data-l="3" title="2025-09-30 · 9"></i><i class="hm-cell" data-l="3" title="2025-10-01 · 9"></i><i class="hm-cell" data-l="2" title="2025-10-02 · 6"></i><i class="hm-cell" data-l="3" title="2025-10-03 · 9"></i><i class="hm-cell" data-l="1" title="2025-10-04 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-10-05 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-06 · 3"></i><i class="hm-cell" data-l="1" title="2025-10-07 · 1"></i><i class="hm-cell" data-l="1" title="2025-10-08 · 3"></i><i class="hm-cell" data-l="0" title="2025-10-09 · 0"></i><i class="hm-cell" data-l="3" title="2025-10-10 · 9"></i><i class="hm-cell" data-l="0" title="2025-10-11 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-10-12 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-13 · 1"></i><i class="hm-cell" data-l="1" title="2025-10-14 · 1"></i><i class="hm-cell" data-l="2" title="2025-10-15 · 6"></i><i class="hm-cell" data-l="2" title="2025-10-16 · 6"></i><i class="hm-cell" data-l="1" title="2025-10-17 · 1"></i><i class="hm-cell" data-l="0" title="2025-10-18 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-10-19 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-20 · 1"></i><i class="hm-cell" data-l="0" title="2025-10-21 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-22 · 1"></i><i class="hm-cell" data-l="1" title="2025-10-23 · 1"></i><i class="hm-cell" data-l="0" title="2025-10-24 · 0"></i><i class="hm-cell" data-l="0" title="2025-10-25 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-10-26 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-27 · 1"></i><i class="hm-cell" data-l="1" title="2025-10-28 · 1"></i><i class="hm-cell" data-l="0" title="2025-10-29 · 0"></i><i class="hm-cell" data-l="3" title="2025-10-30 · 9"></i><i class="hm-cell" data-l="1" title="2025-10-31 · 2"></i><i class="hm-cell" data-l="0" title="2025-11-01 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-02 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-03 · 0"></i><i class="hm-cell" data-l="1" title="2025-11-04 · 1"></i><i class="hm-cell" data-l="0" title="2025-11-05 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-06 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-07 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-08 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-09 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-10 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-11 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-12 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-13 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-14 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-15 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-16 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-17 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-18 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-19 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-20 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-21 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-22 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-23 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-24 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-25 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-26 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-27 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-28 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-29 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-30 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-01 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-02 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-03 · 0"></i><i class="hm-cell" data-l="1" title="2025-12-04 · 2"></i><i class="hm-cell" data-l="1" title="2025-12-05 · 1"></i><i class="hm-cell" data-l="1" title="2025-12-06 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-12-07 · 1"></i><i class="hm-cell" data-l="1" title="2025-12-08 · 1"></i><i class="hm-cell" data-l="1" title="2025-12-09 · 3"></i><i class="hm-cell" data-l="0" title="2025-12-10 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-11 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-12 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-13 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-12-14 · 0"></i><i class="hm-cell" data-l="2" title="2025-12-15 · 5"></i><i class="hm-cell" data-l="0" title="2025-12-16 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-17 · 0"></i><i class="hm-cell" data-l="1" title="2025-12-18 · 4"></i><i class="hm-cell" data-l="0" title="2025-12-19 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-20 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-12-21 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-22 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-23 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-24 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-25 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-26 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-27 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-12-28 · 8"></i><i class="hm-cell" data-l="0" title="2025-12-29 · 0"></i><i class="hm-cell" data-l="1" title="2025-12-30 · 4"></i><i class="hm-cell" data-l="1" title="2025-12-31 · 1"></i></span></div>
-            <div class="heat-legend"><span>少</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>多</span></div>
-            <span class="enter">进入放映 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="edition-card-foot">
+              <div class="poster-heat"><div class="hm" aria-hidden="true"><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-01 · 3"></i><i class="hm-cell" data-l="1" title="2025-01-02 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-03 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-04 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-05 · 1"></i><i class="hm-cell" data-l="0" title="2025-01-06 · 0"></i><i class="hm-cell" data-l="0" title="2025-01-07 · 0"></i><i class="hm-cell" data-l="0" title="2025-01-08 · 0"></i><i class="hm-cell" data-l="3" title="2025-01-09 · 9"></i><i class="hm-cell" data-l="3" title="2025-01-10 · 9"></i><i class="hm-cell" data-l="1" title="2025-01-11 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-12 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-13 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-14 · 3"></i><i class="hm-cell" data-l="2" title="2025-01-15 · 6"></i><i class="hm-cell" data-l="3" title="2025-01-16 · 9"></i><i class="hm-cell" data-l="1" title="2025-01-17 · 3"></i><i class="hm-cell" data-l="1" title="2025-01-18 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-19 · 1"></i><i class="hm-cell" data-l="1" title="2025-01-20 · 1"></i><i class="hm-cell" data-l="2" title="2025-01-21 · 6"></i><i class="hm-cell" data-l="3" title="2025-01-22 · 9"></i><i class="hm-cell" data-l="3" title="2025-01-23 · 9"></i><i class="hm-cell" data-l="1" title="2025-01-24 · 1"></i><i class="hm-cell" data-l="0" title="2025-01-25 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-01-26 · 3"></i><i class="hm-cell" data-l="0" title="2025-01-27 · 0"></i><i class="hm-cell" data-l="3" title="2025-01-28 · 9"></i><i class="hm-cell" data-l="3" title="2025-01-29 · 9"></i><i class="hm-cell" data-l="1" title="2025-01-30 · 3"></i><i class="hm-cell" data-l="3" title="2025-01-31 · 9"></i><i class="hm-cell" data-l="1" title="2025-02-01 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-02-02 · 0"></i><i class="hm-cell" data-l="1" title="2025-02-03 · 1"></i><i class="hm-cell" data-l="3" title="2025-02-04 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-05 · 9"></i><i class="hm-cell" data-l="1" title="2025-02-06 · 1"></i><i class="hm-cell" data-l="2" title="2025-02-07 · 6"></i><i class="hm-cell" data-l="2" title="2025-02-08 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-02-09 · 0"></i><i class="hm-cell" data-l="0" title="2025-02-10 · 0"></i><i class="hm-cell" data-l="3" title="2025-02-11 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-12 · 9"></i><i class="hm-cell" data-l="1" title="2025-02-13 · 3"></i><i class="hm-cell" data-l="2" title="2025-02-14 · 6"></i><i class="hm-cell" data-l="1" title="2025-02-15 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-02-16 · 1"></i><i class="hm-cell" data-l="1" title="2025-02-17 · 3"></i><i class="hm-cell" data-l="3" title="2025-02-18 · 10"></i><i class="hm-cell" data-l="3" title="2025-02-19 · 9"></i><i class="hm-cell" data-l="1" title="2025-02-20 · 3"></i><i class="hm-cell" data-l="3" title="2025-02-21 · 9"></i><i class="hm-cell" data-l="0" title="2025-02-22 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="3" title="2025-02-23 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-24 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-25 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-26 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-27 · 9"></i><i class="hm-cell" data-l="3" title="2025-02-28 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-01 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-03-02 · 1"></i><i class="hm-cell" data-l="3" title="2025-03-03 · 9"></i><i class="hm-cell" data-l="2" title="2025-03-04 · 6"></i><i class="hm-cell" data-l="3" title="2025-03-05 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-06 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-07 · 9"></i><i class="hm-cell" data-l="0" title="2025-03-08 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="3" title="2025-03-09 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-10 · 3"></i><i class="hm-cell" data-l="1" title="2025-03-11 · 3"></i><i class="hm-cell" data-l="3" title="2025-03-12 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-13 · 3"></i><i class="hm-cell" data-l="3" title="2025-03-14 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-15 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-03-16 · 6"></i><i class="hm-cell" data-l="1" title="2025-03-17 · 3"></i><i class="hm-cell" data-l="3" title="2025-03-18 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-19 · 9"></i><i class="hm-cell" data-l="0" title="2025-03-20 · 0"></i><i class="hm-cell" data-l="1" title="2025-03-21 · 1"></i><i class="hm-cell" data-l="1" title="2025-03-22 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-03-23 · 3"></i><i class="hm-cell" data-l="1" title="2025-03-24 · 1"></i><i class="hm-cell" data-l="3" title="2025-03-25 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-26 · 9"></i><i class="hm-cell" data-l="3" title="2025-03-27 · 9"></i><i class="hm-cell" data-l="1" title="2025-03-28 · 1"></i><i class="hm-cell" data-l="1" title="2025-03-29 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-03-30 · 1"></i><i class="hm-cell" data-l="1" title="2025-03-31 · 1"></i><i class="hm-cell" data-l="3" title="2025-04-01 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-02 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-03 · 9"></i><i class="hm-cell" data-l="1" title="2025-04-04 · 3"></i><i class="hm-cell" data-l="0" title="2025-04-05 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-04-06 · 1"></i><i class="hm-cell" data-l="1" title="2025-04-07 · 3"></i><i class="hm-cell" data-l="3" title="2025-04-08 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-09 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-10 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-11 · 9"></i><i class="hm-cell" data-l="0" title="2025-04-12 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-04-13 · 1"></i><i class="hm-cell" data-l="3" title="2025-04-14 · 9"></i><i class="hm-cell" data-l="2" title="2025-04-15 · 6"></i><i class="hm-cell" data-l="3" title="2025-04-16 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-17 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-18 · 9"></i><i class="hm-cell" data-l="1" title="2025-04-19 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-04-20 · 0"></i><i class="hm-cell" data-l="3" title="2025-04-21 · 9"></i><i class="hm-cell" data-l="1" title="2025-04-22 · 3"></i><i class="hm-cell" data-l="3" title="2025-04-23 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-24 · 9"></i><i class="hm-cell" data-l="3" title="2025-04-25 · 9"></i><i class="hm-cell" data-l="1" title="2025-04-26 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-04-27 · 0"></i><i class="hm-cell" data-l="1" title="2025-04-28 · 1"></i><i class="hm-cell" data-l="2" title="2025-04-29 · 6"></i><i class="hm-cell" data-l="3" title="2025-04-30 · 9"></i><i class="hm-cell" data-l="1" title="2025-05-01 · 3"></i><i class="hm-cell" data-l="1" title="2025-05-02 · 3"></i><i class="hm-cell" data-l="1" title="2025-05-03 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-05-04 · 0"></i><i class="hm-cell" data-l="1" title="2025-05-05 · 3"></i><i class="hm-cell" data-l="3" title="2025-05-06 · 9"></i><i class="hm-cell" data-l="3" title="2025-05-07 · 9"></i><i class="hm-cell" data-l="1" title="2025-05-08 · 1"></i><i class="hm-cell" data-l="1" title="2025-05-09 · 1"></i><i class="hm-cell" data-l="1" title="2025-05-10 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-05-11 · 0"></i><i class="hm-cell" data-l="3" title="2025-05-12 · 9"></i><i class="hm-cell" data-l="2" title="2025-05-13 · 6"></i><i class="hm-cell" data-l="3" title="2025-05-14 · 9"></i><i class="hm-cell" data-l="3" title="2025-05-15 · 9"></i><i class="hm-cell" data-l="0" title="2025-05-16 · 0"></i><i class="hm-cell" data-l="1" title="2025-05-17 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-05-18 · 1"></i><i class="hm-cell" data-l="2" title="2025-05-19 · 6"></i><i class="hm-cell" data-l="2" title="2025-05-20 · 6"></i><i class="hm-cell" data-l="2" title="2025-05-21 · 6"></i><i class="hm-cell" data-l="1" title="2025-05-22 · 3"></i><i class="hm-cell" data-l="1" title="2025-05-23 · 3"></i><i class="hm-cell" data-l="0" title="2025-05-24 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-05-25 · 6"></i><i class="hm-cell" data-l="3" title="2025-05-26 · 11"></i><i class="hm-cell" data-l="3" title="2025-05-27 · 11"></i><i class="hm-cell" data-l="1" title="2025-05-28 · 1"></i><i class="hm-cell" data-l="3" title="2025-05-29 · 11"></i><i class="hm-cell" data-l="0" title="2025-05-30 · 0"></i><i class="hm-cell" data-l="1" title="2025-05-31 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="3" title="2025-06-01 · 9"></i><i class="hm-cell" data-l="3" title="2025-06-02 · 9"></i><i class="hm-cell" data-l="2" title="2025-06-03 · 7"></i><i class="hm-cell" data-l="0" title="2025-06-04 · 0"></i><i class="hm-cell" data-l="2" title="2025-06-05 · 6"></i><i class="hm-cell" data-l="1" title="2025-06-06 · 3"></i><i class="hm-cell" data-l="1" title="2025-06-07 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-06-08 · 6"></i><i class="hm-cell" data-l="3" title="2025-06-09 · 9"></i><i class="hm-cell" data-l="0" title="2025-06-10 · 0"></i><i class="hm-cell" data-l="3" title="2025-06-11 · 9"></i><i class="hm-cell" data-l="3" title="2025-06-12 · 9"></i><i class="hm-cell" data-l="1" title="2025-06-13 · 1"></i><i class="hm-cell" data-l="2" title="2025-06-14 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-06-15 · 1"></i><i class="hm-cell" data-l="3" title="2025-06-16 · 9"></i><i class="hm-cell" data-l="2" title="2025-06-17 · 6"></i><i class="hm-cell" data-l="3" title="2025-06-18 · 9"></i><i class="hm-cell" data-l="2" title="2025-06-19 · 6"></i><i class="hm-cell" data-l="3" title="2025-06-20 · 9"></i><i class="hm-cell" data-l="1" title="2025-06-21 · 3"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-06-22 · 1"></i><i class="hm-cell" data-l="3" title="2025-06-23 · 9"></i><i class="hm-cell" data-l="1" title="2025-06-24 · 3"></i><i class="hm-cell" data-l="1" title="2025-06-25 · 1"></i><i class="hm-cell" data-l="1" title="2025-06-26 · 1"></i><i class="hm-cell" data-l="3" title="2025-06-27 · 9"></i><i class="hm-cell" data-l="2" title="2025-06-28 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-06-29 · 0"></i><i class="hm-cell" data-l="2" title="2025-06-30 · 6"></i><i class="hm-cell" data-l="3" title="2025-07-01 · 9"></i><i class="hm-cell" data-l="3" title="2025-07-02 · 9"></i><i class="hm-cell" data-l="1" title="2025-07-03 · 3"></i><i class="hm-cell" data-l="1" title="2025-07-04 · 1"></i><i class="hm-cell" data-l="2" title="2025-07-05 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-07-06 · 4"></i><i class="hm-cell" data-l="3" title="2025-07-07 · 10"></i><i class="hm-cell" data-l="1" title="2025-07-08 · 3"></i><i class="hm-cell" data-l="1" title="2025-07-09 · 3"></i><i class="hm-cell" data-l="1" title="2025-07-10 · 1"></i><i class="hm-cell" data-l="3" title="2025-07-11 · 11"></i><i class="hm-cell" data-l="1" title="2025-07-12 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-07-13 · 1"></i><i class="hm-cell" data-l="2" title="2025-07-14 · 7"></i><i class="hm-cell" data-l="1" title="2025-07-15 · 3"></i><i class="hm-cell" data-l="3" title="2025-07-16 · 9"></i><i class="hm-cell" data-l="1" title="2025-07-17 · 1"></i><i class="hm-cell" data-l="1" title="2025-07-18 · 3"></i><i class="hm-cell" data-l="0" title="2025-07-19 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-07-20 · 1"></i><i class="hm-cell" data-l="0" title="2025-07-21 · 0"></i><i class="hm-cell" data-l="3" title="2025-07-22 · 9"></i><i class="hm-cell" data-l="0" title="2025-07-23 · 0"></i><i class="hm-cell" data-l="1" title="2025-07-24 · 3"></i><i class="hm-cell" data-l="3" title="2025-07-25 · 11"></i><i class="hm-cell" data-l="2" title="2025-07-26 · 5"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-07-27 · 3"></i><i class="hm-cell" data-l="0" title="2025-07-28 · 0"></i><i class="hm-cell" data-l="3" title="2025-07-29 · 9"></i><i class="hm-cell" data-l="1" title="2025-07-30 · 1"></i><i class="hm-cell" data-l="1" title="2025-07-31 · 3"></i><i class="hm-cell" data-l="3" title="2025-08-01 · 9"></i><i class="hm-cell" data-l="0" title="2025-08-02 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-08-03 · 0"></i><i class="hm-cell" data-l="2" title="2025-08-04 · 6"></i><i class="hm-cell" data-l="3" title="2025-08-05 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-06 · 12"></i><i class="hm-cell" data-l="0" title="2025-08-07 · 0"></i><i class="hm-cell" data-l="3" title="2025-08-08 · 9"></i><i class="hm-cell" data-l="0" title="2025-08-09 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-08-10 · 6"></i><i class="hm-cell" data-l="3" title="2025-08-11 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-12 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-13 · 11"></i><i class="hm-cell" data-l="2" title="2025-08-14 · 6"></i><i class="hm-cell" data-l="1" title="2025-08-15 · 3"></i><i class="hm-cell" data-l="0" title="2025-08-16 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-08-17 · 1"></i><i class="hm-cell" data-l="1" title="2025-08-18 · 3"></i><i class="hm-cell" data-l="2" title="2025-08-19 · 6"></i><i class="hm-cell" data-l="3" title="2025-08-20 · 9"></i><i class="hm-cell" data-l="1" title="2025-08-21 · 1"></i><i class="hm-cell" data-l="1" title="2025-08-22 · 1"></i><i class="hm-cell" data-l="0" title="2025-08-23 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-08-24 · 0"></i><i class="hm-cell" data-l="1" title="2025-08-25 · 1"></i><i class="hm-cell" data-l="3" title="2025-08-26 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-27 · 9"></i><i class="hm-cell" data-l="3" title="2025-08-28 · 9"></i><i class="hm-cell" data-l="1" title="2025-08-29 · 3"></i><i class="hm-cell" data-l="1" title="2025-08-30 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-08-31 · 3"></i><i class="hm-cell" data-l="1" title="2025-09-01 · 1"></i><i class="hm-cell" data-l="3" title="2025-09-02 · 9"></i><i class="hm-cell" data-l="3" title="2025-09-03 · 9"></i><i class="hm-cell" data-l="2" title="2025-09-04 · 6"></i><i class="hm-cell" data-l="1" title="2025-09-05 · 3"></i><i class="hm-cell" data-l="0" title="2025-09-06 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-09-07 · 0"></i><i class="hm-cell" data-l="2" title="2025-09-08 · 6"></i><i class="hm-cell" data-l="2" title="2025-09-09 · 6"></i><i class="hm-cell" data-l="2" title="2025-09-10 · 6"></i><i class="hm-cell" data-l="3" title="2025-09-11 · 9"></i><i class="hm-cell" data-l="1" title="2025-09-12 · 1"></i><i class="hm-cell" data-l="2" title="2025-09-13 · 6"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-09-14 · 0"></i><i class="hm-cell" data-l="1" title="2025-09-15 · 3"></i><i class="hm-cell" data-l="3" title="2025-09-16 · 9"></i><i class="hm-cell" data-l="3" title="2025-09-17 · 9"></i><i class="hm-cell" data-l="3" title="2025-09-18 · 9"></i><i class="hm-cell" data-l="1" title="2025-09-19 · 3"></i><i class="hm-cell" data-l="3" title="2025-09-20 · 9"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-09-21 · 1"></i><i class="hm-cell" data-l="1" title="2025-09-22 · 1"></i><i class="hm-cell" data-l="3" title="2025-09-23 · 9"></i><i class="hm-cell" data-l="1" title="2025-09-24 · 3"></i><i class="hm-cell" data-l="3" title="2025-09-25 · 9"></i><i class="hm-cell" data-l="1" title="2025-09-26 · 1"></i><i class="hm-cell" data-l="4" title="2025-09-27 · 16"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-09-28 · 3"></i><i class="hm-cell" data-l="2" title="2025-09-29 · 6"></i><i class="hm-cell" data-l="3" title="2025-09-30 · 9"></i><i class="hm-cell" data-l="3" title="2025-10-01 · 9"></i><i class="hm-cell" data-l="2" title="2025-10-02 · 6"></i><i class="hm-cell" data-l="3" title="2025-10-03 · 9"></i><i class="hm-cell" data-l="1" title="2025-10-04 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-10-05 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-06 · 3"></i><i class="hm-cell" data-l="1" title="2025-10-07 · 1"></i><i class="hm-cell" data-l="1" title="2025-10-08 · 3"></i><i class="hm-cell" data-l="0" title="2025-10-09 · 0"></i><i class="hm-cell" data-l="3" title="2025-10-10 · 9"></i><i class="hm-cell" data-l="0" title="2025-10-11 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-10-12 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-13 · 1"></i><i class="hm-cell" data-l="1" title="2025-10-14 · 1"></i><i class="hm-cell" data-l="2" title="2025-10-15 · 6"></i><i class="hm-cell" data-l="2" title="2025-10-16 · 6"></i><i class="hm-cell" data-l="1" title="2025-10-17 · 1"></i><i class="hm-cell" data-l="0" title="2025-10-18 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-10-19 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-20 · 1"></i><i class="hm-cell" data-l="0" title="2025-10-21 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-22 · 1"></i><i class="hm-cell" data-l="1" title="2025-10-23 · 1"></i><i class="hm-cell" data-l="0" title="2025-10-24 · 0"></i><i class="hm-cell" data-l="0" title="2025-10-25 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-10-26 · 0"></i><i class="hm-cell" data-l="1" title="2025-10-27 · 1"></i><i class="hm-cell" data-l="1" title="2025-10-28 · 1"></i><i class="hm-cell" data-l="0" title="2025-10-29 · 0"></i><i class="hm-cell" data-l="3" title="2025-10-30 · 9"></i><i class="hm-cell" data-l="1" title="2025-10-31 · 2"></i><i class="hm-cell" data-l="0" title="2025-11-01 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-02 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-03 · 0"></i><i class="hm-cell" data-l="1" title="2025-11-04 · 1"></i><i class="hm-cell" data-l="0" title="2025-11-05 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-06 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-07 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-08 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-09 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-10 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-11 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-12 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-13 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-14 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-15 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-16 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-17 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-18 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-19 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-20 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-21 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-22 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-23 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-24 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-25 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-26 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-27 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-28 · 0"></i><i class="hm-cell" data-l="0" title="2025-11-29 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-11-30 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-01 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-02 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-03 · 0"></i><i class="hm-cell" data-l="1" title="2025-12-04 · 2"></i><i class="hm-cell" data-l="1" title="2025-12-05 · 1"></i><i class="hm-cell" data-l="1" title="2025-12-06 · 1"></i></span><span class="hm-week"><i class="hm-cell" data-l="1" title="2025-12-07 · 1"></i><i class="hm-cell" data-l="1" title="2025-12-08 · 1"></i><i class="hm-cell" data-l="1" title="2025-12-09 · 3"></i><i class="hm-cell" data-l="0" title="2025-12-10 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-11 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-12 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-13 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-12-14 · 0"></i><i class="hm-cell" data-l="2" title="2025-12-15 · 5"></i><i class="hm-cell" data-l="0" title="2025-12-16 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-17 · 0"></i><i class="hm-cell" data-l="1" title="2025-12-18 · 4"></i><i class="hm-cell" data-l="0" title="2025-12-19 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-20 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="0" title="2025-12-21 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-22 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-23 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-24 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-25 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-26 · 0"></i><i class="hm-cell" data-l="0" title="2025-12-27 · 0"></i></span><span class="hm-week"><i class="hm-cell" data-l="2" title="2025-12-28 · 8"></i><i class="hm-cell" data-l="0" title="2025-12-29 · 0"></i><i class="hm-cell" data-l="1" title="2025-12-30 · 4"></i><i class="hm-cell" data-l="1" title="2025-12-31 · 1"></i></span></div></div>
+              <span class="enter">打开年度特辑 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
           </div>
         </a>
-        <div class="year-card is-upcoming" style="--i:2" aria-label="2027 待上映">
-          <div class="year-badge">
-            <span class="year-num">2027</span>
-            <span class="year-idx">NEXT</span>
+        <div class="year-card edition-card is-upcoming" style="--i:2" aria-label="2027 待上映">
+          <div class="edition-poster is-ghost" aria-hidden="true">
+            <div class="poster-kicker">NEXT EDITION</div>
+            <div class="poster-year">2027</div>
+            <div class="poster-title">待启封</div>
           </div>
-          <div class="card-main">
+          <div class="card-main edition-main">
             <div class="card-head">
-              <h2 class="year-title">2027 <span>待上映</span></h2>
+              <div>
+                <span class="edition-year-label">2027 · ANNUAL EDITION</span>
+                <h2 class="year-title">下一年度特辑</h2>
+              </div>
               <span class="tag tag-soon">筹备中</span>
             </div>
-            <p class="year-sub">新的一年在路上。这一年结束后，用同一个技能重新采集、生成，就会出现在这里。</p>
+            <p class="year-sub">这一年结束后，新的数据会生成新的主题、封面和动画语法，出现在片库里。</p>
             <div class="stats is-ghost">
               <div class="stat"><b>—</b><span>贡献</span></div>
               <div class="stat"><b>—</b><span>活跃天</span></div>
-              <div class="stat"><b>—</b><span>最长连续</span></div>
-              <div class="stat"><b>—</b><span>最高单日</span></div>
               <div class="stat"><b>—</b><span>Star</span></div>
               <div class="stat"><b>—</b><span>合并 PR</span></div>
             </div>
-          </div>
-          <div class="card-side">
-            <div class="hm is-ghost"><span class="hm-week"><i class="hm-cell" data-l="0"></i><i class="hm-cell" data-l="0"></i><i class="hm-cell" data-l="0"></i><i class="hm-cell" data-l="0"></i><i class="hm-cell" data-l="0"></i><i class="hm-cell" data-l="0"></i><i class="hm-cell" data-l="0"></i></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></div>
-            <span class="enter is-muted">敬请期待</span>
           </div>
         </div></main>
 

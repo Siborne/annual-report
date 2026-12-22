@@ -7,8 +7,13 @@
   agent-installable skills"), so the original URL now returns 404. This copy is
   kept in-repo so yearly generation never depends on upstream again.
 
-Files are unmodified from that commit: `SKILL.md`, `cookbook/`, `references/`,
-`scripts/` (including `scripts/queries/*.graphql`).
+The original files from that commit are preserved, with a local editorial
+extension:
+
+- `SKILL.md` adds the yearly-edition, sourcing and motion non-negotiables.
+- `references/editorial_editions.md` documents the annual edition system,
+  anti-generic visual direction, animation grammar and acceptance checklist.
+- `cookbook/`, `scripts/` and the original reference files remain unchanged.
 
 Project-specific path adjustments live outside this folder:
 

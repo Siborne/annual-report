@@ -1,0 +1,33 @@
+:root {
+  --paper: #141513;
+  --paper-2: #1c1e1a;
+  --ink-rgb: 240 238 228;
+  --accent-rgb: 236 86 54;
+  --accent-2-rgb: 160 202 112;
+  --theme-display: "Arial Narrow", "Aptos Display", "Bahnschrift", "DIN Alternate", var(--body);
+}
+
+body {
+  background: var(--paper);
+  color: rgb(var(--ink-rgb));
+}
+
+body::before {
+  opacity: 0.22;
+  background-image:
+    linear-gradient(to right, rgb(var(--ink-rgb) / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.05) 1px, transparent 1px);
+  background-size: calc(100vw / 12) 100%, 100% 44px;
+  filter: none;
+  transform: none;
+}
+
+body::after {
+  opacity: 0.2;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    rgb(var(--ink-rgb) / 0.025) 3px 4px
+  );
+  mask-image: none;
+}

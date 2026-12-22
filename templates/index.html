@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#070a12" />
+    <meta name="theme-color" content="#11110f" />
     <title>年度放映厅 · GitHub Wrapped</title>
     <meta
       name="description"
@@ -1030,6 +1030,7 @@
         }
       }
     </style>
+    <style id="editorial-index">{{INDEX_STYLE}}</style>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -1049,12 +1050,11 @@
       <section class="hero">
         <div class="hero-top">
           <div class="hero-copy">
-            <span class="kicker"><span class="dot" aria-hidden="true"></span>GitHub Wrapped · 一年一部</span>
-            <h1 class="title">把每一年<br /><span class="grad">重新放映一遍</span></h1>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>Siborne · Annual Archive</span>
+            <h1 class="title">年份不是数字，<br /><span class="grad">是一部作品。</span></h1>
             <p class="lede">
-              这里收藏了 <b>{{YEARS}}</b> 部年度报告，覆盖 <b>{{SPAN}}</b>。
-              每一部都由同一套可核验的数据流水线生成：贡献日历、Star 轨迹、开源 PR 与兴趣星图，
-              所有数字都能追溯到仓库里保存的原始 JSON。
+              这里收藏了 <b>{{YEARS}}</b> 部年度特辑，覆盖 <b>{{SPAN}}</b>。
+              每一年都有自己的主题、视觉和动画；所有数字仍然只来自保存下来的 GitHub 原始数据。
             </p>
           </div>
           {{NOW_SHOWING}}
@@ -1068,8 +1068,8 @@
       </section>
 
       <div class="section-head">
-        <h2>全部年份</h2>
-        <span class="hint">点击任意一部进入放映 · 支持键盘与触屏</span>
+        <h2>历年特辑</h2>
+        <span class="hint">一年一部 · 每部保留独立视觉与年度主题</span>
       </div>
 
       <main class="grid">{{CARDS}}</main>

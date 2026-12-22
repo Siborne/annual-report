@@ -12,6 +12,7 @@ This skill generates a GitHub “Year in Review / Wrapped” as a **single self-
 - **No fabricated data**: if GitHub APIs cannot provide a metric, show `—` and explain the limitation in-page.
 - **Save raw API responses**: the report is invalid without a `raw/` folder containing the original JSON (and the GraphQL queries used).
 - **Ship one `.html`**: no runtime `gh` calls; embed a dataset into the HTML.
+- **Make each year an authored edition**: do not ship the same dark dashboard with a new accent color. Keep personal data separate from curated yearly theme content; any external “hot topic” claim needs a date and source. See `references/editorial_editions.md`.
 - **External CDNs are optional** (fonts/icons/screenshot libs/music) but must never break core navigation/rendering if they fail to load.
 - **Build step-by-step**: start with a tiny scaffold (≤ ~400 LOC) and iterate towards a 5k–10k LOC finished report; never try to ship the full “final” file in one pass.
 
@@ -22,6 +23,8 @@ This skill generates a GitHub “Year in Review / Wrapped” as a **single self-
 - Output language for the page copy (Chinese is usually preferred for CN users; this doc stays English)
 - Timezone (default: `Asia/Shanghai` for CN users)
 - Whether to enable a music widget (autoplay may be blocked; must have a user-gesture fallback)
+- Candidate annual theme / hotspots and whether the year's story should follow or contrast with the user's data
+- Desired visual direction and motion level (editorial, cinematic, minimal, etc.)
 
 ## Recommended layout
 
@@ -134,6 +137,9 @@ For implementation patterns (bottom sheet node-moving, draggable HUD controls, c
 ## Narrative + UI quality bar (Bilibili-style pacing)
 
 Design as a storyboard: each scene answers **one** question, then transitions.
+Use this pacing as a rhythm reference, not as a requirement for neon,
+glassmorphism, starfields or constant particle motion. Prefer cohesive
+editorial art direction with purposeful motion and year-specific motifs.
 
 Suggested pacing:
 
@@ -153,6 +159,11 @@ Interaction rules:
 - Every button/card should be clickable with feedback (links when available; otherwise micro-interaction/toast).
 - “Free scroll” vs “Page mode” must behave differently (page mode should snap/lock navigation by wheel/keys, and support touch swipe on mobile).
 - Unify motion tokens (duration/easing) across scenes; prefer `transform/opacity`.
+- Give every scene a clear motion beat: transition, data entrance, interaction
+  feedback or a signature yearly motif. Do not apply the same fade-up to every
+  element.
+- Mobile defaults to natural vertical reading; paged mode is an enhancement,
+  not a requirement.
 
 ## Known data limits (must disclose)
 
@@ -174,3 +185,4 @@ See `references/debug_checklist.md` for the full checklist. Common root causes:
 - `scripts/`: reusable collection/build/embed templates (execute without loading into context)
 - `cookbook/`: analysis recipes and larger Python snippets (open only what you need)
 - `references/`: schema + storyboard + debugging notes (open only the specific file you need)
+- `references/editorial_editions.md`: authored yearly editions, hotspot sourcing, visual direction and motion rules

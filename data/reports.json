@@ -1667,7 +1667,54 @@
         "所有数值来自 gh api 的原始 JSON（仓库内已保存），页面仅做统计与可视化。",
         "GitHub Events API 仅保留近 90 天；深夜提交彩蛋为 best-effort（截至 2026-12-21）。",
         "仓库收到的 Stars/Forks 为当前快照，不代表当年新增。"
-      ]
+      ],
+      "edition": {
+        "themeKey": "dispatch",
+        "label": "ISSUE 02 · DISPATCH",
+        "title": "Agent 调度台",
+        "deck": "工具不再只是被收藏的对象，而成为可以被调用、编排和复用的工作单元。",
+        "statement": "注意力从“发现一个项目”，迁移到“组装一套能力”。",
+        "coverMarks": [
+          "CALL",
+          "SKILL",
+          "ROUTE"
+        ],
+        "palette": {
+          "bg": "#101312",
+          "bgAlt": "#151a18",
+          "ink": "#f1f0e7",
+          "muted": "#aeb7ae",
+          "line": "#34413b",
+          "surface": "#171d1a",
+          "surfaceAlt": "#202923",
+          "accent": "#ff6b3d",
+          "accent2": "#b8e36b",
+          "ok": "#b8e36b"
+        },
+        "hotspots": [
+          {
+            "date": "2026-07-28",
+            "title": "MCP 协议进入无状态架构",
+            "note": "规范通过移除协议级会话，推动可扩展性与易部署性。",
+            "sourceLabel": "Model Context Protocol",
+            "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/"
+          },
+          {
+            "date": "2026-10",
+            "title": "Skills over MCP 进入 beta",
+            "note": "技能逐渐成为可发现、可连接的工具能力单元。",
+            "sourceLabel": "Model Context Protocol",
+            "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/"
+          },
+          {
+            "date": "2026-10-22",
+            "title": "Agent Skills 进入开放治理",
+            "note": "Anthropic 将 Agent Skills 捐赠给 Agentic AI Foundation。",
+            "sourceLabel": "Anthropic",
+            "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+          }
+        ]
+      }
     },
     {
       "year": 2025,
@@ -3334,7 +3381,47 @@
         "所有数值来自 gh api 的原始 JSON（仓库内已保存），页面仅做统计与可视化。",
         "GitHub Events API 仅保留近 90 天；深夜提交彩蛋为 best-effort（截至 2025-12-31）。",
         "仓库收到的 Stars/Forks 为当前快照，不代表当年新增。"
-      ]
+      ],
+      "edition": {
+        "themeKey": "fieldnotes",
+        "label": "ISSUE 01 · FIELD NOTES",
+        "title": "网页田野笔记",
+        "deck": "行业把话筒递给了 Agent，你的收藏却仍沿着 Web、JavaScript 和数据库慢慢生长。",
+        "statement": "不追逐最响的词，只记录真正留下来的兴趣。",
+        "coverMarks": [
+          "WEB",
+          "JS",
+          "DB"
+        ],
+        "palette": {
+          "bg": "#12120f",
+          "bgAlt": "#191812",
+          "ink": "#f1eadb",
+          "muted": "#b9ad98",
+          "line": "#403a30",
+          "surface": "#1c1b16",
+          "surfaceAlt": "#24211a",
+          "accent": "#ef5b3f",
+          "accent2": "#79a8ff",
+          "ok": "#a8cd73"
+        },
+        "hotspots": [
+          {
+            "date": "2025-01-20",
+            "title": "DeepSeek-R1 开源发布",
+            "note": "开放权重大模型成为这一年开发者讨论中的重要坐标。",
+            "sourceLabel": "DeepSeek",
+            "url": "https://api-docs.deepseek.com/news/news250120"
+          },
+          {
+            "date": "2025-03-26",
+            "title": "MCP 规范加入远程服务器与授权",
+            "note": "工具调用协议从本地实验进一步走向网络服务。",
+            "sourceLabel": "Model Context Protocol",
+            "url": "https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/"
+          }
+        ]
+      }
     }
   ]
 }

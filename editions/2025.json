@@ -1,0 +1,38 @@
+{
+  "year": 2025,
+  "themeKey": "fieldnotes",
+  "editionLabel": "ISSUE 01 · FIELD NOTES",
+  "title": "网页田野笔记",
+  "deck": "行业把话筒递给了 Agent，你的收藏却仍沿着 Web、JavaScript 和数据库慢慢生长。",
+  "statement": "不追逐最响的词，只记录真正留下来的兴趣。",
+  "bridge": "2025 年，外部世界加速讨论工具调用与开放权重模型；回看你的 Star 清单，主线仍然是 Web 现场与数据库工具。",
+  "coverMarks": ["WEB", "JS", "DB"],
+  "palette": {
+    "bg": "#12120f",
+    "bgAlt": "#191812",
+    "ink": "#f1eadb",
+    "muted": "#b9ad98",
+    "line": "#403a30",
+    "surface": "#1c1b16",
+    "surfaceAlt": "#24211a",
+    "accent": "#ef5b3f",
+    "accent2": "#79a8ff",
+    "ok": "#a8cd73"
+  },
+  "hotspots": [
+    {
+      "date": "2025-01-20",
+      "title": "DeepSeek-R1 开源发布",
+      "note": "开放权重大模型成为这一年开发者讨论中的重要坐标。",
+      "sourceLabel": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/news/news250120"
+    },
+    {
+      "date": "2025-03-26",
+      "title": "MCP 规范加入远程服务器与授权",
+      "note": "工具调用协议从本地实验进一步走向网络服务。",
+      "sourceLabel": "Model Context Protocol",
+      "url": "https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/"
+    }
+  ]
+}

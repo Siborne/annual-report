@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="{{THEME_COLOR}}" />
     <title>GitHub Wrapped {{YEAR}}</title>
     <script src="https://w.soundcloud.com/player/api.js" defer></script>
     <style>
@@ -4315,12 +4316,15 @@
         }
       }
     </style>
+    <style id="edition-tokens">{{THEME_TOKENS}}</style>
+    <style id="editorial-theme">{{THEME_STYLE}}</style>
   </head>
-  <body>
+  <body class="theme-{{THEME_KEY}}" data-motion="full">
     <canvas id="bg"></canvas>
     <canvas id="fx"></canvas>
 
     <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+    <div class="finale-ribbon" id="finaleRibbon" aria-hidden="true"><i></i><i></i><i></i></div>
 
 	    <div class="hud" aria-hidden="false">
 	      <div class="hud-left">
@@ -4361,6 +4365,10 @@
 	            />
 	          </svg>
 	        </button>
+	        <button class="badge" id="toggleMotion" type="button" aria-pressed="false" title="切换完整动效与精简动效">
+	          <span>动效</span>
+	          <strong id="motionLabel">完整</strong>
+	        </button>
 	        <button class="badge" id="toggleMode" type="button" title="切换：逐页/自由滚动">
 	          <span style="opacity: 0.75">模式</span>
 	          <strong id="modeLabel">逐页</strong>
@@ -4379,7 +4387,7 @@
 	      </span>
 	      <span class="music-info">
 	        <span class="music-title">花落时相遇</span>
-	        <span class="music-status">自动播放</span>
+	        <span class="music-status">点一下播放</span>
 	      </span>
 	    </button>
 
@@ -4391,7 +4399,7 @@
 	      scrolling="no"
 	      frameborder="no"
 	      allow="autoplay"
-	      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2239675490&color=%2358a6ff&auto_play=true&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"
+	      data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2239675490&color=%23ef5b3f&auto_play=false&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"
 	      style="display: none"
 	    ></iframe>
 
@@ -4399,33 +4407,43 @@
 
     <!-- Boot -->
     <section class="boot" id="boot" aria-label="开始">
-      <canvas id="boot-canvas"></canvas>
+      <canvas id="boot-canvas" hidden></canvas>
       <div class="boot-center">
-        <div class="boot-topline">
-          <div class="badge">
-            <span class="badge-dot"></span>
-            <span>年度回顾 · 单文件 HTML</span>
+        <div class="boot-grid">
+          <div class="boot-cover">
+            <div class="boot-topline">
+              <div class="badge">
+                <span class="badge-dot"></span>
+                <span id="editionLabel">年度特辑</span>
+              </div>
+              <div class="kbd">Enter</div>
+            </div>
+            <div class="boot-issue"><span id="bootYear">{{YEAR}}</span> · Annual Edition</div>
+            <h1 class="boot-title" id="editionTitle">年度记录</h1>
+            <p class="boot-subtitle" id="bootSubtitle">{{YEAR}} 年度记录</p>
+            <p class="boot-deck" id="editionDeck"></p>
+            <div class="boot-actions">
+              <button class="btn btn-primary" id="startBtn" type="button">
+                <span>翻开本期</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button class="btn" id="jumpToEnd" type="button">直达分享卡</button>
+              <span class="kbd">滚轮</span>
+              <span class="kbd">↑ ↓</span>
+              <span class="kbd">Space</span>
+            </div>
+            <div class="boot-foot">
+              <span>数据来源：GitHub API · 原始 JSON 已随仓库保存</span>
+              <span>年度主题另设出处，个人数字不混写</span>
+            </div>
           </div>
-          <div class="kbd">Enter</div>
+          <aside class="boot-poster" aria-hidden="true">
+            <div class="poster-meta"><b id="editionLabelShort">{{YEAR}}</b><span>GitHub Wrapped</span></div>
+            <div class="poster-year">{{YEAR}}</div>
+            <div class="poster-signature" id="editionMarks"></div>
+          </aside>
         </div>
-        <h1 class="boot-title">星河码旅</h1>
-        <p class="boot-subtitle" id="bootSubtitle">
-          {{YEAR}} 年的每一次 commit、每一次 star、每一次开源 PR —— 都在这里汇成一段旅程。
-        </p>
-        <div class="boot-actions">
-          <button class="btn btn-primary" id="startBtn" type="button">
-            <span>开始旅程</span>
-            <span style="opacity: 0.8">→</span>
-          </button>
-          <button class="btn" id="jumpToEnd" type="button">直接看封面卡片</button>
-          <span class="kbd">滚轮</span>
-          <span class="kbd">↑ ↓</span>
-          <span class="kbd">Space</span>
-        </div>
-        <div class="boot-foot">
-          <span>数据来源：GitHub API（通过 <span class="kbd">gh</span> 获取，已在仓库保存原始 JSON）</span>
-          <span>不伪造数字；仅做统计与可视化</span>
-        </div>
+        <div class="boot-hotspots edition-hotspots" id="bootHotspots" aria-label="年度坐标"></div>
       </div>
     </section>
 
@@ -4433,16 +4451,16 @@
     <div id="shell" aria-hidden="true">
       <main id="scroller">
         <!-- Scene 1 -->
-        <section class="scene" id="s1" data-scene-title="序章" data-accent="#58a6ff" data-accent2="#bc8cff">
+        <section class="scene" id="s1" data-scene-title="相遇" data-accent="#58a6ff" data-accent2="#bc8cff">
           <div class="wrap">
             <div class="grid2">
               <div>
                 <div class="kicker" data-reveal style="--d: 0ms">
                   <strong id="s1Login">GitHub</strong>
                   <span>·</span>
-                  <span>序章：初遇 GitHub</span>
+                  <span>序章：与 GitHub 的起点</span>
                 </div>
-                <h2 class="title" data-reveal style="--d: 120ms">我们相遇已经 <span id="meetYears">—</span> 年</h2>
+                <h2 class="title" data-reveal style="--d: 120ms">从注册到今天，已经 <span id="meetYears">—</span> 年</h2>
                 <p class="lead" data-reveal style="--d: 240ms" id="meetLine">
                   从 — 到 {{ASOF}}，你的 GitHub 旅程走过 — 天。
                 </p>
@@ -4489,7 +4507,7 @@
                         —
                       </div>
                       <div style="margin-top: 10px; color: rgba(234, 240, 255, 0.7); line-height: 1.65" id="identitySub">
-                        这是一份“基于公开数据的年度故事”，不是给你贴标签。
+                        这一页只保留公开数据能确认的起点与时间。
                       </div>
                     </div>
                     <div class="split" style="width: 100%">
@@ -4507,25 +4525,27 @@
                       </div>
                     </div>
                     <div class="note" style="width: 100%; text-align: left" id="firstStarLine">第一次 Star：—</div>
-                    <div class="note" style="text-align: left">
-                      <b>提示：</b>本页面不依赖外链字体；离线打开也能完整运行（含导出分享图）。
-                    </div>
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="edition-bridge" data-reveal style="--d: 520ms">
+              <span class="edition-bridge-label">年度坐标</span>
+              <p id="editionBridge"></p>
+              <div class="edition-hotspots" id="editionHotspots"></div>
             </div>
           </div>
         </section>
 
         <!-- Scene 2 -->
-        <section class="scene" id="s2" data-scene-title="城市" data-accent="#3fb950" data-accent2="#58a6ff">
+        <section class="scene" id="s2" data-scene-title="脉搏" data-accent="#3fb950" data-accent2="#58a6ff">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
               <strong>{{YEAR}}</strong>
               <span>·</span>
-              <span>活跃度城市</span>
+              <span>全年贡献结构</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">这一年，你点亮了 <span class="mega" id="totalContrib">0</span></h2>
+            <h2 class="title" data-reveal style="--d: 120ms">这一年留下了 <span class="mega" id="totalContrib">0</span> 次公开贡献</h2>
             <p class="lead" data-reveal style="--d: 240ms" id="overviewLine">—</p>
 
             <div class="city" data-reveal style="--d: 360ms">
@@ -4577,16 +4597,16 @@
         </section>
 
         <!-- Scene 3 -->
-        <section class="scene" id="s3" data-scene-title="星图" data-accent="#bc8cff" data-accent2="#3fb950">
+        <section class="scene" id="s3" data-scene-title="日常" data-accent="#bc8cff" data-accent2="#3fb950">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
               <strong>全年</strong>
               <span>·</span>
-              <span>贡献星图</span>
+              <span>全年日期密度</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">每一次点亮，都是你的足迹</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">时间在这一年里留下的密度</h2>
             <p class="lead" data-reveal style="--d: 240ms">
-              这里是 GitHub 风格的贡献热力图。你可以悬停查看具体日期与贡献次数。
+              每一格是一天。颜色越深，当天的公开贡献越密集；悬停可以查看具体数字。
             </p>
 
             <div class="heatmap" data-reveal style="--d: 360ms">
@@ -4610,16 +4630,16 @@
         </section>
 
         <!-- Scene 4 -->
-        <section class="scene" id="s4" data-scene-title="大厦" data-accent="#d29922" data-accent2="#58a6ff">
+        <section class="scene" id="s4" data-scene-title="切片" data-accent="#d29922" data-accent2="#58a6ff">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
               <strong>时光</strong>
               <span>·</span>
-              <span>大厦电梯</span>
+              <span>月份 · 年度切片</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">把 {{YEAR}} 叠成 12 层</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">十二个月，十二个切片</h2>
             <p class="lead" data-reveal style="--d: 240ms">
-              左侧是 12 个月的“楼层”，右侧是该月的贡献、活跃天数、以及你当月 Star 的宝藏项目。点击楼层或拖动滑条穿梭。
+              沿时间轴切换月份，查看当月的贡献、Star 与活跃天数。
             </p>
 
             <div class="tower" data-reveal style="--d: 360ms">
@@ -4706,16 +4726,16 @@
 	        </section>
 
         <!-- Scene 5 -->
-        <section class="scene" id="s5" data-scene-title="战场" data-accent="#d29922" data-accent2="#58a6ff">
+        <section class="scene" id="s5" data-scene-title="投入" data-accent="#d29922" data-accent2="#58a6ff">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
-              <strong>主战场</strong>
+              <strong>投入</strong>
               <span>·</span>
-              <span>你把注意力放在哪</span>
+              <span>贡献最集中的地方</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">今年最“上头”的项目</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">注意力最集中的项目</h2>
             <p class="lead" data-reveal style="--d: 240ms">
-              这不是“时间统计”，而是用公开数据近似你的投入：全年 Commit 贡献次数的 Top 项目 + 开源 PR 的 Top 项目。
+              用公开数据近似投入强度：全年 Commit 贡献最多的项目，以及合并 PR 最集中的开源仓库。
             </p>
 
             <div class="grid2" style="margin-top: 18px">
@@ -4765,16 +4785,16 @@
 	        </section>
 
         <!-- Scene 6 -->
-        <section class="scene" id="s6" data-scene-title="宇宙" data-accent="#bc8cff" data-accent2="#3fb950">
+        <section class="scene" id="s6" data-scene-title="分类" data-accent="#bc8cff" data-accent2="#3fb950">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
               <strong>兴趣</strong>
               <span>·</span>
-              <span>宇宙归档</span>
+              <span>技术方向归档</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">你今年 Star 的项目，都落在这些星座里</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">今年 Star 的项目，落在哪些技术方向</h2>
             <p class="lead" data-reveal style="--d: 240ms">
-              按仓库的 topics / primary language 自动归类（用于叙事，不代表唯一真相）。点击任意类别查看代表作。
+              按 topics、描述与主要语言做启发式归类；点击任意方向查看代表作。
             </p>
 
 	            <div class="s6-layout">
@@ -4796,16 +4816,16 @@
         </section>
 
         <!-- Scene 7 -->
-        <section class="scene" id="s7" data-scene-title="星图" data-accent="#58a6ff" data-accent2="#bc8cff">
+        <section class="scene" id="s7" data-scene-title="地图" data-accent="#58a6ff" data-accent2="#bc8cff">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
-              <strong>星图</strong>
+              <strong>地图</strong>
               <span>·</span>
               <span>兴趣分布</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">你的 {{YEAR}}：兴趣星图</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">{{YEAR}} 兴趣分布地图</h2>
             <p class="lead" data-reveal style="--d: 240ms">
-              每个“星座”来自你 {{YEAR}} Star 仓库的 topics / description / language。面积≈该分类仓库数，亮度≈仓库总星量。点击任意星座打开完整项目清单。
+              每个节点代表一类 Star 仓库。节点大小对应仓库数量，颜色深浅辅助区分热度；点击可查看完整清单。
             </p>
 
 	            <div class="atlas" data-reveal style="--d: 360ms">
@@ -4815,14 +4835,14 @@
 	                    <canvas class="atlas-canvas" id="atlasCanvas" width="900" height="620"></canvas>
 	                    <div class="atlas-tip" id="atlasTip" aria-hidden="true"></div>
 	                    <div class="atlas-hud" aria-label="星图信息">
-	                      <div class="pill"><b id="primaryTrack">—</b><span>主星座</span></div>
+	                      <div class="pill"><b id="primaryTrack">—</b><span>主要方向</span></div>
 	                      <button class="btn btn-mini" id="atlasAllCats" type="button">全部分类</button>
 	                    </div>
 	                  </div>
 	                  <div class="atlas-foot" style="margin-top: 10px; display: grid; gap: 8px">
 	                    <p class="note" id="radarNote">—</p>
 	                    <p class="note">
-	                      提示：悬停查看“星座档案”；点击星座会跳转到「兴趣」页并展开该分类的完整项目清单（按 stars 从高到低）。
+	                      悬停查看方向档案；点击节点会跳转到「分类」页，并展开该方向的完整项目清单。
 	                    </p>
 	                  </div>
 	                </div>
@@ -4847,7 +4867,7 @@
 	            <div class="grid2" style="margin-top: 18px">
 	              <div class="card" data-reveal style="--d: 360ms">
 	                <div class="card-inner">
-	                  <div class="pill"><b>证据链</b><span>从数据里讲故事</span></div>
+	                  <div class="pill"><b>数据证据</b><span>由以下几项共同指向</span></div>
 	                  <div class="list" id="evidenceList"></div>
 	                </div>
 	              </div>
@@ -4890,16 +4910,16 @@
 	        </section>
 
         <!-- Scene 9 -->
-        <section class="scene" id="s9" data-scene-title="解锁" data-accent="#3fb950" data-accent2="#58a6ff">
+        <section class="scene" id="s9" data-scene-title="变化" data-accent="#3fb950" data-accent2="#58a6ff">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
-              <strong>解锁</strong>
+              <strong>变化</strong>
               <span>·</span>
               <span>新兴趣</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">今年你解锁了哪些新兴趣？</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">今年新出现的兴趣</h2>
             <p class="lead" data-reveal style="--d: 240ms">
-              对比你 {{YEAR}} 之前与 {{YEAR}} 当年的 Star topics：只要出现明显增量，就算“解锁”。
+              对比你 {{YEAR}} 之前与当年前后新出现的 Star topics，观察兴趣边界如何变化。
             </p>
 
 	            <div class="grid2" style="margin-top: 18px">
@@ -4944,14 +4964,14 @@
 	        </section>
 
         <!-- Scene 10 -->
-        <section class="scene" id="s10" data-scene-title="超新星" data-accent="#d29922" data-accent2="#bc8cff">
+        <section class="scene" id="s10" data-scene-title="峰值" data-accent="#d29922" data-accent2="#bc8cff">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
-              <strong>超新星</strong>
+              <strong>峰值</strong>
               <span>·</span>
-              <span>最疯狂的一天</span>
+              <span>最密集的一天</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">你的 {{YEAR}} 爆发在这一天</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">全年最密集的一天</h2>
             <p class="lead" data-reveal style="--d: 240ms" id="busiestLine">—</p>
 
             <div class="supernova" data-reveal style="--d: 360ms">
@@ -4968,7 +4988,7 @@
                 </div>
                 <div class="list list-dense list-cols2" id="topDaysList"></div>
                 <p class="note" style="margin-top: 14px">
-                  <b>“具体干了什么？”</b>GitHub 公开贡献日历只提供日级总数，不提供按仓库/提交的公开明细；因此这里不编造“当天做了什么”，只展示可核验的事实与排名。
+                  贡献日历只提供日级总数，因此这里只展示日期、数量和年度排名。
                 </p>
               </div>
             </div>
@@ -4976,16 +4996,16 @@
         </section>
 
         <!-- Scene 11 -->
-        <section class="scene" id="s11" data-scene-title="深夜" data-accent="#58a6ff" data-accent2="#3fb950">
+        <section class="scene" id="s11" data-scene-title="时刻" data-accent="#58a6ff" data-accent2="#3fb950">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
-              <strong>深夜</strong>
+              <strong>时刻</strong>
               <span>·</span>
-              <span>彩蛋</span>
+              <span>发现时刻</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">有人在深夜写代码，有人在深夜 Star</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">你常在什么时刻发现新项目</h2>
             <p class="lead" data-reveal style="--d: 240ms">
-              这个章节只展示可从 API 直接验证的时间戳：{{YEAR}} 的 Star 时间（完整）以及 Events API 近 90 天的 push 事件（受 GitHub 限制）。
+              以本地时间统计 {{YEAR}} 年的 Star 时刻；深夜 Push 仅来自公开 Events API 的近 90 天窗口。
             </p>
 
 	            <div class="grid2" style="margin-top: 18px">
@@ -5003,7 +5023,7 @@
 	                  <div class="pill"><b>分布</b><span>{{YEAR}} Star 时段（北京时间）</span></div>
 	                  <canvas id="hourChart" width="900" height="360" style="width: 100%; height: 180px; margin-top: 14px"></canvas>
                   <div class="note" style="margin-top: 12px">
-                    这张图不是“你写代码的时间”，而是“你发现项目的时间”。对很多开发者来说，它比工作日程更像兴趣的指纹。
+                    这张图记录的是发现新项目的时刻分布。
                   </div>
 	                </div>
 	              </div>
@@ -5020,14 +5040,14 @@
 	        </section>
 
         <!-- Scene 12 -->
-        <section class="scene" id="s12" data-scene-title="节日" data-accent="#bc8cff" data-accent2="#d29922">
+        <section class="scene" id="s12" data-scene-title="日期" data-accent="#bc8cff" data-accent2="#d29922">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
-              <strong>节日</strong>
+              <strong>日期</strong>
               <span>·</span>
-              <span>发现轮盘</span>
+              <span>节日里的 Star</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">节日不只是休息，也是探索</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">节日里的 Star</h2>
             <p class="lead" data-reveal style="--d: 240ms">
               这里检查了 {{YEAR}} 的中文节日（含春节/除夕/端午/七夕/中秋的公历日期）。只有当日确实有 Star 记录才展示。
             </p>
@@ -5070,14 +5090,14 @@
 	        </section>
 
         <!-- Scene 13 -->
-        <section class="scene" id="s13" data-scene-title="领奖" data-accent="#d29922" data-accent2="#58a6ff">
+        <section class="scene" id="s13" data-scene-title="社区" data-accent="#d29922" data-accent2="#58a6ff">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
-              <strong>领奖</strong>
+              <strong>社区</strong>
               <span>·</span>
-              <span>年度开源奖</span>
+              <span>年度外部贡献</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">你把经历真正投进了社区</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">今年最集中的外部贡献</h2>
             <p class="lead" data-reveal style="--d: 240ms">
               今年对外贡献最集中的项目：按合并 PR 数量评选；如果 PR 数相同，再看代码变更行。
             </p>
@@ -5094,7 +5114,7 @@
                       <path d="M22 59h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
                     </svg>
                   </div>
-                  <div class="pill"><b>🏆 年度开源奖</b><span>获奖项目</span></div>
+                  <div class="pill"><b>年度开源奖</b><span>获奖项目</span></div>
                   <div style="margin-top: 14px; font-family: var(--headline); font-size: 34px; letter-spacing: 0.02em" id="awardRepo2">
                     —
                   </div>
@@ -5129,16 +5149,16 @@
 	        </section>
 
         <!-- Scene 14 -->
-        <section class="scene" id="s14" data-scene-title="封面" data-accent="#58a6ff" data-accent2="#bc8cff">
+        <section class="scene" id="s14" data-scene-title="片尾" data-accent="#58a6ff" data-accent2="#bc8cff">
           <div class="wrap">
             <div class="kicker" data-reveal style="--d: 0ms">
-              <strong>封面</strong>
+              <strong>片尾</strong>
               <span>·</span>
-              <span>分享卡片</span>
+              <span>年度封面</span>
             </div>
-            <h2 class="title" data-reveal style="--d: 120ms">把这一年装进一张卡</h2>
+            <h2 class="title" data-reveal style="--d: 120ms">带走这一年的封面</h2>
             <p class="lead" data-reveal style="--d: 240ms">
-              点击右上角“生成分享图”图标即可在本地导出 PNG（不依赖外部库）。卡片内容全部来自本页面内嵌数据。
+              在本地生成一张 PNG 分享卡。卡片继承当年的配色与主题，数字全部来自本页内嵌数据。
             </p>
 
             <div class="share" data-reveal style="--d: 360ms">
@@ -5285,7 +5305,8 @@
 	    <!-- Toast (tap feedback on touch devices) -->
 	    <div class="toast" id="toast" aria-hidden="true"></div>
 
-	    <!-- Embedded dataset (generated from saved gh JSON). -->
+	    <!-- Embedded annual edition + dataset (generated by build_site.py). -->
+	    __EDITION__
 	    __DATASET__
 
 <script>
@@ -5330,6 +5351,15 @@
           return;
         }
 
+        const editionEl = document.getElementById("edition");
+        let EDITION = {};
+        try {
+          EDITION = JSON.parse(editionEl?.textContent || "{}");
+        } catch (err) {
+          console.warn("[annual-edition] edition load failed:", err);
+          EDITION = {};
+        }
+
         const YEAR = DATA?.meta?.year || {{YEAR}};
         const TZ = DATA?.meta?.timezone || "Asia/Shanghai";
         const fmtDate = (isoDate) => {
@@ -5372,6 +5402,35 @@
             el.decoding = "async";
             el.loading = "lazy";
           }
+        };
+
+        const renderEditionHotspots = (container, items = [], limit = 3) => {
+          if (!container) return;
+          container.replaceChildren();
+          const visible = (Array.isArray(items) ? items : []).slice(0, limit);
+          container.hidden = visible.length === 0;
+          visible.forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "edition-hotspot";
+
+            const time = document.createElement("time");
+            time.textContent = item.date || "";
+            const title = document.createElement("b");
+            title.textContent = item.title || "";
+            const note = document.createElement("p");
+            note.textContent = item.note || "";
+            card.append(time, title, note);
+
+            if (item.url) {
+              const link = document.createElement("a");
+              link.href = item.url;
+              link.target = "_blank";
+              link.rel = "noreferrer";
+              link.textContent = `来源：${item.sourceLabel || "年度资料"} ↗`;
+              card.append(link);
+            }
+            container.append(card);
+          });
         };
 
         const openUrl = (url) => {
@@ -5457,7 +5516,7 @@
           t: Math.random() * Math.PI * 2,
         }));
 
-        let bgRunning = true;
+        let bgRunning = false;
         const renderBg = () => {
           if (!bgRunning) return;
           bgCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -5500,16 +5559,22 @@
         resizeFx();
         window.addEventListener("resize", resizeFx);
 
-        const fxPalette = ["#58a6ff", "#bc8cff", "#3fb950", "#d29922", "rgba(240,246,252,0.95)"];
+        const fxPalette = ["#ef5b3f", "#79a8ff", "#a8cd73", "#f1eadb"];
         const fxParticles = [];
         let fireworksUntil = 0;
         let fireworksIntensity = 1;
         let lastBurst = 0;
+        let finaleTimer = 0;
 
         const startFireworks = (durationMs = 2600, { intensity = 1 } = {}) => {
-          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          fireworksUntil = performance.now() + Math.max(300, durationMs);
-          fireworksIntensity = Math.max(0.2, Math.min(2.5, Number(intensity || 1)));
+          if (document.documentElement.dataset.motion === "reduced") return;
+          const ribbon = document.getElementById("finaleRibbon");
+          if (!ribbon) return;
+          if (finaleTimer) clearTimeout(finaleTimer);
+          ribbon.classList.remove("is-on");
+          void ribbon.offsetWidth;
+          ribbon.classList.add("is-on");
+          finaleTimer = window.setTimeout(() => ribbon.classList.remove("is-on"), Math.max(1200, durationMs));
         };
 
         const burst = (x, y, color) => {
@@ -5588,7 +5653,7 @@
 
           requestAnimationFrame(renderFx);
         };
-        requestAnimationFrame(renderFx);
+        // Finale uses a transform-only editorial ribbon instead of particle fireworks.
 
         // ------------------ Boot code rain ------------------
         const boot = document.getElementById("boot");
@@ -5608,7 +5673,7 @@
         const columnSize = 16;
         let cols = Math.floor(window.innerWidth / columnSize);
         let drops = Array.from({ length: cols }, () => Math.random() * window.innerHeight);
-        let bootRunning = true;
+        let bootRunning = false;
 
         const renderBoot = () => {
           if (!bootRunning) return;
@@ -5633,8 +5698,11 @@
 
         // ------------------ Populate text ------------------
         const login = DATA.user.login;
-        document.title = `${login} · GitHub Wrapped {{YEAR}}`;
-        setText("hudTitle", `${login} · GitHub Wrapped {{YEAR}}`);
+        const editionTitle = EDITION.title || "年度记录";
+        const editionDeck = EDITION.deck || "";
+        const editionStatement = EDITION.statement || `把 ${YEAR} 年整理成一份可核验的年度档案。`;
+        document.title = `${login} · ${YEAR} ${editionTitle}`;
+        setText("hudTitle", `${YEAR} · ${editionTitle}`);
         if (DATA.meta?.isPartialYear) {
           const live = document.getElementById("liveBadge");
           if (live) {
@@ -5643,11 +5711,29 @@
           }
         }
         setText("s1Login", login);
+        setText("editionLabel", EDITION.editionLabel || "ANNUAL EDITION");
+        setText("editionTitle", editionTitle);
+        setText("bootYear", String(YEAR));
+        setText("editionLabelShort", EDITION.editionLabel || String(YEAR));
+        setText("bootSubtitle", editionStatement);
         setText(
-          "bootSubtitle",
-          DATA.meta?.isPartialYear
-            ? `这是 ${login} 的 {{YEAR}} 年度进行中版本，数据截至 ${DATA.meta.asOf || "今天"}：从贡献到 Star，再到开源社区。`
-            : `这是 ${login} 的 {{YEAR}} 年度回顾：从贡献到 Star，再到开源社区。`
+          "editionDeck",
+          editionDeck + (DATA.meta?.isPartialYear ? ` 当前为截至 ${DATA.meta.asOf || "今天"} 的进行中版本。` : "")
+        );
+        const editionMarks = document.getElementById("editionMarks");
+        if (editionMarks) {
+          editionMarks.replaceChildren();
+          (EDITION.coverMarks || []).slice(0, 4).forEach((mark) => {
+            const tag = document.createElement("span");
+            tag.textContent = mark;
+            editionMarks.append(tag);
+          });
+        }
+        renderEditionHotspots(document.getElementById("bootHotspots"), EDITION.hotspots || [], 3);
+        renderEditionHotspots(document.getElementById("editionHotspots"), EDITION.hotspots || [], 2);
+        setText(
+          "editionBridge",
+          EDITION.bridge || `本期以 ${YEAR} 年的个人数据为主线；年度背景与个人统计分开呈现。`
         );
 
         setImg("avatar", DATA.user.avatarUrl);
@@ -5741,6 +5827,7 @@
           if (r > 0.25) return 2;
           return 1;
         };
+        let heatIndex = 0;
         weeks.forEach((w) => {
           const weekEl = document.createElement("div");
           weekEl.className = "week";
@@ -5749,6 +5836,7 @@
             const lv = levelFor(d.contributionCount || 0);
             cell.className = "cell" + (lv ? " lv" + lv : "");
             cell.title = `${d.date}：${d.contributionCount} 次贡献`;
+            cell.style.setProperty("--cell-i", String(heatIndex++));
             weekEl.appendChild(cell);
           });
           heat.appendChild(weekEl);
@@ -5793,6 +5881,7 @@
 			          const div = document.createElement("div");
 			          div.className = "floor";
 			          div.dataset.lv = String(monthLv(m.contributions));
+			          div.style.setProperty("--floor-i", String(idx));
 			          div.innerHTML = `<b>${monthNames(m.month)}<small>月</small></b><span class="meta">${m.contributions} 贡献 · ${starsByMonth.get(m.month)?.count || 0} Star</span>`;
 			          div.addEventListener("click", () => setMonth(idx));
 			          floors.appendChild(div);
@@ -6516,7 +6605,7 @@
 	          const subtitle = cat?.totalStars
 	            ? `${cat.description} · Σ ${compact(cat.totalStars)} stars`
 	            : String(cat?.description || "");
-	          setText("catTitle", `${cat?.emoji || ""} ${cat?.label || key}`);
+	          setText("catTitle", cat?.label || key);
 	          setText("catSub", subtitle || "—");
 	          setText("catCount", String(cat?.count || 0));
 
@@ -6603,7 +6692,7 @@
 	          });
 
 	          if (hasMore) {
-	            const moreEl = mkCat({ label: "更多分类", emoji: "📂", color: "#8b949e", description: "" }, { isMore: true });
+	            const moreEl = mkCat({ label: "更多分类", emoji: "", color: "#8b949e", description: "" }, { isMore: true });
 	            moreEl.addEventListener("click", () => openCatModal());
 	            catgrid.appendChild(moreEl);
 	          }
@@ -6760,7 +6849,7 @@
           setText("primaryTrack", primaryCat.label || primaryCat.key);
           setText(
             "radarNote",
-            `主星座为「${primaryCat.label || primaryCat.key}」。这不是“时间统计”，而是你 {{YEAR}} Star 兴趣的高密度切片。`
+            `主要方向为「${primaryCat.label || primaryCat.key}」。节点与连线只用于呈现 {{YEAR}} 年 Star 的分类和相对热度。`
           );
         }
 
@@ -6775,7 +6864,7 @@
               div.className = "item";
               div.innerHTML = `
                 <div class="left">
-                  <div class="name">${c.emoji} ${esc(c.label)}</div>
+                  <div class="name">${esc(c.label)}</div>
                   <div class="meta">#${idx + 1} · Σ ${compact(c.totalStars)} stars</div>
                 </div>
                 <div class="right">
@@ -6950,8 +7039,100 @@
           });
         };
 
+        const drawAtlasEditorial = (now = performance.now()) => {
+          if (!atlasCanvas || !actx) return;
+          const rect = atlasCanvas.getBoundingClientRect();
+          const w = Math.max(1, rect.width);
+          const h = Math.max(1, rect.height);
+          const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+          const needW = Math.round(w * dpr);
+          const needH = Math.round(h * dpr);
+          if (atlasCanvas.width !== needW || atlasCanvas.height !== needH || atlasDpr !== dpr) {
+            atlasCanvas.width = needW;
+            atlasCanvas.height = needH;
+            atlasDpr = dpr;
+          }
+          actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          actx.clearRect(0, 0, w, h);
+
+          const ink = EDITION.palette?.ink || "#f0eee4";
+          const accent = EDITION.palette?.accent || "#ec5636";
+          const accent2 = EDITION.palette?.accent2 || "#a0ca70";
+          const maxR = Math.min(w, h) * 0.21;
+          const motionScale = document.documentElement.dataset.motion === "reduced" ? 0 : 1;
+          atlasNodes.forEach((node) => {
+            const pulse = 1 + 0.025 * Math.sin(now * 0.0011 + (node.phase || 0)) * motionScale;
+            node.r = clamp(node.baseR * pulse, 24, maxR);
+            node.x = clamp((node.bx || node.x) + Math.sin(now * 0.00055 + (node.phase || 0)) * (node.driftA || 6) * 0.2 * motionScale, node.r + 18, w - node.r - 18);
+            node.y = clamp((node.by || node.y) + Math.cos(now * 0.00048 + (node.phase2 || 0)) * (node.driftB || 6) * 0.2 * motionScale, node.r + 18, h - node.r - 18);
+          });
+
+          const linkMax = Math.min(w, h) * 0.42;
+          actx.save();
+          actx.lineWidth = 1;
+          for (let i = 0; i < atlasNodes.length; i++) {
+            for (let j = i + 1; j < atlasNodes.length; j++) {
+              const a = atlasNodes[i];
+              const b = atlasNodes[j];
+              const dist = Math.hypot(a.x - b.x, a.y - b.y);
+              if (dist > linkMax) continue;
+              const strength = 1 - dist / linkMax;
+              actx.strokeStyle = hexToRgba(ink, 0.06 + strength * 0.17);
+              actx.beginPath();
+              actx.moveTo(a.x, a.y);
+              actx.lineTo(b.x, b.y);
+              actx.stroke();
+            }
+          }
+          actx.restore();
+
+          const ordered = atlasNodes.slice().sort((a, b) => b.r - a.r);
+          ordered.forEach((node) => {
+            const index = atlasNodes.indexOf(node);
+            const color = index % 3 === 1 ? accent2 : accent;
+            const active = atlasHover >= 0 && atlasNodes[atlasHover] === node;
+            actx.save();
+            actx.beginPath();
+            actx.arc(node.x, node.y, Math.max(18, node.r * 0.62), 0, Math.PI * 2);
+            actx.fillStyle = hexToRgba(color, active ? 0.2 : 0.07);
+            actx.fill();
+            actx.lineWidth = active ? 2.4 : 1.4;
+            actx.strokeStyle = active ? color : hexToRgba(ink, 0.42);
+            actx.stroke();
+            if (active) {
+              actx.beginPath();
+              actx.arc(node.x, node.y, Math.max(18, node.r * 0.62) + 8, 0, Math.PI * 2);
+              actx.strokeStyle = hexToRgba(color, 0.38);
+              actx.lineWidth = 1;
+              actx.stroke();
+            }
+
+            const displayR = Math.max(18, node.r * 0.62);
+            const labelSize = clamp(displayR * 0.2, 11, 15);
+            const parts = String(node.label || "").split(" / ");
+            actx.textAlign = "center";
+            actx.textBaseline = "middle";
+            actx.fillStyle = hexToRgba(ink, 0.94);
+            actx.font = `650 ${labelSize}px ${getComputedStyle(document.documentElement).getPropertyValue("--body") || "sans-serif"}`;
+            if (parts.length > 1) {
+              actx.fillText(parts[0], node.x, node.y - labelSize * 0.7);
+              actx.font = `650 ${Math.max(10, labelSize - 1)}px ${getComputedStyle(document.documentElement).getPropertyValue("--body") || "sans-serif"}`;
+              actx.fillText(parts.slice(1).join(" / "), node.x, node.y + labelSize * 0.55);
+              actx.fillText(String(node.count || 0), node.x, node.y + labelSize * 1.9);
+            } else {
+              actx.fillText(parts[0], node.x, node.y - labelSize * 0.35);
+              actx.fillStyle = hexToRgba(accent, 0.95);
+              actx.font = `700 ${Math.max(10, labelSize - 1)}px ${getComputedStyle(document.documentElement).getPropertyValue("--display") || "sans-serif"}`;
+              actx.fillText(String(node.count || 0), node.x, node.y + labelSize * 1.1);
+            }
+            actx.restore();
+          });
+        };
+
         const drawAtlas = (now = performance.now()) => {
           if (!atlasCanvas || !actx) return;
+          drawAtlasEditorial(now);
+          return;
           const rect = atlasCanvas.getBoundingClientRect();
           const w = Math.max(1, rect.width);
           const h = Math.max(1, rect.height);
@@ -7206,7 +7387,7 @@
               actx.textBaseline = "middle";
               actx.fillStyle = "rgba(240,246,252,0.92)";
               actx.font = `800 ${Math.max(14, Math.min(20, n.r * 0.26))}px ${fontHeadline}`;
-              actx.fillText(`${n.emoji} ${lbl}`, n.x, n.y - (n.r < 48 ? 0 : 8));
+              actx.fillText(lbl, n.x, n.y - (n.r < 48 ? 0 : 8));
 
               actx.fillStyle = "rgba(234,240,255,0.68)";
               actx.font = `800 ${Math.max(12, Math.min(16, n.r * 0.22))}px ${fontDisplay}`;
@@ -7241,7 +7422,7 @@
             .map((r) => esc(r.nameWithOwner || "—"))
             .join(" · ");
           atlasTip.innerHTML = `
-            <div class="t">${n.emoji} ${esc(n.label)}</div>
+            <div class="t">${esc(n.label)}</div>
             <div class="s">${esc(n.description || "")}</div>
             <div class="chipline">
               <div class="microchip"><span>Repos</span><b>${n.count}</b></div>
@@ -7431,7 +7612,7 @@
             const score = values[radarHover] || 0;
             const stars = (DATA.year.categories.starCountsInYear || {})[key] || 0;
             radarTip.innerHTML = `
-              <div class="t">${def?.emoji || ""} ${def?.label || key}</div>
+              <div class="t">${def?.label || key}</div>
               <div class="s">${def?.description || ""}</div>
               <div class="chipline">
                 <div class="microchip"><span>六边形</span><b>${score}</b><span>/100</span></div>
@@ -7658,7 +7839,7 @@
         setText("primaryTrack", primaryDef?.label || primaryKey);
         setText(
           "radarNote",
-          `主线类型为「${primaryDef?.label || primaryKey}」。如果你愿意把这一年的故事浓缩成一句话：它大概率会从这里展开。`
+          `主要关注方向为「${primaryDef?.label || primaryKey}」。`
         );
 
         const breakdown = document.getElementById("radarBreakdown");
@@ -7672,7 +7853,7 @@
             div.className = "item";
             div.innerHTML = `
               <div class="left">
-                <div class="name">${def?.emoji || ""} ${def?.label || x.k}</div>
+                <div class="name">${def?.label || x.k}</div>
                 <div class="meta">六边形排名 #${idx + 1}</div>
               </div>
               <div class="right">
@@ -7707,13 +7888,13 @@
           `;
           evidenceList.appendChild(div);
         };
-	        addEvidence("主战场仓库", focus?.nameWithOwner || "—", `${focus?.count || 0}<small>次</small>`, focus?.nameWithOwner ? repoUrl(focus.nameWithOwner) : "");
+	        addEvidence("重点仓库", focus?.nameWithOwner || "—", `${focus?.count || 0}<small>次</small>`, focus?.nameWithOwner ? repoUrl(focus.nameWithOwner) : "");
 
         const busiest = DATA.year.activity.busiestDay;
         addEvidence("最疯狂的一天", fmtDate(busiest?.date), `${busiest?.count || 0}<small>次</small>`);
 
         const starsTotal = DATA.year.stars.totalInYear;
-        addEvidence("今年新增 Star", "你一共点亮了多少次 Star", `${starsTotal}<small>个</small>`);
+	        addEvidence("当年新增 Star", "按时间戳统计的收藏数量", `${starsTotal}<small>个</small>`);
 
         const award = DATA.year.openSource.ossAward;
         addEvidence("年度开源奖候选", award?.repo || "—", `${award?.count || 0}<small>PR</small>`, award?.repo ? repoUrl(award.repo) : "");
@@ -8184,10 +8365,13 @@
         const modeLabel = document.getElementById("modeLabel");
         const hudHint = document.getElementById("hudHint");
         const toggleFullscreen = document.getElementById("toggleFullscreen");
+        const toggleMotion = document.getElementById("toggleMotion");
+        const motionLabel = document.getElementById("motionLabel");
 
 	        let started = false;
 	        let pageMode = "paged"; // 'paged' | 'free'
-	        let current = 0;
+	        const initialSceneId = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+	        let current = Math.max(0, scenes.findIndex((scene) => scene.id === initialSceneId));
 	        let wheelLock = false;
 	        let wheelAccum = 0;
 	        let endFireworksPlayed = false;
@@ -8201,7 +8385,6 @@
 	        })();
 	        const pagedModeHint = () => (IS_COARSE_POINTER ? "上滑 / 下滑 翻页（逐页）" : "滚轮 / ↑↓ 翻页（幻灯片）");
 	        const IS_MOBILE_LAYOUT = () => {
-	          if (!IS_COARSE_POINTER) return false;
 	          try {
 	            return window.matchMedia && window.matchMedia("(max-width: 620px)").matches;
 	          } catch (e) {
@@ -8334,10 +8517,9 @@
 	        })();
 
         const applyTheme = (scene) => {
-          const a = scene?.dataset?.accent;
-          const a2 = scene?.dataset?.accent2;
-          if (a) document.documentElement.style.setProperty("--accent", a);
-          if (a2) document.documentElement.style.setProperty("--accent2", a2);
+          // Editorial editions keep one palette for the whole issue. Scene-level
+          // neon accents are intentionally ignored so a report never turns into
+          // a rainbow dashboard halfway through.
         };
 
         const updateNav = () => {
@@ -8357,6 +8539,13 @@
 	          });
 	          updateNav();
 	          updateHudHint();
+	          if (started && scenes[current]?.id) {
+	            try {
+	              history.replaceState(null, "", `#${scenes[current].id}`);
+	            } catch (e) {
+	              // file:// previews can reject history updates; navigation still works.
+	            }
+	          }
 	          try {
 	            window.dispatchEvent(new CustomEvent("gw25:scene", { detail: { index: current, id: scenes[current]?.id || "" } }));
 	          } catch (e) {
@@ -8380,7 +8569,11 @@
             dot.className = "navdot";
             dot.type = "button";
             dot.title = s.dataset.sceneTitle || `Scene ${idx + 1}`;
+            dot.setAttribute("aria-label", `${String(idx + 1).padStart(2, "0")} ${dot.title}`);
             dot.setAttribute("aria-current", "false");
+            const label = document.createElement("span");
+            label.textContent = `${String(idx + 1).padStart(2, "0")} · ${dot.title}`;
+            dot.appendChild(label);
             dot.addEventListener("click", () => goToScene(idx));
             navdots.appendChild(dot);
           });
@@ -8394,6 +8587,7 @@
           observer = new IntersectionObserver(
             (entries) => {
               if (pageMode !== "free") return;
+              if (!started) return;
               const vis = entries
                 .filter((e) => e.isIntersecting)
                 .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -8420,7 +8614,7 @@
 	          let widget = null;
 	          let ready = false;
 	          let playing = false;
-	          let wantsPlay = true;
+	          let wantsPlay = false;
 	          let pollTimer = 0;
 	          let pollStart = 0;
 	          let autoHintTimer = 0;
@@ -8449,7 +8643,7 @@
 
 	              widget.bind(SC.Widget.Events.READY, () => {
 	                ready = true;
-	                setStatus("就绪");
+	                setStatus(wantsPlay ? "就绪" : "点一下播放");
 	                if (wantsPlay && !autoTried) {
 	                  autoTried = true;
 	                  try {
@@ -8479,6 +8673,9 @@
 	            if (!btn || !iframe) return;
 	            if (widget) return;
 	            if (pollTimer) return;
+	            if (!iframe.src && iframe.dataset.src) {
+	              iframe.src = iframe.dataset.src;
+	            }
 	            pollStart = performance.now();
 	            setStatus("加载音乐…");
 
@@ -8530,11 +8727,6 @@
 	          if (btn) {
 	            btn.addEventListener("click", toggle);
 	          }
-
-	          window.addEventListener("load", () => {
-	            pollInit();
-	            play({ userGesture: false });
-	          });
 
 		          return { play, toggle, get playing() { return playing; } };
 		        })();
@@ -8783,23 +8975,15 @@
 
 				          makeDraggable(document.getElementById("music-control"), "gw:drag:music");
 				          makeDraggable(toggleMode, "gw:drag:mode");
-
-				          try {
-				            const k = "gw:hint:drag";
-				            if (!localStorage.getItem(k)) {
-				              localStorage.setItem(k, "1");
-				              toast.show("提示：可拖拽移动左下角音乐/右下角模式按钮，避免遮挡内容", { duration: 2400 });
-				            }
-				          } catch (e) {
-				            // ignore
-				          }
 				        };
 			        installMobileDraggables();
 
 			        const start = () => {
 			          if (started) return;
-			          music.play({ userGesture: true });
 			          started = true;
+          if (pageMode === "free") {
+            scenes[current].scrollIntoView({ behavior: "auto", block: "start" });
+          }
 	          shell.setAttribute("aria-hidden", "false");
 	          boot.classList.add("is-hidden");
 	          setTimeout(() => {
@@ -8808,7 +8992,7 @@
           }, 900);
           setTimeout(() => {
             shell.style.pointerEvents = "auto";
-            goToScene(0);
+            goToScene(current);
             startFireworks(2400, { intensity: 1.05 });
           }, 240);
 
@@ -8823,6 +9007,9 @@
           start();
           setTimeout(() => goToScene(scenes.length - 1), 300);
         });
+        if (initialSceneId && scenes.some((scene) => scene.id === initialSceneId)) {
+          window.setTimeout(start, 0);
+        }
 
         window.addEventListener("keydown", (e) => {
           if (!started && (e.key === "Enter" || e.key === " " || e.key === "Spacebar")) {
@@ -8976,7 +9163,43 @@
             scroller.scrollTop = 0;
           }
         };
-        setMode("paged");
+        const applyMotionLevel = (level) => {
+          const resolved = level === "reduced" ? "reduced" : "full";
+          document.documentElement.dataset.motion = resolved;
+          document.body.dataset.motion = resolved;
+          if (motionLabel) motionLabel.textContent = resolved === "reduced" ? "精简" : "完整";
+          if (toggleMotion) toggleMotion.setAttribute("aria-pressed", resolved === "reduced" ? "true" : "false");
+        };
+        let savedMotion = "";
+        try {
+          savedMotion = localStorage.getItem("gw:editorial:motion") || "";
+        } catch (e) {
+          savedMotion = "";
+        }
+        const reducedBySystem =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let motionLevel = savedMotion || (reducedBySystem ? "reduced" : "full");
+        applyMotionLevel(motionLevel);
+        if (toggleMotion) {
+          toggleMotion.addEventListener("click", () => {
+            motionLevel = motionLevel === "reduced" ? "full" : "reduced";
+            applyMotionLevel(motionLevel);
+            try {
+              localStorage.setItem("gw:editorial:motion", motionLevel);
+            } catch (e) {
+              // preference remains in memory when storage is unavailable.
+            }
+            toast.show(motionLevel === "reduced" ? "已切换为精简动效" : "已开启完整动效");
+          });
+        }
+
+        setMode(IS_MOBILE_LAYOUT() ? "free" : "paged");
+
+        window.addEventListener("hashchange", () => {
+          const id = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+          const idx = scenes.findIndex((scene) => scene.id === id);
+          if (idx >= 0 && idx !== current) goToScene(idx);
+        });
 
         toggleMode.addEventListener("click", () => {
           setMode(pageMode === "paged" ? "free" : "paged");
@@ -9055,41 +9278,34 @@
           const headlineFont = (getComputedStyle(document.documentElement).getPropertyValue("--headline") || bodyFont).trim();
           const monoFont =
             "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace";
+          const palette = EDITION.palette || {};
+          const shareBg = palette.bg || "#141513";
+          const shareSurface = palette.surface || "#1c1e1a";
+          const shareInk = palette.ink || "#f0eee4";
+          const shareMuted = palette.muted || "#b7b4aa";
+          const shareLine = palette.line || "#3d4039";
+          const shareAccent = palette.accent || "#ec5636";
+          const shareAccent2 = palette.accent2 || "#a0ca70";
+          const rgba = (hex, alpha) => (typeof hexToRgba === "function" ? hexToRgba(hex, alpha) : `rgba(240,238,228,${alpha})`);
 
           // Background
-          const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-          bgGrad.addColorStop(0, "#0d1117");
-          bgGrad.addColorStop(0.55, "#0b1020");
-          bgGrad.addColorStop(1, "#010409");
-          ctx.fillStyle = bgGrad;
+          ctx.fillStyle = shareBg;
           ctx.fillRect(0, 0, W, H);
 
-          // Glow orbs (reference palette)
-          const blob = (x, y, r, color) => {
-            const g = ctx.createRadialGradient(x, y, 10, x, y, r);
-            g.addColorStop(0, color);
-            g.addColorStop(1, "rgba(0,0,0,0)");
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, W, H);
-          };
-          blob(W * 0.16, H * 0.20, 540, "rgba(88,166,255,0.26)");
-          blob(W * 0.86, H * 0.30, 560, "rgba(188,140,255,0.22)");
-          blob(W * 0.62, H * 0.92, 580, "rgba(63,185,80,0.14)");
+          // Editorial registration marks and rules.
+          ctx.fillStyle = shareAccent;
+          ctx.fillRect(0, 0, W, 7);
+          ctx.fillRect(W - 18, 0, 18, H);
+          ctx.fillStyle = rgba(shareInk, 0.08);
+          ctx.fillRect(W - 11, 0, 3, H);
 
-          // Subtle grid
-          ctx.globalAlpha = 0.10;
-          ctx.strokeStyle = "rgba(240,246,252,0.18)";
+          ctx.globalAlpha = 0.35;
+          ctx.strokeStyle = rgba(shareInk, 0.12);
           ctx.lineWidth = 1;
-          for (let x = 0; x < W; x += 60) {
+          for (let y = 52; y < H; y += 42) {
             ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, H);
-            ctx.stroke();
-          }
-          for (let y = 0; y < H; y += 60) {
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(W, y);
+            ctx.moveTo(42, y);
+            ctx.lineTo(W - 42, y);
             ctx.stroke();
           }
           ctx.globalAlpha = 1;
@@ -9099,7 +9315,7 @@
           const boxY = 66;
           const boxW = 540;
           const boxH = 498;
-          const radius = 22;
+          const radius = 0;
           const roundRect = (x, y, w, h, r) => {
             ctx.beginPath();
             ctx.moveTo(x + r, y);
@@ -9110,18 +9326,12 @@
             ctx.closePath();
           };
           ctx.save();
-          ctx.shadowColor = "rgba(0,0,0,0.55)";
-          ctx.shadowBlur = 52;
-          ctx.shadowOffsetY = 20;
           roundRect(boxX, boxY, boxW, boxH, radius);
-          const cardGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
-          cardGrad.addColorStop(0, "rgba(22,27,34,0.96)");
-          cardGrad.addColorStop(1, "rgba(13,17,23,0.78)");
-          ctx.fillStyle = cardGrad;
+          ctx.fillStyle = shareSurface;
           ctx.fill();
           ctx.restore();
 
-          ctx.strokeStyle = "rgba(48,54,61,0.92)";
+          ctx.strokeStyle = shareLine;
           ctx.lineWidth = 2;
           roundRect(boxX, boxY, boxW, boxH, radius);
           ctx.stroke();
@@ -9136,7 +9346,7 @@
           const avX = innerX;
           const avY = boxY + pad + 10;
 
-          ctx.fillStyle = "rgba(240,246,252,0.06)";
+          ctx.fillStyle = rgba(shareInk, 0.06);
           ctx.beginPath();
           ctx.arc(avX + avSize / 2, avY + avSize / 2, avSize / 2, 0, Math.PI * 2);
           ctx.fill();
@@ -9162,7 +9372,7 @@
             }
           }
 
-          ctx.strokeStyle = "rgba(240,246,252,0.18)";
+          ctx.strokeStyle = shareLine;
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(avX + avSize / 2, avY + avSize / 2, avSize / 2, 0, Math.PI * 2);
@@ -9170,21 +9380,21 @@
 
           // Header text
           const txX = avX + avSize + 16;
-          ctx.fillStyle = "rgba(240,246,252,0.92)";
+          ctx.fillStyle = shareInk;
           ctx.font = `800 28px ${headlineFont}`;
           ctx.fillText(`@${login}`, txX, avY + 30);
 
-          ctx.fillStyle = "rgba(240,246,252,0.72)";
+          ctx.fillStyle = shareMuted;
           ctx.font = `650 16px ${bodyFont}`;
-          ctx.fillText(`GitHub Wrapped · ${YEAR}`, txX, avY + 54);
+          ctx.fillText(`${YEAR} · ${EDITION.title || "年度特辑"}`, txX, avY + 54);
 
-          ctx.fillStyle = "rgba(139,148,158,0.95)";
+          ctx.fillStyle = shareMuted;
           ctx.font = `550 15px ${bodyFont}`;
           ctx.fillText(DATA.user.identity || "开发者", txX, avY + 76);
 
           // Divider
           const divY = avY + avSize + 22;
-          ctx.strokeStyle = "rgba(48,54,61,0.65)";
+          ctx.strokeStyle = shareLine;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(innerX, divY);
@@ -9192,8 +9402,8 @@
           ctx.stroke();
 
           // Stat rows
-          const labelColor = "rgba(139,148,158,0.95)";
-          const valueColor = "rgba(240,246,252,0.92)";
+          const labelColor = shareMuted;
+          const valueColor = shareInk;
           const drawRow = (label, value, y) => {
             ctx.fillStyle = labelColor;
             ctx.font = `600 16px ${bodyFont}`;
@@ -9219,38 +9429,33 @@
           // Highlights
           const track = primaryCat?.label || primaryCat?.key || "—";
           const busiest = DATA.year.activity.busiestDay;
-          const awardLine = award?.repo ? `🏆 ${award.repo}（${award.count} PR）` : "🏆 —";
+          const awardLine = award?.repo ? `${award.repo}（${award.count} PR）` : "—";
 
-          ctx.fillStyle = "rgba(240,246,252,0.78)";
+          ctx.fillStyle = shareInk;
           ctx.font = `650 16px ${bodyFont}`;
           ctx.fillText(`主线：${track}`, innerX, boxY + boxH - 78);
-          ctx.fillStyle = "rgba(240,246,252,0.62)";
+          ctx.fillStyle = shareMuted;
           ctx.font = `550 14px ${bodyFont}`;
           ctx.fillText(`最猛一天：${fmtDate(busiest?.date)}（${busiest?.count || 0}）`, innerX, boxY + boxH - 54);
-          ctx.fillStyle = "rgba(240,246,252,0.62)";
+          ctx.fillStyle = shareMuted;
           ctx.fillText(awardLine, innerX, boxY + boxH - 32);
 
           // Right side hero
           const heroX = 640;
           const heroY = 190;
-          const heroGrad = ctx.createLinearGradient(heroX, heroY - 110, heroX + 420, heroY + 40);
-          heroGrad.addColorStop(0, "#58a6ff");
-          heroGrad.addColorStop(0.55, "#bc8cff");
-          heroGrad.addColorStop(1, "#3fb950");
-
-          ctx.fillStyle = "rgba(240,246,252,0.86)";
+          ctx.fillStyle = shareInk;
           ctx.font = `800 22px ${bodyFont}`;
           ctx.fillText("{{YEAR}} GitHub 年度报告", heroX, heroY - 62);
 
-          ctx.fillStyle = heroGrad;
+          ctx.fillStyle = shareAccent;
           ctx.font = `900 128px ${headlineFont}`;
           ctx.fillText(String(DATA.year.totals.contributions), heroX, heroY + 62);
 
-          ctx.fillStyle = "rgba(240,246,252,0.72)";
+          ctx.fillStyle = shareMuted;
           ctx.font = `650 22px ${bodyFont}`;
           ctx.fillText("年度总贡献", heroX, heroY + 98);
 
-          ctx.fillStyle = "rgba(139,148,158,0.95)";
+          ctx.fillStyle = shareMuted;
           ctx.font = `600 16px ${bodyFont}`;
           ctx.fillText(`活跃 ${DATA.year.activity.activeDays} 天 · 今年 Star ${DATA.year.stars.totalInYear} · 合并 PR ${DATA.year.openSource.mergedPrs.total}`, heroX, heroY + 142);
 
@@ -9266,7 +9471,7 @@
               ? {
                   repo: focusShare.nameWithOwner,
                   meta: `commit 贡献 ${focusShare.count} 次`,
-                  note: "按 commit 贡献次数评选的年度主战场。",
+                  note: "按 commit 贡献次数选出的年度重点仓库。",
                 }
               : { repo: "—", meta: "—", note: "—" };
 
@@ -9283,44 +9488,40 @@
           const bestBoxY = heroY + 186;
           const bestBoxW = W - bestBoxX - 64;
           const bestBoxH = 170;
-          const bestR = 20;
-
-	          const bestBorder = ctx.createLinearGradient(bestBoxX, bestBoxY, bestBoxX + bestBoxW, bestBoxY + bestBoxH);
-	          bestBorder.addColorStop(0, "rgba(88,166,255,0.82)");
-	          bestBorder.addColorStop(1, "rgba(188,140,255,0.72)");
+          const bestR = 0;
 
           ctx.save();
           roundRect(bestBoxX, bestBoxY, bestBoxW, bestBoxH, bestR);
-          ctx.fillStyle = "rgba(22,27,34,0.76)";
+          ctx.fillStyle = palette.bgAlt || shareBg;
           ctx.fill();
           ctx.restore();
 
           ctx.lineWidth = 3;
-          ctx.strokeStyle = bestBorder;
+          ctx.strokeStyle = shareAccent;
           roundRect(bestBoxX, bestBoxY, bestBoxW, bestBoxH, bestR);
           ctx.stroke();
 
-          ctx.fillStyle = "rgba(139,148,158,0.98)";
+          ctx.fillStyle = shareAccent2;
           ctx.font = `800 14px ${bodyFont}`;
           ctx.fillText("年度最佳贡献", bestBoxX + 18, bestBoxY + 30);
 
-          ctx.fillStyle = "rgba(240,246,252,0.92)";
+          ctx.fillStyle = shareInk;
           ctx.font = `900 22px ${headlineFont}`;
           const repoLine = ellipsize(best.repo, bestBoxW - 36);
           ctx.fillText(repoLine, bestBoxX + 18, bestBoxY + 66);
 
-          ctx.fillStyle = "rgba(240,246,252,0.76)";
+          ctx.fillStyle = shareInk;
           ctx.font = `700 16px ${bodyFont}`;
           ctx.fillText(ellipsize(best.meta, bestBoxW - 36), bestBoxX + 18, bestBoxY + 96);
 
-          ctx.fillStyle = "rgba(139,148,158,0.95)";
+          ctx.fillStyle = shareMuted;
           ctx.font = `600 14px ${bodyFont}`;
           ctx.fillText(ellipsize(best.note, bestBoxW - 36), bestBoxX + 18, bestBoxY + 122);
 
           // Footer
-          ctx.fillStyle = "rgba(139,148,158,0.9)";
+          ctx.fillStyle = shareMuted;
           ctx.font = `600 14px ${monoFont}`;
-          ctx.fillText("Generated from GitHub API via gh · Single-file HTML", 56, H - 42);
+          ctx.fillText(`${EDITION.editionLabel || "ANNUAL EDITION"} · ${YEAR} · GitHub API`, 56, H - 42);
 
           const blobData = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
           if (!blobData) {
@@ -9345,7 +9546,7 @@
 
         // Boot enter
         shell.style.pointerEvents = "none";
-        setActive(0);
+        setActive(current);
       })();
     </script>
   </body>

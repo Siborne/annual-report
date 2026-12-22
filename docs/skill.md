@@ -4,7 +4,7 @@
 
 ## 它是什么
 
-`github-wrapped` 把一个人一年的 GitHub 数据做成「B 站风格」的年度回顾：**单文件 HTML**、滚动 / 翻页两种浏览模式、电影感转场、移动端适配、可保存的分享卡片。
+`github-wrapped` 把一个人一年的 GitHub 数据做成一份编辑设计式的年度特辑：**单文件 HTML**、滚动 / 翻页两种浏览模式、章节转场、年度专属主题与动效、移动端适配、可保存的分享卡片。
 
 它的核心原则是**可核验**：
 
@@ -12,6 +12,7 @@
 2. **原始响应入库**：每年采集的 `gh api` 原始 JSON 与 GraphQL 查询文件一起提交，报告离开它们就不成立。
 3. **只发布一个 HTML**：运行时不调用 GitHub API，数据集直接内嵌在 HTML 里。
 4. **外部资源可选**：字体、音乐、截图库等 CDN 挂了也不能影响核心导航与渲染。
+5. **每年都是独立版本**：数据与年度主题分层；外部热点必须有日期和来源，不能把热点文案混成个人统计。
 
 ## 在哪里
 
@@ -20,6 +21,7 @@
 | [`skills/SKILL.md`](../skills/SKILL.md) | 技能主文档（采集、建模、单文件工程、叙事与 UI 标准） |
 | `skills/scripts/` | 上游附带的采集脚本模板与 GraphQL 查询（`queries/*.graphql`） |
 | `skills/references/` | 数据集 schema、数据源说明、调试清单、响应式与单文件工程经验 |
+| [`skills/references/editorial_editions.md`](../skills/references/editorial_editions.md) | 年度特辑配置、编辑视觉、反模板化、动效与年度热点规范 |
 | `skills/cookbook/` | 分类、Star 时间线等分析配方 |
 | [`skills/UPSTREAM.md`](../skills/UPSTREAM.md) | 该技能的来源与归档说明 |
 
@@ -41,7 +43,8 @@ python scripts/generate.py --year 2026 --as-of 2026-12-21
 
 1. **采集**（`scripts/collect.py`）——用 `gh api` 拉取画像、贡献日历、Star 列表、合并 PR、贡献仓库、自有仓库、近 90 天事件，写入 `data/<year>/raw/`；同时保存用到的 `.graphql` 查询，便于审计与重放。
 2. **建模**（`scripts/build_dataset.py`）——只读 `raw/*.json`，确定性地生成 `reports/<year>/dataset.json`（同输入必得同输出）。
-3. **渲染**（`scripts/build_site.py`）——把数据集嵌入 `templates/report.html`，输出单文件 `reports/<year>/index.html`，并重建目录页 `index.html` 与 `data/reports.json`。
+3. **年度特辑**（`editions/<year>.json` + `templates/themes/`）——选择或设计当年的主题、配色、年度热点与标志性动效；缺失时构建会回退到中性版本。
+4. **渲染**（`scripts/build_site.py`）——把年度特辑和数据集嵌入 `templates/report.html`，输出单文件 `reports/<year>/index.html`，并重建目录页 `index.html` 与 `data/reports.json`。
 
 需要 `gh auth login` 且已登录；Python 3.11+；无第三方依赖。
 
@@ -51,6 +54,7 @@ python scripts/generate.py --year 2026 --as-of 2026-12-21
 - **账号**：`--user` 默认是 `Siborne`，可以换。
 - **是否年内版本**：年内用 `--as-of YYYY-MM-DD`，报告会出现「年度进行中 · 截至 …」徽标，页面只统计到该日期。
 - **时区**：默认 `Asia/Shanghai`（`--tz` 可改）。
+- **年度主题**：当年的主色、关键词、热点清单（标题、日期、来源 URL）以及章节侧重点。
 
 ## 已知限制（技能里也写明了）
 
@@ -64,4 +68,4 @@ python scripts/generate.py --year 2026 --as-of 2026-12-21
 
 ## 如果要从头手动跑技能
 
-技能的原始工作流写在 [`skills/SKILL.md`](../skills/SKILL.md)，分 0→5 六个迭代阶段（契约 → 骨架 → 导航 → 图表 → 移动端 → 打磨）。在本仓库中，`templates/report.html` 就是迭代完成后的年份无关模板，通常不需要重写，只需要按上面的命令换成新一年的数据。
+技能的原始工作流写在 [`skills/SKILL.md`](../skills/SKILL.md)，分 0→5 六个迭代阶段（契约 → 骨架 → 导航 → 图表 → 移动端 → 打磨）。在本仓库中，`templates/report.html` 是稳定壳层，`editions/<year>.json` 定义年度身份，`templates/themes/` 提供预定义的视觉与动画实现。

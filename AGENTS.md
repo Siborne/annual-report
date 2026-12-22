@@ -22,20 +22,27 @@ only.
    root `index.html` catalog.
 3. Verify: `python -m http.server 8080`, then open `/` and
    `/reports/<year>/`; the report must reach scene `s14` with no JS errors.
+4. Add or update `editions/<year>.json` with the year's title, palette,
+   `themeKey` and sourced hotspots, then rerun `python scripts/build_site.py`.
+   Missing files fall back to the neutral theme, not a finished annual edition.
 
 ## Do not
 
 - Do not hand-edit `index.html`, `reports/*/index.html` or `data/reports.json`.
   Edit `templates/` or scripts and rebuild with `python scripts/build_site.py`.
 - Do not invent or "smooth" numbers. Missing API data stays `null` / `—`.
+- Do not let external yearly "hot topics" masquerade as personal data: each
+  curated hotspot needs a date and source URL.
 - Do not rename dataset fields ad hoc. The report template reads:
   `stars.{totalInYear,byMonthInYear,byHourLocalInYear,reposInYear,topStarredReposInYear,firstStarInYear,latestStarInYear}`,
   `categories.starCountsInYear`, `discoveries.*.countInYear`.
 
 ## Layout
 
-- `templates/report.html` — report shell (`{{YEAR}}`, `{{ASOF}}`, `__DATASET__`)
+- `templates/report.html` — stable report shell (`{{YEAR}}`, `{{ASOF}}`, `__EDITION__`, `__DATASET__`, theme placeholders)
 - `templates/index.html` — catalog shell (`{{CARDS}}`, `{{RAIL}}`, `{{...}}`)
+- `editions/<year>.json` — yearly editorial identity, palette and sourced hotspots
+- `templates/themes/` — shared editorial shell and predefined yearly themes
 - `scripts/collect.py`, `scripts/build_dataset.py`, `scripts/build_site.py`,
   `scripts/generate.py`
 - `skills/` — vendored skill from `acking-you/agent-kit@76daff2`

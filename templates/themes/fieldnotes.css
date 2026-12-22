@@ -1,0 +1,91 @@
+:root {
+  --theme-display: "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif SC", "Songti SC", var(--body);
+}
+
+.boot-center,
+.scene::before {
+  background-image:
+    linear-gradient(90deg, transparent 0 11.9%, rgb(var(--ink-rgb) / 0.09) 12% 12.15%, transparent 12.25%),
+    repeating-linear-gradient(0deg, transparent 0 43px, rgb(var(--ink-rgb) / 0.055) 43px 44px);
+}
+
+.boot-title,
+.title,
+.mega,
+.year-badge,
+.now-year {
+  font-family: var(--theme-display);
+  letter-spacing: -0.045em;
+}
+
+[data-reveal] {
+  transform: translate3d(-22px, 12px, 0) rotate(0.35deg);
+  clip-path: inset(0 100% 0 0);
+}
+
+.scene.is-active [data-reveal] {
+  transform: translate3d(0, 0, 0) rotate(0);
+  clip-path: inset(0);
+}
+
+.scene.is-active .title {
+  text-decoration: underline;
+  text-decoration-color: var(--edition-accent);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.13em;
+  text-decoration-skip-ink: none;
+}
+
+.scene.is-active .kicker::before {
+  content: "";
+  width: 28px;
+  height: 6px;
+  background: var(--edition-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: ruleGrow 720ms 120ms var(--ease) forwards;
+}
+
+@keyframes ruleGrow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.edition-poster::before,
+.boot-poster::before {
+  content: "";
+  position: absolute;
+  inset: 10% -6% auto auto;
+  width: 72%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgb(var(--ink-rgb) / 0.22);
+  background:
+    linear-gradient(90deg, var(--edition-accent) 0 18%, transparent 18% 22%, rgb(var(--ink-rgb) / 0.08) 22% 100%),
+    repeating-linear-gradient(0deg, transparent 0 15px, rgb(var(--ink-rgb) / 0.12) 15px 16px);
+  transform: rotate(-5deg);
+  opacity: 0.8;
+  animation: paperDrift 9s ease-in-out infinite alternate;
+}
+
+.edition-poster::after,
+.boot-poster::after {
+  content: "";
+  position: absolute;
+  right: 17%;
+  bottom: 13%;
+  width: 42%;
+  height: 7px;
+  background: var(--edition-accent);
+  box-shadow: 0 14px 0 rgb(var(--ink-rgb) / 0.28), 0 28px 0 rgb(var(--ink-rgb) / 0.13);
+  transform: rotate(-2deg);
+}
+
+@keyframes paperDrift {
+  from {
+    transform: translate3d(-5px, 5px, 0) rotate(-6deg);
+  }
+  to {
+    transform: translate3d(8px, -4px, 0) rotate(-3deg);
+  }
+}

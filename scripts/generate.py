@@ -42,6 +42,13 @@ def main() -> None:
         dataset += ["--as-of", args.as_of]
     run("build dataset", dataset)
 
+    edition = ROOT / "editions" / f"{args.year}.json"
+    if not edition.exists():
+        print(
+            f"\n[edition] editions/{args.year}.json is missing; the build will use the neutral fallback. "
+            "Add a yearly theme and sourced hotspots before publishing."
+        )
+
     run("build reports + index", ["scripts/build_site.py"])
     print(f"\nDone. Open http://localhost:8080/ after: python -m http.server 8080")
 
